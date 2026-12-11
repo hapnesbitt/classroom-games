@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Only this site's own files: no fonts, analytics, ads or other sites. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Free classroom games for middle school: Planet line-up and Gapline School. No sign-in, no ads, no tracking. Works on Chromebooks, iPads, phones and smartboards.">
+  <title>Classroom games</title>
+  <link rel="icon" href="gapline-school/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="site.css">
+  <script src="share.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Classroom games</h1>
+      <p class="lead">Free games for middle-school classrooms. No sign-in, no ads, no tracking. They run in any browser: Chromebooks, iPads, phones and smartboards.</p>
+    </header>
+
+    <section class="games" aria-label="Games">
+      <article class="card planets">
+        <h2>Planet line-up</h2>
+        <p>Put the planets in order from the Sun. Calm and untimed: no score, no penalties, and sound stays off unless you turn it on. Three levels, from three planets to all eight.</p>
+        <a class="play" href="planet-line-up/">Play Planet line-up</a>
+      </article>
+      <article class="card gapline">
+        <h2>Gapline School</h2>
+        <p>Rebuild the missing word in sentences that compare, contrast, show cause and effect, or weigh evidence. 120 sentences on 10 middle-school topics, grades 6–8, with built-in supports such as word choices and a dyslexia-friendly layout.</p>
+        <a class="play" href="gapline-school/">Play Gapline School</a>
+      </article>
+    </section>
+
+    <section class="share" aria-labelledby="share-h">
+      <h2 id="share-h">Share with a teacher</h2>
+      <p>Send this page to a colleague, or put the QR code up in the staff room.</p>
+      <p class="buttons">
+        <button type="button" id="share">Share this page</button>
+        <a class="button" href="poster.html">Print a QR poster</a>
+      </p>
+      <p id="share-msg" role="status" aria-live="polite"></p>
+      <img class="qr" src="qr.svg" alt="QR code for hapnesbitt.github.io/classroom-games" width="180" height="180">
+      <p class="url">hapnesbitt.github.io/classroom-games</p>
+    </section>
+
+    <footer>
+      <p>Made by a middle-school teacher in Colorado. Open source: <a href="https://github.com/hapnesbitt/classroom-games">source code on GitHub</a>.</p>
+      <p>From the maker of <a href="https://arc-codex.com/?s=classroom-games">Arc Codex</a>, a free news site that compares how different outlets report the same story.</p>
+    </footer>
+  </main>
+</body>
+</html>

@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planet line-up</title>
+<meta name="claude:search" content="A calm, tap-to-place game where you put the planets in order from the Sun. Tap a planet, then tap its spot on the line; each correct placement shows a short fact that can be read aloud. Three levels: the outer planets, the rocky planets, then all eight. A quiet night-sky look with large buttons, no timer and no penalties, like a classroom sorting activity.">
+<meta name="referrer" content="no-referrer">
+<style>
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+</style>
+<style>
+/* VOICE everyday learning game: calm, predictable, no timer, no penalties, big targets
+   IDEA a classroom sorting strip: the Sun at one end, numbered spots along its line
+   PICTURE the Sun glowing at the edge with planets settling onto their numbered rings
+   COLOUR night sky #0d1330, soft ink #eef1ff, sun gold #ffc857, calm success teal #5fd3bc
+   TYPE Atkinson Hyperlegible bold for titles and labels, regular for text
+   LAYOUT laptop: title row, Sun plus spots full width, tray and fact side by side; phone: Sun band on top, spots as rows */
+:root{color-scheme:dark;--bg:#0d1330;--panel:#161d45;--edge:#2c3670;--ink:#eef1ff;--soft:#aab3e0;--sun:#ffc857;--ok:#5fd3bc;--sel:#ffe7a3}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);background-image:radial-gradient(1px 1px at 12% 20%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 12%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 88% 40%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 22% 88%,#fff4 50%,transparent 51%);color:var(--ink);font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px);max-width:1240px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0}
+.lead{margin:6px 0 0;color:var(--soft);font-size:18px}
+.tools{display:flex;flex-wrap:wrap;gap:8px}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--edge);background:var(--panel);font-weight:700}
+.btn:hover{border-color:var(--soft)}
+.btn[aria-pressed=true]{border-color:var(--sun);color:var(--sel)}
+button:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;padding:0;list-style:none}
+.steps button{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--edge);background:transparent;font-weight:700;color:var(--soft)}
+.steps button.on{background:var(--sun);border-color:var(--sun);color:#1a1300}
+.steps button.done{border-color:var(--ok);color:var(--ok)}
+.board{display:grid;grid-template-columns:clamp(90px,12vw,150px) minmax(0,1fr);border-radius:22px;background:linear-gradient(90deg,#2a2350,#141a40 30%);border:2px solid var(--edge);overflow:hidden;margin-top:18px}
+.sun{position:relative;min-height:220px}
+.sun::before{content:"";position:absolute;width:260%;aspect-ratio:1;right:18%;top:50%;transform:translateY(-50%);border-radius:50%;background:radial-gradient(circle at 70% 50%,#fff3c4,#ffc857 30%,#ff9f43 62%,#ff9f4300 72%)}
+.sun span{position:absolute;left:12px;bottom:10px;font-weight:700;color:#1a1300;background:#ffe7a3;border-radius:8px;padding:2px 8px;font-size:14px}
+.slots{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:stretch;padding:14px;gap:8px;position:relative}
+.slots::before{content:"";position:absolute;left:0;right:14px;top:50%;height:2px;background:repeating-linear-gradient(90deg,var(--edge) 0 10px,transparent 10px 18px)}
+.slot{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;border-radius:16px;border:2px dashed #3d4890;background:#0d133099;padding:8px 4px}
+.slot:hover:not(.full){border-color:var(--soft)}
+.slot.ready{border-color:var(--sun);border-style:solid}
+.slot.full{border-style:solid;border-color:var(--ok);background:#5fd3bc14;cursor:default}
+.slot.hint{animation:pulse 1.2s ease-in-out 3}
+.ord{font-weight:700;font-size:14px;color:var(--soft)}
+.ring{width:clamp(54px,7vw,84px);aspect-ratio:1;border-radius:50%;border:2px dashed #3d4890;display:grid;place-items:center}
+.slot.full .ring{border:0}
+.ring svg{width:100%;height:100%;overflow:visible}
+.nm{font-weight:700;font-size:15px;min-height:1.5em;text-align:center}
+.lower{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px;margin-top:18px}
+.panel{background:var(--panel);border:2px solid var(--edge);border-radius:20px;padding:18px}
+.panel h2{margin:0 0 10px;font-size:20px}
+.tray{display:flex;flex-wrap:wrap;gap:10px}
+.pl{display:flex;flex-direction:column;align-items:center;gap:4px;width:104px;min-height:120px;padding:10px 6px;border-radius:16px;border:2px solid var(--edge);background:#0d1330;font-weight:700}
+.pl svg{width:64px;height:64px;overflow:visible}
+.pl:hover{border-color:var(--soft)}
+.pl.sel{border-color:var(--sun);background:#2a2350;box-shadow:0 0 0 3px #ffc85744}
+.empty{color:var(--soft);margin:0}
+.msg{min-height:3em;margin:14px 0 0;font-size:19px;font-weight:700}
+.msg.ok{color:var(--ok)}
+.fact{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;align-items:start}
+.fact svg{width:96px;height:96px;overflow:visible}
+.fact h3{margin:0;font-size:26px;line-height:1.1}
+.fact p{margin:6px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.win{text-align:center;padding:10px 0}
+.win h3{font-size:30px;margin:0 0 6px;color:var(--ok)}
+.note{color:var(--soft);font-size:14px;margin:18px 0 0}
+@keyframes pulse{50%{border-color:var(--sun);background:#ffc85733}}
+@keyframes settle{from{transform:scale(.6);opacity:.3}to{transform:none;opacity:1}}
+.slot.new .ring svg{animation:settle .45s ease-out}
+@media(prefers-reduced-motion:reduce){.slot.hint{animation:none;border-color:var(--sun);background:#ffc85733}.slot.new .ring svg{animation:none}}
+@media(max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.board{grid-template-columns:minmax(0,1fr);background:linear-gradient(180deg,#2a2350,#141a40 120px)}
+.sun{min-height:92px}
+.sun::before{width:150%;right:auto;left:50%;top:auto;bottom:26%;transform:translateX(-50%)}
+.slots{grid-auto-flow:row;grid-auto-columns:auto}
+.slots::before{left:50%;right:auto;top:0;bottom:0;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--edge) 0 10px,transparent 10px 18px)}
+.slot{flex-direction:row;justify-content:flex-start;min-height:76px;padding:8px 14px;gap:14px}
+.ring{width:56px}
+.ord{width:3.2em}
+.nm{text-align:left}
+.pl{width:calc(33.3% - 7px)}
+.fact{grid-template-columns:72px minmax(0,1fr)}
+.fact svg{width:72px;height:72px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<radialGradient id="g-Mercury" cx=".35" cy=".35"><stop offset="0" stop-color="#d8d3cc"/><stop offset="1" stop-color="#7d7670"/></radialGradient>
+<radialGradient id="g-Venus" cx=".35" cy=".35"><stop offset="0" stop-color="#fbe3b0"/><stop offset="1" stop-color="#c99a52"/></radialGradient>
+<radialGradient id="g-Earth" cx=".35" cy=".35"><stop offset="0" stop-color="#7cc4ff"/><stop offset="1" stop-color="#1f5fb8"/></radialGradient>
+<radialGradient id="g-Mars" cx=".35" cy=".35"><stop offset="0" stop-color="#f29a6b"/><stop offset="1" stop-color="#a8431f"/></radialGradient>
+<radialGradient id="g-Jupiter" cx=".35" cy=".35"><stop offset="0" stop-color="#f3dcc0"/><stop offset="1" stop-color="#b98457"/></radialGradient>
+<radialGradient id="g-Saturn" cx=".35" cy=".35"><stop offset="0" stop-color="#f6e2b8"/><stop offset="1" stop-color="#c49a5c"/></radialGradient>
+<radialGradient id="g-Uranus" cx=".35" cy=".35"><stop offset="0" stop-color="#c9f4f2"/><stop offset="1" stop-color="#4fb3b5"/></radialGradient>
+<radialGradient id="g-Neptune" cx=".35" cy=".35"><stop offset="0" stop-color="#7fa8ff"/><stop offset="1" stop-color="#2546b8"/></radialGradient>
+</defs>
+</svg>
+
+<main>
+<div class="band">
+  <header>
+    <div>
+      <h1>Planet line-up</h1>
+      <p class="lead" id="lead">Put the planets in order from the Sun.</p>
+    </div>
+    <div class="tools">
+      <button class="btn" id="sound" aria-pressed="false">Sound: off</button>
+      <button class="btn" id="readAuto" aria-pressed="false">Read to me: off</button>
+      <button class="btn" id="reset">Start this level again</button>
+    </div>
+  </header>
+  <ol class="steps" id="steps" aria-label="Levels"></ol>
+
+  <section class="board" aria-label="The line of planets from the Sun">
+    <div class="sun"><span>Sun</span></div>
+    <div class="slots" id="slots"></div>
+  </section>
+
+  <div class="lower">
+    <section class="panel" aria-labelledby="trayH">
+      <h2 id="trayH">1. Tap a planet</h2>
+      <div class="tray" id="tray"></div>
+      <p class="msg" id="msg" role="status" aria-live="polite"></p>
+      <div class="row">
+        <button class="btn" id="help">Show me where</button>
+      </div>
+    </section>
+    <section class="panel" aria-labelledby="factH">
+      <h2 id="factH">2. Learn about it</h2>
+      <div id="fact"></div>
+    </section>
+  </div>
+  <p class="note">Planet sizes are not to scale. There's no timer and no score. Take as long as you need.</p>
+</div>
+</main>
+
+<script>
+{
+const P = [
+  {n:"Mercury", r:.30, f:"Mercury is the closest planet to the Sun, and the smallest. A year on Mercury is only 88 days."},
+  {n:"Venus", r:.40, f:"Venus is the hottest planet. Its thick clouds trap heat like a blanket."},
+  {n:"Earth", r:.42, f:"Earth is our home. It is the only planet we know of with life and liquid water on its surface."},
+  {n:"Mars", r:.34, f:"Mars is called the red planet. Its dust has rust in it. Mars has two small moons."},
+  {n:"Jupiter", r:.50, f:"Jupiter is the biggest planet. Its Great Red Spot is a storm bigger than Earth."},
+  {n:"Saturn", r:.40, f:"Saturn is famous for its rings. The rings are made of ice and rock."},
+  {n:"Uranus", r:.40, f:"Uranus spins on its side. Its blue-green color comes from a gas called methane."},
+  {n:"Neptune", r:.40, f:"Neptune is the farthest planet from the Sun. It has the strongest winds in the solar system."}
+];
+const ORD = ["1st","2nd","3rd","4th","5th","6th","7th","8th"];
+const LEVELS = [
+  {name:"Level 1: Outer planets", short:"1. Outer planets", idx:[5,6,7]},
+  {name:"Level 2: Rocky planets", short:"2. Rocky planets", idx:[0,1,2,3]},
+  {name:"Level 3: All eight", short:"3. All eight", idx:[0,1,2,3,4,5,6,7]}
+];
+const $ = id => document.getElementById(id);
+
+function planetSVG(i){
+  const p = P[i], R = 50*p.r*2, c = 50;
+  let extra = "";
+  if (p.n === "Earth") extra = `<path d="M${c-12} ${c-14}q8-6 14 2t-4 12q-8 2-10-6z M${c+6} ${c+6}q8-2 10 6t-8 6q-6-4-2-12z" fill="#57b36a" opacity=".9"/>`;
+  if (p.n === "Jupiter") extra = [-.45,-.15,.15,.4].map((y,k)=>`<rect x="${c-R}" y="${c+y*R-3}" width="${2*R}" height="${k%2?5:4}" fill="#a0693f" opacity=".55" clip-path="url(#cl${i})"/>`).join("") + `<ellipse cx="${c+R*.35}" cy="${c+R*.28}" rx="${R*.18}" ry="${R*.1}" fill="#c4502e"/>`;
+  if (p.n === "Mars") extra = `<circle cx="${c-6}" cy="${c+5}" r="4" fill="#8a3515" opacity=".6"/><circle cx="${c+8}" cy="${c-6}" r="3" fill="#8a3515" opacity=".5"/>`;
+  if (p.n === "Neptune") extra = `<ellipse cx="${c-4}" cy="${c+6}" rx="7" ry="3.5" fill="#1a2f80" opacity=".7"/>`;
+  const ringBack = p.n === "Saturn" ? `<ellipse cx="${c}" cy="${c}" rx="${R*1.9}" ry="${R*.55}" fill="none" stroke="#e8cf9a" stroke-width="5" transform="rotate(-18 ${c} ${c})"/>` : p.n === "Uranus" ? `<ellipse cx="${c}" cy="${c}" rx="${R*.45}" ry="${R*1.6}" fill="none" stroke="#bfeeee" stroke-width="2" opacity=".7" transform="rotate(-8 ${c} ${c})"/>` : "";
+  const ringFront = p.n === "Saturn" ? `<path d="M${c-R*1.9} ${c} A${R*1.9} ${R*.55} 0 0 0 ${c+R*1.9} ${c}" fill="none" stroke="#f6e2b8" stroke-width="5" transform="rotate(-18 ${c} ${c})"/>` : "";
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="cl${i}"><circle cx="${c}" cy="${c}" r="${R}"/></clipPath></defs>${ringBack}<circle cx="${c}" cy="${c}" r="${R}" fill="url(#g-${p.n})"/>${extra}<circle cx="${c}" cy="${c}" r="${R}" fill="none" stroke="#ffffff22" stroke-width="1.5"/>${ringFront}</svg>`;
+}
+
+let S = {level:0, placed:{5:5}, sel:6, fact:5, done:[], sound:false, read:false, msg:"Saturn is done for you. Now tap Uranus, then tap where it goes."};
+window.claude?.hot?.snapshot?.(() => S);
+
+let actx = null;
+function chime(){
+  if (!S.sound) return;
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    const t = actx.currentTime;
+    [523.25,659.25].forEach((f,k)=>{
+      const o = actx.createOscillator(), g = actx.createGain();
+      o.type = "sine"; o.frequency.value = f;
+      g.gain.setValueAtTime(0,t+k*.12); g.gain.linearRampToValueAtTime(.12,t+k*.12+.03); g.gain.exponentialRampToValueAtTime(.001,t+k*.12+.6);
+      o.connect(g).connect(actx.destination); o.start(t+k*.12); o.stop(t+k*.12+.65);
+    });
+  }catch(e){}
+}
+function say(text){
+  try{ if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(text); u.rate = .9; speechSynthesis.speak(u); }catch(e){}
+}
+
+function render(){
+  const L = LEVELS[S.level];
+  $("steps").innerHTML = LEVELS.map((l,k)=>`<li><button data-lv="${k}" class="${k===S.level?"on":""} ${S.done.includes(k)&&k!==S.level?"done":""}" aria-current="${k===S.level?"step":"false"}">${l.short}${S.done.includes(k)?" ✓":""}</button></li>`).join("");
+  $("lead").textContent = S.level === 2 ? "Put all eight planets in order from the Sun." : `Put these planets in order from the Sun. ${L.idx.length} planets.`;
+  $("slots").innerHTML = L.idx.map(i=>{
+    const full = S.placed[i] === i;
+    return `<button class="slot ${full?"full":""} ${full&&S.fresh===i?"new":""} ${S.sel!=null&&!full?"ready":""}" data-slot="${i}" ${full?'aria-disabled="true"':""} aria-label="${ORD[i]} from the Sun${full?": "+P[i].n:", empty"}">
+      <span class="ord">${ORD[i]}</span><span class="ring">${full?planetSVG(i):""}</span><span class="nm">${full?P[i].n:""}</span></button>`;
+  }).join("");
+  const left = L.idx.filter(i=>S.placed[i]!==i);
+  const order = shuffled(left);
+  $("tray").innerHTML = left.length ? order.map(i=>`<button class="pl ${S.sel===i?"sel":""}" data-pl="${i}" aria-pressed="${S.sel===i}">${planetSVG(i)}<span>${P[i].n}</span></button>`).join("") : `<p class="empty">All the planets are in place.</p>`;
+  $("msg").textContent = S.msg || (S.sel!=null ? `Now tap the spot where ${P[S.sel].n} goes.` : "Tap a planet to pick it up.");
+  $("msg").className = "msg" + (S.ok ? " ok" : "");
+  $("help").disabled = S.sel == null;
+  $("help").style.opacity = S.sel == null ? .5 : 1;
+  $("sound").textContent = "Sound: " + (S.sound?"on":"off"); $("sound").setAttribute("aria-pressed", S.sound);
+  $("readAuto").textContent = "Read to me: " + (S.read?"on":"off"); $("readAuto").setAttribute("aria-pressed", S.read);
+  if (!left.length){
+    const next = S.level < 2;
+    $("fact").innerHTML = `<div class="win"><h3>You did it!</h3><p>All ${L.idx.length} planets are in order.</p><div class="row" style="justify-content:center">${next?`<button class="btn" id="next">Go to level ${S.level+2}</button>`:""}<button class="btn" id="again">Play this level again</button></div></div>`;
+  } else if (S.fact != null){
+    const p = P[S.fact];
+    $("fact").innerHTML = `<div class="fact">${planetSVG(S.fact)}<div><h3>${p.n}</h3><p><strong>${ORD[S.fact]} planet from the Sun.</strong> ${p.f}</p><button class="btn" id="readFact">Read it to me</button></div></div>`;
+  } else {
+    $("fact").innerHTML = `<p class="empty">When a planet is in the right spot, you'll learn something about it here.</p>`;
+  }
+}
+const orderCache = {};
+function shuffled(arr){
+  const key = S.level + ":" + arr.join(",");
+  if (!orderCache[key]){ const a = arr.slice(); let s = 7 + S.level*13 + arr.length; for (let i=a.length-1;i>0;i--){ s = s*16807%2147483647; const j = s % (i+1); [a[i],a[j]] = [a[j],a[i]]; } orderCache[key] = a; }
+  return orderCache[key];
+}
+function startLevel(k){
+  S.level = k; S.placed = {}; S.sel = null; S.fact = null; S.ok = false;
+  S.msg = k===0 ? "Tap Saturn, Uranus or Neptune to begin." : k===1 ? "These four rocky planets are closest to the Sun. Tap one to begin." : "All eight now. Tap any planet to begin.";
+  render();
+}
+function place(slot){
+  if (S.sel == null){ S.msg = "First tap a planet, then tap its spot."; S.ok = false; render(); return; }
+  const i = S.sel;
+  if (slot === i){
+    S.placed[i] = i; S.sel = null; S.fact = i; S.ok = true; S.fresh = i;
+    const left = LEVELS[S.level].idx.filter(x=>S.placed[x]!==x);
+    if (!left.length && !S.done.includes(S.level)) S.done.push(S.level);
+    S.msg = left.length ? `Yes! ${P[i].n} is the ${ORD[i]} planet from the Sun.` : `Yes! ${P[i].n} is the ${ORD[i]} planet. That's all of them!`;
+    chime(); render();
+    if (S.read) say(`${P[i].n}. ${P[i].f}`);
+  } else {
+    S.ok = false; S.fresh = null;
+    S.msg = `Not that spot. ${P[i].n} is ${slot < i ? "farther from" : "closer to"} the Sun. Try another spot.`;
+    render();
+  }
+}
+document.addEventListener("click", e=>{
+  const t = e.target.closest("button"); if (!t) return;
+  if (t.dataset.slot == null) S.fresh = null;
+  if (t.dataset.pl != null){ const i = +t.dataset.pl; S.sel = S.sel===i ? null : i; S.msg = ""; S.ok = false; render(); return; }
+  if (t.dataset.slot != null){ if (t.classList.contains("full")) return; place(+t.dataset.slot); return; }
+  if (t.dataset.lv != null){ startLevel(+t.dataset.lv); return; }
+  if (t.id === "help" && S.sel != null){ const el = document.querySelector(`[data-slot="${S.sel}"]`); if (el){ el.classList.remove("hint"); void el.offsetWidth; el.classList.add("hint"); } S.msg = `${P[S.sel].n} goes in the glowing spot.`; S.ok = false; $("msg").textContent = S.msg; return; }
+  if (t.id === "reset" || t.id === "again"){ startLevel(S.level); return; }
+  if (t.id === "next"){ startLevel(S.level+1); return; }
+  if (t.id === "sound"){ S.sound = !S.sound; render(); if (S.sound) chime(); return; }
+  if (t.id === "readAuto"){ S.read = !S.read; render(); return; }
+  if (t.id === "readFact" && S.fact != null){ say(`${P[S.fact].n}. ${P[S.fact].f}`); return; }
+});
+function start(saved){ if (saved && saved.placed) S = Object.assign(S, saved); render(); }
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

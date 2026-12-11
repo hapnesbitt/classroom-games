@@ -1,0 +1,30 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --bg: #f7f5ef; --ink: #1d2433; --muted: #4a5468; --card: #ffffff; --edge: #d9d4c7; --accent: #1f5fa8; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 880px; margin: 0 auto; padding: 32px 20px 48px; }
+h1 { font-size: 2.2rem; margin: 0 0 8px; }
+.lead { font-size: 1.15rem; color: var(--muted); margin: 0 0 24px; }
+.games { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; }
+.card h2 { margin: 0 0 8px; font-size: 1.4rem; }
+.card p { flex: 1; margin: 0 0 16px; }
+.card.planets { border-top: 8px solid #e0a526; }
+.card.gapline { border-top: 8px solid #2e8b6f; }
+.play, .button, button { display: inline-block; min-height: 48px; padding: 12px 20px; border-radius: 12px; border: 2px solid var(--accent);
+  background: var(--accent); color: #fff; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; text-align: center; }
+.button { background: transparent; color: var(--accent); }
+.play:focus-visible, .button:focus-visible, button:focus-visible, a:focus-visible { outline: 3px solid #e0a526; outline-offset: 3px; }
+.share { margin-top: 36px; background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 20px; }
+.share h2 { margin-top: 0; }
+.buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.qr { display: block; margin: 12px 0 4px; background: #fff; }
+.url { font-weight: 700; margin: 0; }
+footer { margin-top: 32px; color: var(--muted); font-size: 1rem; }
+a { color: var(--accent); }
+body.poster main { text-align: center; }
+body.poster .qr.big { margin: 24px auto; width: 420px; height: 420px; max-width: 90vw; max-height: 90vw; }
+body.poster h1 { font-size: 3rem; }
+@media print { body { background: #fff; } .noprint { display: none; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
