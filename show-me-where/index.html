@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Show me where: calm practice for two-part reading questions. Answer a question about a short passage, then tap the sentence that proves it. No timer, no score, no sign-in.">
+  <title>Show me where</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="where.css">
+  <script src="where.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Show me where</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="1"><b>Step 1</b> The answer is in the words<br><small>The proof sentence glows.</small></button>
+        <button type="button" class="tile" data-step="2"><b>Step 2</b> Find the proof yourself<br><small>Help comes when you ask.</small></button>
+        <button type="button" class="tile" data-step="3"><b>Step 3</b> Figure it out from clues<br><small>How does someone feel? Why?</small></button>
+        <button type="button" class="tile" data-step="4"><b>Step 4</b> Pick two sentences<br><small>Like the real test.</small></button>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>CMAS English language arts often asks a question in two parts: Part A asks about a passage, and Part B asks which sentence from the passage supports the answer (sometimes “choose two”). This practises exactly that, with short, concrete passages. It targets the Colorado Academic Standards for Reading, Writing and Communicating, standard 2 (reading for all purposes), grades 3–5: refer to details and examples in a text when explaining what it says and when drawing inferences.</p>
+        <p>Steps fade the help: in Step 1 the question is literal and the proof sentence is outlined; in Step 2 it is outlined only after “Help”; in Step 3 the question needs an inference (a feeling or a reason that is not said outright), and the clue words are explained after “Help”; in Step 4 two sentences must be chosen. Every round has 5 passages and always looks the same.</p>
+        <p>Nothing is timed or scored. A wrong choice is not marked wrong: it quietly fades (errorless learning). No sound is used. Inference questions name feelings plainly and say why, which helps learners who find unstated feelings hard.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden aria-live="polite">
+      <div class="progress" id="progress" aria-label="Passages in this round"></div>
+      <h2 id="ptitle"></h2>
+      <div class="passage" id="passage"></div>
+      <p class="part" id="part"></p>
+      <p class="say" id="say"></p>
+      <div class="choices" id="choices"></div>
+      <p class="buttons"><button type="button" class="quiet" id="help" hidden>Help</button><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+    </section>
+  </main>
+</body>
+</html>

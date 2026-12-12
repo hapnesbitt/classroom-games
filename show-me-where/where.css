@@ -1,0 +1,35 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --bg: #f2f4f8; --ink: #1d2433; --muted: #4a5468; --card: #fff; --edge: #d3d9e4; --accent: #3a5fa0; --ten: #5b8bd6; --one: #e3a33b; --gone: #e6e8ec; --hint: #2e8b6f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; text-align: center; }
+h1 { font-size: 2rem; margin: 4px 0 12px; }
+.back { text-align: left; margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; font-weight: 700; min-height: 56px; padding: 12px 22px; border-radius: 14px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button.link { background: none; border: 0; color: var(--accent); text-decoration: underline; min-height: 0; padding: 0; font-weight: 400; }
+button:focus-visible, a:focus-visible { outline: 3px solid #e0a526; outline-offset: 3px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 12px 0; }
+button.tile { background: var(--card); color: var(--ink); border-color: var(--edge); text-align: left; padding: 18px; font-weight: 400; }
+button.tile b { display: block; color: var(--accent); }
+.adults { text-align: left; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; padding: 10px 16px; margin-top: 16px; font-size: 1rem; }
+.progress { display: flex; gap: 10px; justify-content: center; margin: 6px 0 12px; }
+.progress span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent); }
+.progress span.on { background: var(--accent); }
+.hint { outline: 4px solid var(--hint); outline-offset: 4px; }
+.passage { text-align: left; background: var(--card); border: 2px solid var(--edge); border-radius: 16px; padding: 12px; line-height: 1.6; }
+.passage button { display: block; width: 100%; text-align: left; background: none; color: var(--ink); border: 2px solid transparent; font-weight: 400; min-height: 48px; padding: 6px 10px; margin: 2px 0; cursor: default; }
+.passage.pick button { cursor: pointer; border-color: var(--edge); }
+.passage button.faded { opacity: .3; pointer-events: none; }
+.passage button.proof { background: #e3f3ec; border-color: var(--hint); }
+.passage mark { background: #fbe7b5; color: inherit; padding: 0 2px; border-radius: 3px; }
+.part { font-weight: 700; color: var(--muted); margin: 14px 0 0; }
+.say { font-size: 1.3rem; font-weight: 700; min-height: 2em; margin: 4px 0 8px; }
+.choices { display: flex; flex-direction: column; gap: 10px; align-items: center; min-height: 64px; }
+.choices button { min-width: 260px; background: var(--card); color: var(--ink); border-color: var(--accent); }
+.choices button.faded { opacity: .25; pointer-events: none; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+[hidden] { display: none !important; }
