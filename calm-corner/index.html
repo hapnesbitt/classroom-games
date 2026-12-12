@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Calm corner: four calm-down activities for the classroom. Lion, bunny and bumblebee breathing, 5-4-3-2-1 grounding, How am I feeling?, and In my control. No sound, no score, no sign-in.">
+  <title>Calm corner</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="calm.css">
+  <script src="calm.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Calm corner home</button></p>
+    <h1>Calm corner</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">What would help right now?</h2>
+      <div class="animals">
+        <button type="button" class="tile" data-go="pick"><span class="emoji" aria-hidden="true">🫧</span> Breathing</button>
+        <button type="button" class="tile" data-go="ground"><span class="emoji" aria-hidden="true">🖐️</span> 5-4-3-2-1</button>
+        <button type="button" class="tile" data-go="feel"><span class="emoji" aria-hidden="true">🙂</span> How am I feeling?</button>
+        <button type="button" class="tile" data-go="control"><span class="emoji" aria-hidden="true">⭕</span> In my control</button>
+      </div>
+    </section>
+
+    <section id="pick" hidden aria-labelledby="pick-h">
+      <h2 id="pick-h">Pick a breath</h2>
+      <div class="animals">
+        <button type="button" class="animal" data-animal="lion"><span class="emoji" aria-hidden="true">🦁</span> Lion</button>
+        <button type="button" class="animal" data-animal="bunny"><span class="emoji" aria-hidden="true">🐰</span> Bunny</button>
+        <button type="button" class="animal" data-animal="bee"><span class="emoji" aria-hidden="true">🐝</span> Bumblebee</button>
+      </div>
+      <p class="cycles">
+        <label for="cycles">How many breaths?</label>
+        <select id="cycles"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select>
+      </p>
+    </section>
+
+    <section id="howto" hidden aria-labelledby="howto-h">
+      <h2 id="howto-h"></h2>
+      <ol id="steps"></ol>
+      <p class="buttons"><button type="button" id="start">Start</button> <button type="button" class="quiet" id="change">Pick another</button></p>
+    </section>
+
+    <section id="breathe" hidden aria-label="Breathing">
+      <div class="stage"><div id="shape" class="shape"><span id="face" class="emoji big" aria-hidden="true"></span></div></div>
+      <p id="words" class="words" aria-live="polite"></p>
+      <p id="count" class="count"></p>
+      <p class="buttons"><button type="button" class="quiet" id="stop">Stop</button></p>
+    </section>
+
+    <section id="done" hidden aria-labelledby="done-h">
+      <h2 id="done-h">Nice job!</h2>
+      <p>How do you feel now? You can take more breaths, or go back to class when you are ready.</p>
+      <p class="buttons"><button type="button" id="again">Again</button> <button type="button" class="quiet" id="other">Calm corner home</button></p>
+    </section>
+
+    <section id="ground" hidden aria-labelledby="ground-h">
+      <h2 id="ground-h">5-4-3-2-1</h2>
+      <p id="g-step" class="count"></p>
+      <p id="g-words" class="words"></p>
+      <div id="g-dots" class="dots"></div>
+      <p id="g-found" class="count" aria-live="polite"></p>
+      <p class="buttons"><button type="button" class="quiet" id="g-back">Back</button> <button type="button" id="g-next">Next</button></p>
+    </section>
+
+    <section id="feel" hidden aria-labelledby="feel-h">
+      <h2 id="feel-h">How am I feeling?</h2>
+      <p>Tap the face that looks like how you feel.</p>
+      <div id="faces" class="faces"></div>
+      <div id="f-idea" class="idea" hidden><p id="f-text" class="words"></p><p class="buttons"><button type="button" id="f-try"></button> <button type="button" class="quiet" id="f-other">Pick a different feeling</button></p></div>
+    </section>
+
+    <section id="control" hidden aria-labelledby="control-h">
+      <h2 id="control-h">In my control</h2>
+      <p id="c-left" class="count"></p>
+      <p id="c-card" class="card-text words"></p>
+      <p class="buttons"><button type="button" id="c-yes">In my control</button> <button type="button" id="c-no" class="alt">Not in my control</button></p>
+      <p id="c-msg" class="count" aria-live="polite"></p>
+      <div class="sorted"><div><h3>In my control</h3><ul id="c-in"></ul></div><div><h3>Not in my control</h3><ul id="c-out"></ul></div></div>
+    </section>
+
+    <footer><p>Go at your own pace. If the shape moves too fast, breathe slower: there is no wrong way.</p></footer>
+  </main>
+</body>
+</html>
