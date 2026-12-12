@@ -34,6 +34,66 @@ const PASSAGES = [
   { t: 'First day', s: ['Omar was new at Pine Hill School.', 'He stood by the wall at recess and watched the others play.', 'A girl named Rosa walked over with a ball.', 'She asked if he wanted to play four square.', 'By the end of recess, Omar and Rosa were laughing together.'],
     lit: { q: 'What game did Rosa ask Omar to play?', a: 'Four square', w: ['Tag', 'Soccer'], p: [3] },
     inf: { q: 'How did Omar feel at the start of recess?', a: 'Alone', w: ['Silly', 'Proud'], p: [0, 1], clue: 'He was new and stood by himself, only watching. Being by yourself when others play can feel lonely.' } },
+  { t: 'How bees make honey', s: ['Honeybees visit flowers to drink a sweet liquid called nectar.', 'They carry the nectar back to the hive in a special stomach.', 'Inside the hive, the bees put the nectar into wax cells.', 'They fan their wings over the cells to dry the nectar out.', 'Slowly, the thin nectar turns into thick honey.'],
+    lit: { q: 'Where do bees put the nectar in the hive?', a: 'Into wax cells', w: ['Into flowers', 'Into the ground'], p: [2] },
+    inf: { q: 'Why do bees fan their wings over the cells?', a: 'To help nectar become honey', w: ['To keep warm', 'To fly away'], p: [3, 4], clue: 'Fanning dries the nectar. Then the nectar turns into thick honey. So fanning helps make honey.' } },
+  { t: 'Penguin dads', s: ['Emperor penguins live in Antarctica, one of the coldest places on Earth.', 'The mother lays one egg and then goes to sea to eat.', 'The father holds the egg on his feet under a warm fold of skin.', 'He does not eat for about two months while he waits.', 'When the mother comes back, the chick has hatched.'],
+    lit: { q: 'Where does the father keep the egg?', a: 'On his feet', w: ['In a nest', 'In the sea'], p: [2] },
+    inf: { q: 'Why does the father hold the egg on his feet?', a: 'To keep the egg off the cold ice', w: ['Because he is hungry', 'To hide it from the mother'], p: [0, 2], clue: 'Antarctica is very cold. His feet and warm skin keep the egg warm and off the ice.' } },
+  { t: 'The first library card', s: ['Today Ana was old enough to get her own library card.', 'She wrote her name on the line in her best letters.', 'The librarian stamped the card and handed it to her.', 'Ana held it with both hands all the way to the shelves.', 'She checked out five books, the most she was allowed.'],
+    lit: { q: 'How many books did Ana check out?', a: 'Five', w: ['One', 'Ten'], p: [4] },
+    inf: { q: 'How did Ana feel about her card?', a: 'Proud', w: ['Bored', 'Angry'], p: [1, 3], clue: 'She wrote her best letters and held the card carefully with both hands. People do that with things they are proud of.' } },
+  { t: 'Why leaves change color', s: ['Leaves are green because of something called chlorophyll.', 'Chlorophyll helps a tree make food from sunlight.', 'In fall, the days get shorter and colder.', 'The tree stops making chlorophyll, and the green fades away.', 'Then the yellow and orange colors that were hiding can be seen.'],
+    lit: { q: 'What makes leaves green?', a: 'Chlorophyll', w: ['Rain', 'Orange paint'], p: [0] },
+    inf: { q: 'Why do leaves turn yellow in fall?', a: 'The green fades and shows hidden colors', w: ['The leaves get wet', 'Animals paint them'], p: [3, 4], clue: 'The green goes away. The yellow was there all along, hiding under the green.' } },
+  { t: 'The spelling bee', s: ['Kai had practiced his spelling words every night for two weeks.', 'On the stage, his hands were shaking.', 'The judge said, "Please spell planet."', 'Kai closed his eyes and spelled it slowly and correctly.', 'He walked back to his seat with a big smile.'],
+    lit: { q: 'What word did Kai spell?', a: 'Planet', w: ['Practice', 'Stage'], p: [2] },
+    inf: { q: 'How did Kai feel on the stage at first?', a: 'Nervous', w: ['Sleepy', 'Silly'], p: [1, 3], clue: 'His hands were shaking, and he closed his eyes to focus. Shaking hands often mean someone is nervous.' } },
+  { t: 'Recycling cans', s: ['An aluminum can can be recycled again and again.', 'At a recycling plant, cans are cleaned and melted down.', 'The melted metal is pressed into thin sheets.', 'The sheets are made into new cans.', 'A recycled can can be back on a store shelf in about two months.'],
+    lit: { q: 'What happens to cans after they are cleaned?', a: 'They are melted down', w: ['They are buried', 'They are painted'], p: [1] },
+    inf: { q: 'Why is recycling cans useful?', a: 'Old cans become new cans', w: ['Cans taste better', 'It makes more trash'], p: [0, 3], clue: 'Cans can be recycled again and again, and they are made into new cans. Nothing is wasted.' } },
+  { t: 'The broken vase', s: ['Mila was throwing a ball inside, even though she knew the rule.', 'The ball hit Mom’s blue vase, and it fell and cracked.', 'Mila stared at the pieces and her face got hot.', 'When Mom came in, Mila said, "I did it. I am sorry."', 'Mom hugged her and they cleaned up together.'],
+    lit: { q: 'What did the ball hit?', a: 'A blue vase', w: ['A window', 'The TV'], p: [1] },
+    inf: { q: 'How did Mila feel after the vase broke?', a: 'Sorry', w: ['Happy', 'Brave'], p: [2, 3], clue: 'Her face got hot, and she said "I am sorry." She knew she broke the rule.' } },
+  { t: 'Desert plants', s: ['Deserts get very little rain.', 'A cactus can store water inside its thick stem.', 'Its sharp spines keep thirsty animals from biting it.', 'Many cactus roots spread out wide, just under the ground.', 'When rain does fall, the roots soak it up fast.'],
+    lit: { q: 'Where does a cactus store water?', a: 'In its thick stem', w: ['In its spines', 'In the sky'], p: [1] },
+    inf: { q: 'Why are cactus roots wide and close to the top of the ground?', a: 'To catch rain quickly', w: ['To hold up the spines', 'To scare animals'], p: [3, 4], clue: 'The roots are just under the ground, and they soak up rain fast. Rain is rare, so catching it fast matters.' } },
+  { t: 'Sharing the swing', s: ['There was only one swing left at the park.', 'Theo got to it first and started to swing.', 'He saw a little boy standing nearby, watching.', 'Theo counted ten more swings and then hopped off.', '"Your turn," he said, and held the swing still.'],
+    lit: { q: 'How many more swings did Theo count?', a: 'Ten', w: ['Two', 'Twenty'], p: [3] },
+    inf: { q: 'What kind of person is Theo?', a: 'Kind', w: ['Mean', 'Lazy'], p: [2, 4], clue: 'He noticed the boy waiting and gave him a turn. Giving others a turn is kind.' } },
+  { t: 'The Moon’s light', s: ['The Moon looks bright at night, but it does not make its own light.', 'Sunlight shines on the Moon.', 'The Moon’s surface bounces that light toward Earth.', 'As the Moon moves around Earth, we see different amounts of its sunny side.', 'That is why the Moon seems to change shape.'],
+    lit: { q: 'Does the Moon make its own light?', a: 'No', w: ['Yes', 'Only in summer'], p: [0] },
+    inf: { q: 'Why does the Moon seem to change shape?', a: 'We see different parts of its sunny side', w: ['It breaks into pieces', 'Clouds cut it'], p: [3, 4], clue: 'The Moon moves, so we see more or less of its lit side. That makes it look like it changes shape.' } },
+  { t: 'Making pancakes', s: ['On Sunday, Dad and Zoe made pancakes.', 'Zoe cracked two eggs into the bowl.', 'She forgot to stir the flour well, so the batter was lumpy.', 'The first pancake came out flat and hard.', 'Zoe stirred the batter again, and the next ones were fluffy.'],
+    lit: { q: 'How many eggs did Zoe crack?', a: 'Two', w: ['One', 'Six'], p: [1] },
+    inf: { q: 'Why was the first pancake hard?', a: 'The batter was not stirred well', w: ['The pan was cold', 'Dad dropped it'], p: [2, 4], clue: 'The batter was lumpy because she did not stir it. After she stirred it, the pancakes were good.' } },
+  { t: 'Animal helpers', s: ['Some dogs are trained to help people who cannot see.', 'These guide dogs learn to stop at curbs and steps.', 'They lead their owners around holes and poles.', 'When a guide dog wears its harness, it is working.', 'People should not pet a guide dog that is working.'],
+    lit: { q: 'What do guide dogs stop at?', a: 'Curbs and steps', w: ['Every tree', 'Food stores'], p: [1] },
+    inf: { q: 'Why should people not pet a working guide dog?', a: 'It needs to pay attention to its job', w: ['It bites', 'It is sleeping'], p: [3, 4], clue: 'The harness means it is working. Petting could distract it from keeping its owner safe.' } },
+  { t: 'The kite', s: ['Grandma gave Eli a red kite for his birthday.', 'On the first try, the kite crashed into the grass.', 'Eli ran faster and let the string out slowly.', 'The wind caught the kite, and it rose high over the trees.', 'Eli shouted, "Grandma, look!"'],
+    lit: { q: 'What color was the kite?', a: 'Red', w: ['Blue', 'Green'], p: [0] },
+    inf: { q: 'How did Eli feel when the kite flew?', a: 'Excited', w: ['Sad', 'Tired'], p: [3, 4], clue: 'The kite rose high, and he shouted for Grandma to look. Shouting "look!" shows excitement.' } },
+  { t: 'Sleep', s: ['Kids need about nine to twelve hours of sleep each night.', 'While you sleep, your brain sorts what you learned that day.', 'Your body also grows and heals during sleep.', 'Without enough sleep, it is harder to pay attention.', 'Screens at bedtime can make it harder to fall asleep.'],
+    lit: { q: 'How many hours of sleep do kids need?', a: 'About nine to twelve', w: ['About two', 'About twenty'], p: [0] },
+    inf: { q: 'Why is sleep important for school?', a: 'It helps you learn and pay attention', w: ['It makes you taller at school', 'It is a school rule'], p: [1, 3], clue: 'Sleep helps your brain sort what you learned, and without it, paying attention is harder.' } },
+  { t: 'The puppy', s: ['Jada’s family brought home a puppy named Biscuit.', 'Biscuit chewed one of Jada’s shoes on the first day.', 'Jada put her shoes in the closet and gave Biscuit a chew toy.', 'After that, Biscuit chewed only the toy.', 'Jada patted him and said, "Good choice."'],
+    lit: { q: 'What is the puppy’s name?', a: 'Biscuit', w: ['Jada', 'Cookie'], p: [0] },
+    inf: { q: 'How did Jada solve the problem?', a: 'She gave Biscuit something else to chew', w: ['She sent Biscuit away', 'She bought new shoes'], p: [2, 3], clue: 'She hid the shoes and gave a chew toy. Then Biscuit only chewed the toy.' } },
+  { t: 'Volcanoes', s: ['Deep under the ground, it is hot enough to melt rock.', 'Melted rock under the ground is called magma.', 'Sometimes magma pushes up through a crack in the Earth.', 'When it comes out, it is called lava.', 'Over many years, cooled lava can build a mountain.'],
+    lit: { q: 'What is melted rock under the ground called?', a: 'Magma', w: ['Lava', 'Sand'], p: [1] },
+    inf: { q: 'How can a volcano become a mountain?', a: 'Lava cools and piles up over time', w: ['People build it', 'Snow piles up'], p: [3, 4], clue: 'Lava comes out and cools. Over many years, the cooled lava builds up into a mountain.' } },
+  { t: 'The class play', s: ['Noah wanted to be the king in the class play.', 'The teacher picked Noah to be a tree instead.', 'Noah looked at the floor and did not say anything.', 'Later, his friend said trees get to stand on stage the whole time.', 'Noah stood up straight and practiced holding his branches high.'],
+    lit: { q: 'What part did Noah get?', a: 'A tree', w: ['The king', 'A dog'], p: [1] },
+    inf: { q: 'How did Noah feel at the end?', a: 'Better about his part', w: ['Still upset', 'Angry at his friend'], p: [3, 4], clue: 'His friend said something good about being a tree. Then he stood up straight and practiced. His feelings changed.' } },
+  { t: 'Hummingbirds', s: ['Hummingbirds are some of the smallest birds in the world.', 'Their wings can beat more than fifty times each second.', 'Flying this way uses a lot of energy.', 'So hummingbirds must eat many times every hour.', 'They drink nectar from flowers with their long beaks.'],
+    lit: { q: 'How do hummingbirds drink nectar?', a: 'With their long beaks', w: ['With their feet', 'With their wings'], p: [4] },
+    inf: { q: 'Why do hummingbirds eat so often?', a: 'Their fast wings use lots of energy', w: ['They are bored', 'Flowers are big'], p: [1, 3], clue: 'Their wings beat very fast, which uses energy. So they must eat many times an hour.' } },
+  { t: 'Snow day', s: ['Isla looked out the window and saw deep white snow.', 'The radio said school was closed for the day.', 'She pulled on her boots, hat and two pairs of mittens.', 'She and her brother built a snowman taller than the mailbox.', 'They came in with red cheeks and cups of cocoa.'],
+    lit: { q: 'What did they build?', a: 'A snowman', w: ['A fort', 'A sled'], p: [3] },
+    inf: { q: 'Why did Isla wear two pairs of mittens?', a: 'It was very cold', w: ['She lost one pair', 'They were new'], p: [0, 4], clue: 'There was deep snow, and they came back with red cheeks. It was cold, so she kept her hands warm.' } },
+  { t: 'Saving water', s: ['People use clean water every day for drinking, cooking and washing.', 'Some places do not get much rain.', 'Turning off the tap while you brush your teeth saves water.', 'Fixing a dripping faucet can save many gallons a week.', 'Small steps like these help make sure there is enough water for everyone.'],
+    lit: { q: 'What can save water while you brush your teeth?', a: 'Turning off the tap', w: ['Brushing faster', 'Using hot water'], p: [2] },
+    inf: { q: 'What is the main idea?', a: 'Small steps help save water', w: ['Rain is bad', 'Faucets are fun'], p: [3, 4], clue: 'The passage gives ways to save water, and the last sentence says small steps help. That is the big idea.' } },
 ];
 
 let step = 1, round = [], idx = 0, p = null;
@@ -41,7 +101,16 @@ function shuffled(xs) { return xs.map((x) => [Math.random(), x]).sort((m, n) => 
 function show(id) { for (const s of ['home', 'play', 'done']) $(s).hidden = s !== id; $('tohome').hidden = id === 'home'; }
 function say(t) { $('say').textContent = t; }
 
-function newRound() { round = shuffled(PASSAGES).slice(0, 5); idx = 0; }
+// A deck: every passage is used once before any repeats (kept only while the page is open).
+let deck = [];
+function newRound() {
+  round = [];
+  while (round.length < 5) {
+    if (!deck.length) deck = shuffled(PASSAGES.filter((x) => !round.includes(x)));
+    round.push(deck.pop());
+  }
+  idx = 0;
+}
 function drawPassage(pickable) {
   const box = $('passage'); box.innerHTML = ''; box.classList.toggle('pick', pickable);
   p.text.s.forEach((line, i) => {
