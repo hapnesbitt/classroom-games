@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Trade a ten: calm subtraction practice that moves from blocks to pictures to digits, for learners who are ready to learn regrouping. No timer, no score, no sign-in.">
+  <title>Trade a ten</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="ten.css">
+  <script src="ten.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Trade a ten</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="1"><b>Step 1</b> Take away with blocks<br><small>There are enough ones.</small></button>
+        <button type="button" class="tile" data-step="2"><b>Step 2</b> Trade a ten, with blocks<br><small>Sometimes you need more ones.</small></button>
+        <button type="button" class="tile" data-step="3"><b>Step 3</b> Trade a ten, with pictures<br><small>Help comes when you ask.</small></button>
+        <button type="button" class="tile" data-step="4"><b>Step 4</b> Trade a ten, with numbers<br><small>Write it the grown-up way.</small></button>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each step is the same kind of problem, shown a little more abstractly: blocks you tap (concrete), then flat pictures (representational), then digits in tens and ones columns (abstract). Every round has 5 problems and always looks the same.</p>
+        <p>Nothing is timed and nothing is scored. A wrong choice is not marked wrong: it quietly fades so only right choices remain (errorless learning). In Step 2 the next move is always shown; in Step 3 it is shown only after “Help”; in Step 4 the blocks are one tap away.</p>
+        <p>The words are “trade a ten for ten ones”, not “borrow”: nothing is given back. No sound is used.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden aria-live="polite">
+      <p class="problem" id="problem"></p>
+      <div class="progress" id="progress" aria-label="Problems in this round"></div>
+      <div id="blocks" class="blocks">
+        <div class="col"><p class="colh">Tens</p><div id="tens" class="tens"></div></div>
+        <div class="col"><p class="colh">Ones</p><div id="ones" class="ones"></div></div>
+      </div>
+      <div id="digits" class="digits" hidden></div>
+      <p class="say" id="say"></p>
+      <div class="choices" id="choices"></div>
+      <p class="buttons"><button type="button" class="quiet" id="help" hidden>Help</button><button type="button" class="quiet" id="show" hidden>Show the blocks</button><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+    </section>
+  </main>
+</body>
+</html>
