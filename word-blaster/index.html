@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Word blaster: drive a car with a blaster and blast the crate with the right word. Heart words, spelling and rhymes. No crashes, no game over, no sign-in.">
+  <title>Word blaster</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="blaster.css">
+  <script src="../compat.js"></script>
+  <script src="../heart-words/words.js" defer></script>
+  <script src="words.js" defer></script>
+  <script src="blaster.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a></p>
+    <h1>Word blaster</h1>
+
+    <section id="pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">Pick your track</h2>
+      <div class="tracks">
+        <button type="button" class="tile" data-mode="heart"><b>Heart words</b><small>🔊 hear it, blast it</small></button>
+        <button type="button" class="tile" data-mode="spell"><b>Spelling</b><small>fr_end</small></button>
+        <button type="button" class="tile" data-mode="rhyme"><b>Rhymes</b><small>cat → hat</small></button>
+      </div>
+      <p class="options">
+        <label for="level">Level</label>
+        <select id="level"><option value="1" selected>1 · 2 lanes</option><option value="2">2 · 3 lanes</option><option value="3">3 · 4 lanes</option></select>
+        <label for="speed">Speed</label>
+        <select id="speed"><option value="0.6" selected>Slow</option><option value="1">Medium</option><option value="1.5">Fast</option></select>
+        <label class="check"><input type="checkbox" id="sound"> Sound</label>
+      </p>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each race is 10 words. A row of word crates rolls down the road; one is right. Steer with the arrow keys (or the ◀ ▶ buttons, or by tapping a lane) and blast with the space bar or the Blast button. Press R or the 🔊 button to hear the word again. A wrong crate just wobbles and stays, and a row that rolls past comes back, so nobody crashes or loses. Stars count first-try hits only.</p>
+        <p><b>Heart words:</b> the device voice says one of the 60 words from the Heart words game; blast that word. Level 1 uses the first 20 words, level 2 the first 40, level 3 all 60. If the device has no voice, the word shows for a moment instead (and again each time 🔊 is pressed). <b>Spelling:</b> the word is said and shown with a gap; blast the missing letter. Level 1 is short-vowel words (c_t), level 2 is one letter of a heart word, level 3 is the two-letter heart part (fr__nd). Wrong letters never make another real word. <b>Rhymes:</b> blast the word that rhymes. Level 1 uses six short-vowel families (-at, -an, -ig, -op, -un, -ug), level 2 all twelve, level 3 adds longer ones like -ight, -ake and -ell. The wrong crates are never from the same family.</p>
+        <p>Levels add lanes (2, 3 then 4 crates) and a little speed; the Speed menu sets the pace, and reduced-motion settings keep it slow. Sound effects are off unless you turn them on; the word voice uses the device's own speech. Nothing is saved or sent anywhere.</p>
+      </details>
+    </section>
+
+    <section id="race" hidden aria-label="Race">
+      <div class="prompt">
+        <button type="button" id="say" class="say" aria-label="Hear the word again">🔊</button>
+        <p id="problem" class="problem" aria-live="polite"></p>
+      </div>
+      <div class="road-wrap"><canvas id="road" width="360" height="540" aria-label="The road: lanes of word crates coming toward your car"></canvas></div>
+      <p id="msg" class="msg" aria-live="polite"></p>
+      <div class="controls">
+        <button type="button" id="left" aria-label="Steer left">◀</button>
+        <button type="button" id="blast" class="blast">Blast!</button>
+        <button type="button" id="right" aria-label="Steer right">▶</button>
+      </div>
+      <p class="small"><span id="stars"></span> · <button type="button" class="link" id="pause">Pause</button> · <button type="button" class="link" id="quit">New track</button></p>
+    </section>
+
+    <section id="finish" hidden aria-labelledby="finish-h">
+      <h2 id="finish-h" tabindex="-1">Finish line! 🏁</h2>
+      <p id="finish-text"></p>
+      <p class="buttons"><button type="button" id="again">Race again</button> <button type="button" id="up">Next level</button> <button type="button" class="quiet" id="other">New track</button></p>
+    </section>
+  </main>
+</body>
+</html>

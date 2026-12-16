@@ -51,3 +51,4 @@ main.doc dt { font-weight: 700; margin-top: 14px; }
 main.doc dd { margin: 4px 0 0; }
 .muted { color: var(--muted); font-size: 1rem; }
 .card.climbr { border-top: 8px solid #2e6b4f; }
+.card.wblast { border-top: 8px solid #d35400; }
