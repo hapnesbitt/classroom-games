@@ -1,0 +1,44 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --bg: #f6f3ec; --ink: #1d2433; --muted: #4a5468; --card: #fff; --edge: #dcd5c6; --accent: #3a5ba0; --start: #1f9d55; --done: #4f7fd1; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 900px; margin: 0 auto; padding: 16px 16px 40px; }
+h1 { font-size: 2rem; margin: 4px 0 10px; text-align: center; }
+h2 { font-size: 1.3rem; }
+.back { margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; font-weight: 700; min-height: 56px; min-width: 56px; padding: 12px 22px; border-radius: 14px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button.link { background: none; border: 0; color: var(--accent); text-decoration: underline; min-height: 0; min-width: 0; padding: 0; font-weight: 400; }
+button:focus-visible, a:focus-visible, input:focus-visible { outline: 3px solid #e0a526; outline-offset: 3px; }
+.sets, .sizes { display: flex; gap: 12px; flex-wrap: wrap; }
+button.set, button.tol { background: var(--card); color: var(--accent); min-width: 96px; }
+button.set[aria-pressed="true"], button.tol[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 10px; }
+button.letter { background: var(--card); color: var(--ink); border-color: var(--edge); font-size: 1.6rem; padding: 6px; }
+.few { display: flex; gap: 12px; flex-wrap: wrap; }
+.few input { font: inherit; min-height: 56px; padding: 8px 14px; border: 2px solid var(--edge); border-radius: 14px; flex: 1; min-width: 180px; }
+.opts { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; }
+.check { display: inline-flex; align-items: center; gap: 10px; min-height: 56px; }
+.check input { width: 28px; height: 28px; }
+.adults { background: var(--card); border: 2px solid var(--edge); border-radius: 14px; padding: 10px 16px; margin-top: 24px; font-size: 1rem; }
+.adults summary { min-height: 44px; cursor: pointer; font-weight: 700; }
+.say { text-align: center; font-size: 1.3rem; font-weight: 700; min-height: 2em; margin: 6px 0; }
+.pad { background: var(--card); border: 2px solid var(--edge); border-radius: 18px; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.pad svg { display: block; width: 100%; height: 62vh; min-height: 300px; touch-action: none; }
+.guide { stroke: #b9c3d6; stroke-width: 1.2; }
+.guide.mid { stroke-dasharray: 6 6; }
+.guide.desc { stroke: #dfe4ee; }
+.track { fill: none; stroke: #e3e1dc; stroke-linecap: round; stroke-linejoin: round; }
+.track.now { stroke: #d3d0c8; }
+.ink { fill: none; stroke: var(--done); stroke-linecap: round; stroke-linejoin: round; }
+.ink.full { stroke: var(--done); }
+.startdot { fill: var(--start); }
+.arrow { fill: #2b3a55; }
+.num { font: 700 11px "Atkinson Hyperlegible", sans-serif; fill: #2b3a55; }
+.model { fill: #e0a526; }
+.star { fill: #f2c14e; stroke: #c9962a; stroke-width: 2; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+[hidden] { display: none !important; }

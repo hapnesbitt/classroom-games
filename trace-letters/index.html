@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Trace a letter: follow the green dot and arrow to trace uppercase, lowercase letters and numbers with a finger. Errorless, calm, no timer, no score.">
+  <title>Trace a letter</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="trace.css">
+  <script src="letters.js" defer></script>
+  <script src="trace.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a letter</button></p>
+    <h1>Trace a letter</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a letter</h2>
+      <div class="sets" role="radiogroup" aria-label="Letter set">
+        <button type="button" class="set" data-set="upper" aria-pressed="true">A B C</button>
+        <button type="button" class="set" data-set="lower" aria-pressed="false">a b c</button>
+        <button type="button" class="set" data-set="digit" aria-pressed="false">1 2 3</button>
+      </div>
+      <p class="buttons"><button type="button" id="inorder">Go in order</button></p>
+      <div class="grid" id="grid"></div>
+      <h2><label for="mine">Practise a few letters</label></h2>
+      <p class="few"><input id="mine" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" placeholder="for example: cat"> <button type="button" id="gofew">Trace these</button></p>
+      <h2>Settings</h2>
+      <div class="opts">
+        <div class="sizes" role="radiogroup" aria-label="How close the finger must stay">
+          <button type="button" class="tol" data-tol="easy" aria-pressed="true">Easy</button>
+          <button type="button" class="tol" data-tol="medium" aria-pressed="false">Medium</button>
+        </div>
+        <label class="check"><input type="checkbox" id="bigdots"> Bigger dots</label>
+        <label class="check"><input type="checkbox" id="speak"> Say the letter</label>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each letter is drawn as thick grey paths on a three-line guide (top line, dashed middle line, baseline). The green dot shows where to start and the small arrow shows which way to go. Strokes are traced one at a time, in order; the next start dot appears when a stroke is finished.</p>
+        <p>Formation follows the common US kindergarten (ball-and-stick) conventions: start at the top, tall lines go down, across-lines go left to right, and round letters (c, o, a, d, g, q) start near the top right and go “back” around. Programmes differ on a few letters (for example whether T starts with the top line, or whether b, m, n and h retrace up the stick); adjust your verbal cues to the programme you use.</p>
+        <p>This is errorless practice. Ink follows the finger only while it stays close to the path and moves forward. Going off the path, or the wrong way, simply pauses: no buzz, no red, no “wrong”. Lifting the finger keeps the progress made. Nothing is timed or scored, and there is no sound unless “Say the letter” is switched on (it uses the device’s built-in voice).</p>
+        <p><b>Easy</b> accepts a finger quite far from the line; <b>Medium</b> asks it to stay closer. “Bigger dots” enlarges the start dots and arrows. “Show me” moves a dot along the strokes once to model the letter; with reduced motion switched on in the device settings, it shows all start dots, numbers and arrows instead.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="pad" id="pad"></div>
+      <p class="buttons"><button type="button" class="quiet" id="showme">Show me</button><button type="button" class="quiet" id="again">Start over</button><button type="button" id="next" hidden>Next</button></p>
+    </section>
+  </main>
+</body>
+</html>

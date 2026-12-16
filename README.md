@@ -33,6 +33,10 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
   typed answers (equivalent forms accepted), select two / select all, two-part A→B items, equation-for-a-story; 38
   generators checked on 76,000 questions.
 
+- **Trace a letter** (`trace-letters/`): finger tracing of A–Z, a–z and 0–9 on handwriting lines, kindergarten stroke
+  order with start dots and arrows; ink advances only forward along the stroke within a tolerance (Easy/Medium), "Show me"
+  models the letter. Every glyph machine-traced in tests.
+
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
