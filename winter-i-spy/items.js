@@ -13,7 +13,7 @@
         `<rect x="28" y="70" width="44" height="18" rx="4" fill="#ffffff" stroke="#c9d5e2" stroke-width="3"/><path d="M40 40 h20 M40 50 h20" stroke="#f6b3bd" stroke-width="4"/>` },
     { id: "hat", one: "hat", many: "hats",
       svg: `<path d="M18 74 C18 36 82 36 82 74z" fill="#2b5d9b"/><rect x="14" y="70" width="72" height="16" rx="6" fill="#e0a526"/>` +
-        `<circle cx="50" cy="24" r="10" fill="#ffffff" stroke="#c9d5e2" stroke-width="3"/><path d="M30 58 h40" stroke="#7fb0e6" stroke-width="5"/>` },
+        `<circle cx="50" cy="38" r="10" fill="#ffffff" stroke="#c9d5e2" stroke-width="3"/><path d="M30 58 h40" stroke="#7fb0e6" stroke-width="5"/>` },
     { id: "snowflake", one: "snowflake", many: "snowflakes",
       svg: `<g stroke="#3d7bb8" stroke-width="6" stroke-linecap="round" fill="none">` +
         [0, 60, 120].map((r) => `<g transform="rotate(${r} 50 50)"><path d="M50 10 V90"/><path d="M40 20 L50 30 L60 20 M40 80 L50 70 L60 80"/></g>`).join("") + `</g>` },
