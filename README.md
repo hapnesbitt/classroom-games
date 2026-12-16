@@ -10,6 +10,11 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
   pictures, then tens/ones columns); errorless choices, prompts that fade, no timer or sound. For learners who can do 18 − 7 but not 17 − 8.
 - **Show me where** (`show-me-where/`): CMAS-style two-part reading questions (Part A answer, Part B tap the proof sentence;
   Step 4 is “choose two”), literal to inference, errorless, help that fades, no timer or sound. Grades 3–5 reading standard 2.
+- **Timeline line-up** (`timeline-line-up/`): put 3, 5 or 8 events in order (U.S. history, inventions, space, Colorado);
+  tap the earliest and it joins the line with its year. Errorless, hint button, no timer or sound. Decks in `decks.js`.
+
+**Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
+changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
 No sign-in, no ads, no analytics, no third-party requests (each page has a Content Security Policy that allows only its own
 files). Fonts: Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/OFL.txt`).

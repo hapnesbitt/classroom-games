@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Timeline line-up: put events in order, from the printing press to the James Webb telescope. Calm and untimed. No sign-in, no score.">
+  <title>Timeline line-up</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="timeline.css">
+  <script src="decks.js" defer></script>
+  <script src="timeline.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a deck</button></p>
+    <h1>Timeline line-up</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a deck</h2>
+      <div class="decks" id="decks"></div>
+      <h2>How many cards?</h2>
+      <div class="sizes" role="radiogroup" aria-label="How many cards">
+        <button type="button" class="size" data-n="3" aria-pressed="true">3</button>
+        <button type="button" class="size" data-n="5" aria-pressed="false">5</button>
+        <button type="button" class="size" data-n="8" aria-pressed="false">All 8</button>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each round deals 3, 5 or all 8 events from one deck. The student taps the event that happened first; it moves onto the timeline and shows its year. Then the next, until the line is complete.</p>
+        <p>Nothing is timed or scored. A wrong choice is not marked wrong: it quietly fades for that turn and comes back on the next (errorless learning). “Hint” outlines the right card. No sound is used.</p>
+        <p>Dates are the commonly taught year of each event; “about” marks a date historians give as approximate.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <p class="deckname" id="deckname"></p>
+      <ol class="line" id="line" aria-label="Your timeline, earliest first"></ol>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="pile" id="pile"></div>
+      <p class="buttons"><button type="button" class="quiet" id="hint">Hint</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>The timeline is complete.</h2>
+      <p class="buttons"><button type="button" id="again">Same deck again</button><button type="button" class="quiet" id="home2">Pick a deck</button></p>
+    </section>
+  </main>
+</body>
+</html>
