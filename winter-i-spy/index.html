@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Winter I Spy: find every mitten, snowman or sled in a new winter picture each time, then count them. Three levels, no timer, no score.">
+  <title>Winter I Spy</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="spy.css">
+  <script src="../compat.js"></script>
+  <script src="items.js" defer></script>
+  <script src="spy.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a level</button></p>
+    <h1>Winter I Spy</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a level</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-level="1"><b>Level 1</b> find up to 3, big pictures</button>
+        <button type="button" class="tile" data-level="2"><b>Level 2</b> find up to 6</button>
+        <button type="button" class="tile" data-level="3"><b>Level 3</b> find up to 9, busy pictures</button>
+      </div>
+      <p><label class="check"><input type="checkbox" id="speak"> Read the question aloud</label></p>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each round is 5 winter pictures, and every picture is new: the items and where they sit change every time. First, find every item of one kind (tap it, or move with Tab and press Enter or Space). A ring marks each one found and the count goes up. Then answer "How many?" from 3 choices.</p>
+        <p>Level 1 asks for 1 to 3 items with big pictures; level 2 asks for 4 to 6; level 3 asks for 7 to 9 in a busier picture.</p>
+        <p>Nothing is timed or scored. Tapping a different item just names it, and a wrong count fades (errorless learning). Big buttons work with touch, a keyboard or a switch.</p>
+        <p>Good with winter "I Spy" counting worksheets: have students count on paper, then check here.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="progress" id="progress" aria-label="Pictures in this round"></div>
+      <p class="word" id="word"></p>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="scene" id="scene"></div>
+      <div class="choices" id="choices"></div>
+      <p class="buttons"><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a level</button></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Number Gator: more or less, the signs &gt; &lt; =, doubles, and doubles word problems with numbers to 10. Errorless, no timer, no score, big buttons.">
+  <title>Number Gator</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="gator.css">
+  <script src="../compat.js"></script>
+  <script src="gator.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Number Gator</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="1"><b>Step 1</b> More or less: tap the group of dots</button>
+        <button type="button" class="tile" data-step="2"><b>Step 2</b> Numbers: pick &gt;, &lt; or =</button>
+        <button type="button" class="tile" data-step="3"><b>Step 3</b> Doubles: 3 + 3 = ?</button>
+        <button type="button" class="tile" data-step="4"><b>Step 4</b> Doubles word problems</button>
+      </div>
+      <p><label class="check"><input type="checkbox" id="speak"> Read the words aloud</label></p>
+      <details class="adults"><summary>For adults</summary>
+        <p>Comparing numbers to 10 and doubles to 10. Step 1 compares two groups of dots (tap the group with more, then less, taking turns). Step 2 compares two numerals with the signs &gt;, &lt; and =; dots under each number help. Step 3 is doubles facts (1 + 1 to 5 + 5) with matching ten-frames. Step 4 is short doubles stories with a picture. Each round is 5 questions.</p>
+        <p>The gator's mouth opens toward the bigger number, like the &gt; and &lt; signs: “the gator eats the bigger number.” When both numbers are the same, the gator closes its mouth flat, like =.</p>
+        <p>Nothing is timed or scored. A wrong choice is not marked wrong: it fades so only right choices remain (errorless learning). Buttons are large and work with a keyboard, a switch (iOS Switch Control) or touch. Sound is off unless “Read the words aloud” is on; it uses the device's own voice. Names in the stories are made-up first names.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="progress" id="progress" aria-label="Questions in this round"></div>
+      <div class="prompt" id="prompt"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="choices" id="choices"></div>
+      <p class="buttons"><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Who lives here? Sort animals into habitats (ocean, desert, forest, polar, grassland, rainforest, pond), then pick the adaptation that helps each one live there. Errorless, no timer, no score.">
+  <title>Who lives here?</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="habitats.css">
+  <script src="../compat.js"></script>
+  <script src="animals.js" defer></script>
+  <script src="habitats.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick habitats</button></p>
+    <h1>Who lives here?</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick habitats</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-set=""><b>All habitats</b> ocean, desert, forest, polar, grassland, rainforest, pond</button>
+        <button type="button" class="tile" data-set="hot"><b>Warm places</b> desert, grassland, rainforest</button>
+        <button type="button" class="tile" data-set="cold"><b>Cool places</b> forest, polar lands</button>
+        <button type="button" class="tile" data-set="water"><b>Water places</b> ocean, pond and wetland</button>
+      </div>
+      <p><label class="check"><input type="checkbox" id="speak"> Read the question aloud</label></p>
+      <details class="adults"><summary>For adults</summary>
+        <p>Each round is 5 habitats. First, tap every animal that lives in the habitat shown. Then answer "Why can it live here?" by choosing the adaptation (a body part or behavior) that helps that animal live there.</p>
+        <p>Nothing is timed or scored. A wrong choice is not marked wrong: it fades and shows a one-line reason, such as where that animal really lives (errorless learning). Big buttons work with touch, a keyboard or a switch.</p>
+        <p>38 animals, each with one habitat and one adaptation fact written at a kid level. Many animals live in more than one kind of place; each card shows the habitat it is best known for. The polar habitat includes both the Arctic (polar bears) and Antarctica (penguins).</p>
+        <p>A student who uses a communication device can answer the way they always do: say the animal on their own device, or point, and an adult taps the card.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="progress" id="progress" aria-label="Habitats in this round"></div>
+      <div class="scene" id="scene"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="choices" id="choices"></div>
+      <p class="buttons"><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick habitats</button></p>
+    </section>
+  </main>
+</body>
+</html>

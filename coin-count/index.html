@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Coin count: calm practice with US coins — name them, know their value, count a handful, and make an amount. No timer, no score, no sign-in.">
+  <title>Coin count</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="coins.css">
+  <script src="../compat.js"></script>
+  <script src="coins.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Coin count</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="1"><b>Step 1</b> Name the coin<br><small>Penny, nickel, dime, quarter.</small></button>
+        <button type="button" class="tile" data-step="2"><b>Step 2</b> How much is it worth?<br><small>1¢, 5¢, 10¢, 25¢.</small></button>
+        <button type="button" class="tile" data-step="3"><b>Step 3</b> Count the coins<br><small>Tap each coin to count on.</small></button>
+        <button type="button" class="tile" data-step="4"><b>Step 4</b> Make the amount<br><small>Put coins in the purse.</small></button>
+        <button type="button" class="tile" data-step="5"><b>Store</b> Buy something<br><small>Pay for it with coins.</small></button>
+      </div>
+      <p><label class="check"><input type="checkbox" id="speak"> Read the words aloud</label></p>
+      <details class="adults"><summary>For adults</summary>
+        <p>The coins are simple drawings, not pictures of real coins: each one is a circle of about the right size and color (the penny is copper, the others silver) with its name and value written on it. Note that the dime is smaller than the penny but worth more.</p>
+        <p>Steps 1 and 2 name the coin and its value. Step 3 counts a small handful (up to 99¢): the first three are sorted biggest coin first, the last two are mixed. Tapping coins counts on out loud on screen (“25, 35, 40, 41”). Step 4 makes an amount from a tray of coins; the Store uses a classroom-store price under $1 and asks for the exact amount.</p>
+        <p>Every round has 5 items. Nothing is timed and nothing is scored. A wrong choice is not marked wrong: it quietly fades (errorless learning). If the purse is not right yet, a hint names one coin to try or to take out. Read-aloud is off unless you turn it on; nothing leaves this page.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden aria-live="polite">
+      <p class="problem" id="problem"></p>
+      <div class="progress" id="progress" aria-label="Items in this round"></div>
+      <div class="stage" id="stage"></div>
+      <p class="say" id="say"></p>
+      <div class="choices" id="choices"></div>
+      <div id="make" hidden>
+        <p class="colh">Purse: <span id="sum">0¢</span></p>
+        <div class="purse" id="purse" aria-label="Purse. Tap a coin to take it out."></div>
+        <p class="colh" id="trayh">Coins to use</p>
+        <div class="tray" id="tray"></div>
+      </div>
+      <p class="buttons"><button type="button" class="quiet" id="clear" hidden>Empty the purse</button><button type="button" id="check" hidden>Done</button><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+    </section>
+  </main>
+</body>
+</html>

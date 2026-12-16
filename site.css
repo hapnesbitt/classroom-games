@@ -40,3 +40,8 @@ body.poster .qr.big { margin: 24px auto; width: 420px; height: 420px; max-width:
 body.poster h1 { font-size: 3rem; }
 @media print { body { background: #fff; } .noprint { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+.card.gator { border-top: 8px solid #2f7a3a; }
+.card.coins { border-top: 8px solid #9a6b3f; }
+.card.heart { border-top: 8px solid #c2417a; }
+.card.habitat { border-top: 8px solid #2a6b45; }
+.card.spy { border-top: 8px solid #2b5d9b; }
