@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Two-part math: calm practice for the math question types on the Colorado test. Type an answer, pick two, do Part A then Part B. Grades 3 to 5. No timer, no score, no sign-in.">
+  <title>Two-part math</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="cmas.css">
+  <script src="cmas.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Two-part math</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="3"><b>Step 1</b> Grade 3<br><small>Equal groups, area, fractions of one whole.</small></button>
+        <button type="button" class="tile" data-step="4"><b>Step 2</b> Grade 4<br><small>Bigger numbers, remainders, adding fractions.</small></button>
+        <button type="button" class="tile" data-step="5"><b>Step 3</b> Grade 5<br><small>Decimals, unlike fractions, volume.</small></button>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>This is original practice in the style of Colorado CMAS math. It is not affiliated with or endorsed by the Colorado Department of Education, and no real test questions are used: every question is generated here, with a fresh mix each round.</p>
+        <p>It practises the question formats children trip on, more than the math itself: typing an answer into a box (equivalent forms such as 0.5 and .5, or 2/4 and 1/2, are accepted), “select two” and “select all that apply”, two-part questions where Part B builds on Part A and opens only after Part A, and choosing the equation that matches a story. Content follows the Colorado Academic Standards for mathematics, grades 3–5: multiplication and division word problems, fractions (equivalence, comparing, number lines), place value and rounding, area, perimeter and volume, and multi-step problems.</p>
+        <p>Nothing is timed or scored, and no sound is used. A wrong choice quietly fades; a wrong typed answer gets a calm hint. After a second miss the answer is shown with a one-line reason. Every round has 5 questions.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="progress" id="progress" aria-label="Questions in this round"></div>
+      <div class="story" id="story"></div>
+      <div id="parts"></div>
+      <p class="buttons"><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+    </section>
+  </main>
+</body>
+</html>
