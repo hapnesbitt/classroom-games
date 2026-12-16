@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Shelf Order: put library books in Dewey call-number order, from whole numbers to decimals to author letters. Errorless, no timer, no score.">
+  <title>Shelf Order</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="shelf.css">
+  <script src="shelf.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a step</button></p>
+    <h1>Shelf Order</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a step</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-step="1"><b>Step 1</b> Whole numbers<br><small>523 before 811</small></button>
+        <button type="button" class="tile" data-step="2"><b>Step 2</b> Numbers after the dot<br><small>599.7 before 599.75 before 599.8</small></button>
+        <button type="button" class="tile" data-step="3"><b>Step 3</b> Same number, author letters<br><small>796.33 ADA before 796.33 BRO</small></button>
+      </div>
+      <h2>How many books?</h2>
+      <div class="sizes">
+        <button type="button" class="size" data-n="3" aria-pressed="false">3</button>
+        <button type="button" class="size" data-n="4" aria-pressed="true">4</button>
+        <button type="button" class="size" data-n="6" aria-pressed="false">6</button>
+      </div>
+      <details class="adults"><summary>For adults</summary>
+        <p>Practice for shelving and shelf-reading nonfiction in Dewey order. The student taps the book that goes next from left to right; it moves onto the shelf. Step 2 is the classic trap: the digits after the dot are compared one at a time, so 599.75 comes before 599.8 even though 75 is bigger than 8.</p>
+        <p>Nothing is timed or scored. A wrong book fades and a one-line reason appears (“look at the whole number first”); “Hint” outlines the right book. No sound.</p>
+        <p>Call numbers are common school-library ones; author letters are made up.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="shelf" id="shelf" aria-label="The shelf, left to right"></div>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="pile" id="pile"></div>
+      <p class="buttons"><button type="button" class="quiet" id="hint">Hint</button></p>
+      <div id="done" hidden>
+        <p class="buttons"><button type="button" id="again">Another shelf</button><button type="button" class="quiet" id="home2">Pick a step</button></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

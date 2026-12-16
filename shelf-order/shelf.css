@@ -1,0 +1,35 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --bg: #f7f3ea; --ink: #1d2433; --muted: #4a5468; --card: #fff; --edge: #ddd3bf; --accent: #7a4a1e; --wood: #9a6b3f; --hint: #2e8b6f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 860px; margin: 0 auto; padding: 20px 16px 48px; text-align: center; }
+h1 { font-size: 2rem; margin: 4px 0 12px; }
+h2 { font-size: 1.3rem; }
+.back { text-align: left; margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; font-weight: 700; min-height: 56px; padding: 12px 22px; border-radius: 14px; border: 2px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button.link { background: none; border: 0; color: var(--accent); text-decoration: underline; min-height: 0; padding: 0; font-weight: 400; }
+button:focus-visible, a:focus-visible { outline: 3px solid #e0a526; outline-offset: 3px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+button.tile { background: var(--card); color: var(--ink); border-color: var(--edge); text-align: left; padding: 18px; font-weight: 400; }
+button.tile b { display: block; color: var(--accent); }
+.sizes { display: flex; gap: 12px; justify-content: center; }
+button.size { background: var(--card); color: var(--accent); min-width: 72px; }
+button.size[aria-pressed="true"] { background: var(--accent); color: #fff; }
+.adults { text-align: left; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; padding: 10px 16px; margin-top: 20px; font-size: 1rem; }
+.shelf { display: flex; gap: 6px; justify-content: flex-start; align-items: flex-end; min-height: 200px; padding: 10px 12px 0;
+  border-bottom: 14px solid var(--wood); background: linear-gradient(#efe6d6, #e6dac4); border-radius: 10px 10px 0 0; overflow-x: auto; }
+.pile { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; align-items: flex-end; min-height: 200px; }
+button.book { width: 84px; height: 180px; padding: 8px 4px; border-radius: 6px 6px 3px 3px; border: 2px solid rgba(0,0,0,.35); background: var(--c);
+  color: #fff; display: flex; flex-direction: column; justify-content: space-between; align-items: center; font-weight: 700; }
+button.book .what { writing-mode: vertical-rl; transform: rotate(180deg); font-size: .85rem; max-height: 100px; overflow: hidden; }
+button.book .label { background: #fff; color: var(--ink); border-radius: 4px; padding: 3px 2px; width: 100%; line-height: 1.15; font-size: .95rem; display: flex; flex-direction: column; }
+button.book.placed { cursor: default; opacity: 1; }
+button.book.faded { opacity: .25; }
+.hint { outline: 4px solid var(--hint); outline-offset: 4px; }
+.say { font-size: 1.3rem; font-weight: 700; min-height: 2em; margin: 14px 0 8px; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+[hidden] { display: none !important; }

@@ -22,6 +22,9 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
   only in the concept (`scenes.js`); errorless, optional read-aloud. Designed to sit alongside a student's own AAC device, never
   to copy its layout.
 
+- **Shelf Order** (`shelf-order/`): Dewey call-number order in three steps (whole numbers, decimals compared digit by
+  digit, author letters); errorless with one-line reasons and a hint.
+
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
