@@ -11,12 +11,18 @@ import subprocess
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SKIP_PREFIX = ("tools/", ".")
 SKIP = {"sw.js", "LICENSE", "README.md"}
+# Recorded voice clips are not in the site cache: their names are content hashes, so they never change. They go in
+# their own cache, "voice-clips", which site updates never empty: a page asks for them once (Primer does, when it opens)
+# and they stay. So a teacher who only opens other games never downloads them, and an update never downloads them again.
+VOICE_DIRS = ("primer/voice/",)
+VOICE_EXT = ".m4a"
 
 
 def files() -> list[str]:
     out = subprocess.run(["git", "ls-files", "--cached", "--others", "--exclude-standard"], cwd=ROOT,
                          capture_output=True, text=True, check=True).stdout.split()
-    return sorted(f for f in out if f not in SKIP and not f.startswith(SKIP_PREFIX) and os.path.isfile(os.path.join(ROOT, f)))
+    return sorted(f for f in out if f not in SKIP and not f.startswith(SKIP_PREFIX) and os.path.isfile(os.path.join(ROOT, f))
+                  and not (f.startswith(VOICE_DIRS) and f.endswith(VOICE_EXT)))
 
 
 def main() -> None:
@@ -41,9 +47,38 @@ self.addEventListener("activate", (e) => {{
   e.waitUntil(caches.keys().then((keys) => Promise.all(keys.filter((k) => k.indexOf("games-") === 0 && k !== CACHE).map((k) => caches.delete(k))))
     .then(() => self.clients.claim()));
 }});
+const VOICE = "voice-clips";
+const isClip = (u) => /\\/voice\\/[0-9a-f]{{8}}\\.m4a$/.test(u.pathname);
+// Audio asks for byte ranges (Safari always does): answer them from the whole file.
+function ranged(req, res) {{
+  const m = /^bytes=(\\d+)-(\\d*)$/.exec(req.headers.get("range") || "");
+  if (!m || !res || res.status !== 200) return res;
+  return res.arrayBuffer().then((buf) => {{
+    const a = Number(m[1]), b = m[2] ? Math.min(Number(m[2]), buf.byteLength - 1) : buf.byteLength - 1;
+    return new Response(buf.slice(a, b + 1), {{ status: 206, headers: {{
+      "Content-Type": "audio/mp4", "Content-Length": String(b - a + 1), "Content-Range": "bytes " + a + "-" + b + "/" + buf.byteLength }} }});
+  }});
+}}
+function clip(url) {{
+  return caches.open(VOICE).then((c) => c.match(url).then((hit) => hit || fetch(url).then((r) => {{
+    if (r.status === 200) c.put(url, r.clone());
+    return r;
+  }})));
+}}
 self.addEventListener("fetch", (e) => {{
-  if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
+  if (e.request.method !== "GET") return;
+  const u = new URL(e.request.url);
+  if (u.origin !== location.origin) return;
+  if (isClip(u)) {{ e.respondWith(clip(u.origin + u.pathname).then((r) => ranged(e.request, r))); return; }}
   e.respondWith(caches.match(e.request, {{ ignoreSearch: true }}).then((hit) => hit || fetch(e.request)));
+}});
+// A page sends {{ voiceClips: [urls] }} to keep those clips for offline use; one at a time, so it never crowds the page.
+self.addEventListener("message", (e) => {{
+  const list = e.data && e.data.voiceClips;
+  if (!Array.isArray(list)) return;
+  const urls = list.map((x) => new URL(x, location.href)).filter((u) => u.origin === location.origin && isClip(u)).map((u) => u.href);
+  e.waitUntil(caches.open(VOICE).then((c) => urls.reduce((p, url) => p.then(() => c.match(url).then((hit) => hit || fetch(url)
+    .then((r) => {{ if (r.status === 200) return c.put(url, r); }}).catch(() => {{}}))), Promise.resolve())));
 }});
 """
     with open(os.path.join(ROOT, "sw.js"), "w") as fh:

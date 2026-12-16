@@ -22,24 +22,70 @@
   }
   function pic(name) { const s = h("span", "pic"); s.innerHTML = ART[name] || ""; return s; }
 
-  // ---------- voice (Web Speech; the device's own voice, nothing leaves the device) ----------
+  // ---------- voice ----------
+  // Every line Primer says was recorded ahead of time (voice/, Kokoro af_heart; tools/record_primer_voice.py).
+  // A line with no clip, or a clip that won't play, is read by the device's own voice instead. Nothing leaves the device.
+  const V = window.PVOICE, CLIPS = {};
+  String(window.PCLIPS || "").split(" ").forEach((k) => { if (k) CLIPS[k] = true; });
+  const au = new Audio();
+  au.preload = "auto";
+  let queue = [], token = 0;
+  function nextClip(my) {
+    if (my !== token) return;
+    const k = queue.shift();
+    if (!k) return;
+    au.src = "voice/" + k + ".m4a";
+    const p = au.play();
+    if (p && p.catch) p.catch(() => failOver(my));
+  }
+  au.addEventListener("ended", () => { const my = token; setTimeout(() => nextClip(my), 120); });
+  au.addEventListener("error", () => failOver(token));
+  let lastText = "";
+  // a clip would not play (not downloaded yet and no signal, or the browser refused): read the whole line instead, once
+  function failOver(my) {
+    if (my !== token) return;
+    const t = ++token; queue = [];
+    fallback(lastText, t);
+  }
+
   let voice = null;
   function pickVoice() {
     if (!window.speechSynthesis) return;
-    const vs = speechSynthesis.getVoices() || [];
-    voice = vs.filter((v) => /^en[-_]US/i.test(v.lang) && v.localService)[0] || vs.filter((v) => /^en/i.test(v.lang))[0] || null;
+    const vs = (speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang));
+    // best first: a downloaded Premium or Enhanced voice, then any US English voice on the device
+    const score = (v) => (/premium/i.test(v.name + v.voiceURI) ? 4 : /enhanced/i.test(v.name + v.voiceURI) ? 3 : 0) +
+      (/^en[-_]US/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+    voice = vs.sort((a, b) => score(b) - score(a))[0] || null;
   }
   if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { /* old browsers */ } }
-  // force: the person tapped something that asks to be read (Read to me, a fact, the talk strip, an animal sound)
-  function speak(text, force) {
-    if (!text || (!force && !voiceOn) || !window.speechSynthesis) return;
+  function fallback(text, my) {
+    if (my !== token || !text || !window.speechSynthesis) return;
     try {
-      speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.rate = 0.9; u.pitch = 1.05;
       if (voice) u.voice = voice;
       speechSynthesis.speak(u);
     } catch (e) { /* no voice on this device: the words are on screen */ }
+  }
+  function hush() {
+    token++; queue = [];
+    try { au.pause(); } catch (e) { /* nothing playing */ }
+    if (window.speechSynthesis) speechSynthesis.cancel();
+  }
+  // force: the person tapped something that asks to be read (Read to me, a fact, the talk strip, an animal sound)
+  function speak(text, force) {
+    if (!text || (!force && !voiceOn)) return;
+    hush();
+    lastText = V.norm(text);
+    const keys = V.split(text).map(V.key);
+    if (keys.length && keys.every((k) => CLIPS[k])) { queue = keys; nextClip(token); }
+    else fallback(lastText, token);
+  }
+  // keep every clip for use with no signal: the offline helper fetches them in the background, one at a time
+  if (navigator.serviceWorker && navigator.serviceWorker.ready) {
+    navigator.serviceWorker.ready.then((reg) => {
+      if (reg.active) reg.active.postMessage({ voiceClips: Object.keys(CLIPS).map((k) => "voice/" + k + ".m4a") });
+    }).catch(() => { /* offline mode is a bonus */ });
   }
   function tell(text, force) { $("say").textContent = text; speak(text, force); }
 
@@ -48,7 +94,7 @@
     voiceOn = !voiceOn;
     $("voice").setAttribute("aria-pressed", String(voiceOn));
     $("voice").lastChild.textContent = voiceOn ? "Voice: on" : "Voice: off";
-    if (voiceOn) speak("Voice on. I will read to you.", true); else if (window.speechSynthesis) speechSynthesis.cancel();
+    if (voiceOn) speak("Voice on. I will read to you.", true); else hush();
   });
 
   // ---------- talk strip: a few words a student can tap to say something about the page ----------
@@ -76,7 +122,7 @@
   function route() {
     const m = (location.hash || "").replace(/^#/, "").split("/");
     const t = T.filter((x) => x.id === m[0])[0];
-    if (window.speechSynthesis) try { speechSynthesis.cancel(); } catch (e) { /* fine */ }
+    hush();
     if (!t) { show("home"); document.title = "Primer"; return; }
     topic = t;
     if (m[1] === "done") { finish(); return; }
