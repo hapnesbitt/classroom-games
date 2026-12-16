@@ -25,6 +25,10 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
 - **Shelf Order** (`shelf-order/`): Dewey call-number order in three steps (whole numbers, decimals compared digit by
   digit, author letters); errorless with one-line reasons and a hint.
 
+- **Climb** (`climb/`): original adaptive math practice in the style of NWEA MAP Growth (not affiliated): 12 steps of
+  grade 3–5 skills, right = up a step, wrong = down; multiple choice, choose-all, put-in-order, type-a-number. Generators
+  checked on 60,000 questions.
+
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
