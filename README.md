@@ -18,6 +18,10 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
 - **Calm corner** now has five activities, including **rainbow breathing** (`calm-corner/rainbow.js`): a dot glides along the
   rainbow (in going right, out coming back) and a finger on the rainbow takes over the pace.
 
+- **Concept pairs** (`concept-pairs/`): basic concepts (amount, where, what it's like, when) as two SVG pictures that differ
+  only in the concept (`scenes.js`); errorless, optional read-aloud. Designed to sit alongside a student's own AAC device, never
+  to copy its layout.
+
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 

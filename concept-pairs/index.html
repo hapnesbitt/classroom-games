@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Concept pairs: basic concepts with pictures (more/less, in/out, full/empty, day/night). Errorless, no timer, no score. Students can answer by touch, by pointing, or with their own communication device.">
+  <title>Concept pairs</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="pairs.css">
+  <script src="scenes.js" defer></script>
+  <script src="pairs.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← All games</a> · <button type="button" class="link" id="tohome" hidden>Pick a set</button></p>
+    <h1>Concept pairs</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Pick a set</h2>
+      <div class="steps">
+        <button type="button" class="tile" data-group="Amount"><b>How many</b> more / less, all / one, some / none, whole / half</button>
+        <button type="button" class="tile" data-group="Where"><b>Where</b> in / out, on / off, over / under, top / bottom, up / down</button>
+        <button type="button" class="tile" data-group="What it's like"><b>What it's like</b> big / little, long / short, full / empty, hot / cold</button>
+        <button type="button" class="tile" data-group="When"><b>When</b> day / night</button>
+        <button type="button" class="tile" data-group=""><b>Mix</b> all of them</button>
+      </div>
+      <p><label class="check"><input type="checkbox" id="speak"> Read the question aloud</label></p>
+      <details class="adults"><summary>For adults</summary>
+        <p>Basic concepts (quantitative, spatial, qualitative and temporal), shown as two pictures that differ only in that concept. Each round is 5 questions and always looks the same.</p>
+        <p>Nothing is timed or scored. A wrong choice is not marked wrong: it fades (errorless learning). Big buttons work with touch, a keyboard or a switch.</p>
+        <p>A student who uses a communication device can answer the way they always do: say the word on their own device, or point, and an adult taps the picture. This game does not copy or replace any device's layout; their own device stays their voice.</p>
+      </details>
+    </section>
+
+    <section id="play" hidden>
+      <div class="progress" id="progress" aria-label="Questions in this round"></div>
+      <p class="word" id="word"></p>
+      <p class="say" id="say" aria-live="polite"></p>
+      <div class="choices pics" id="choices"></div>
+      <p class="buttons"><button type="button" id="next" hidden>Next</button></p>
+    </section>
+
+    <section id="done" hidden>
+      <h2>All 5 done.</h2>
+      <p class="buttons"><button type="button" id="again">Do 5 more</button><button type="button" class="quiet" id="home2">Pick a set</button></p>
+    </section>
+  </main>
+</body>
+</html>
