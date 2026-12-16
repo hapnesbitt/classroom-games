@@ -45,3 +45,8 @@ body.poster h1 { font-size: 3rem; }
 .card.heart { border-top: 8px solid #c2417a; }
 .card.habitat { border-top: 8px solid #2a6b45; }
 .card.spy { border-top: 8px solid #2b5d9b; }
+main.doc { max-width: 720px; }
+main.doc h2 { margin-top: 28px; }
+main.doc dt { font-weight: 700; margin-top: 14px; }
+main.doc dd { margin: 4px 0 0; }
+.muted { color: var(--muted); font-size: 1rem; }
