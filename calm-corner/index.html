@@ -5,12 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Calm corner: four calm-down activities for the classroom. Lion, bunny and bumblebee breathing, 5-4-3-2-1 grounding, How am I feeling?, and In my control. No sound, no score, no sign-in.">
+  <meta name="description" content="Calm corner: five calm-down activities for the classroom. Lion, bunny and bumblebee breathing, rainbow breathing, 5-4-3-2-1 grounding, How am I feeling?, and In my control. No sound, no score, no sign-in.">
   <title>Calm corner</title>
   <link rel="manifest" href="../manifest.webmanifest">
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="stylesheet" href="calm.css">
   <script src="calm.js" defer></script>
+  <script src="rainbow.js" defer></script>
   <script src="../offline.js" defer></script>
 </head>
 <body>
@@ -22,6 +23,7 @@
       <h2 id="home-h">What would help right now?</h2>
       <div class="animals">
         <button type="button" class="tile" data-go="pick"><span class="emoji" aria-hidden="true">🫧</span> Breathing</button>
+        <button type="button" class="tile" data-go="rainbow"><span class="emoji" aria-hidden="true">🌈</span> Rainbow breathing</button>
         <button type="button" class="tile" data-go="ground"><span class="emoji" aria-hidden="true">🖐️</span> 5-4-3-2-1</button>
         <button type="button" class="tile" data-go="feel"><span class="emoji" aria-hidden="true">🙂</span> How am I feeling?</button>
         <button type="button" class="tile" data-go="control"><span class="emoji" aria-hidden="true">⭕</span> In my control</button>
@@ -60,6 +62,16 @@
       <p class="buttons"><button type="button" id="again">Again</button> <button type="button" class="quiet" id="other">Calm corner home</button></p>
     </section>
 
+    <section id="rainbow" hidden aria-labelledby="rainbow-h">
+      <h2 id="rainbow-h">Rainbow breathing</h2>
+      <p class="hint-line">Follow the dot with your finger, or just watch it. Breathe in as it goes up and over to the right, and out as it comes back.</p>
+      <svg id="rb-svg" class="rainbow" viewBox="0 0 400 260" role="img" aria-label="A rainbow with a white dot that moves along it">
+        <circle id="rb-dot" r="16" fill="#fff" stroke="#1d2433" stroke-width="4"/>
+      </svg>
+      <p id="rb-words" class="words" aria-live="polite"></p>
+      <p id="rb-count" class="count"></p>
+      <p class="buttons"><button type="button" id="rb-again" hidden>Three more</button> <button type="button" class="quiet" id="rb-stop">Calm corner home</button></p>
+    </section>
     <section id="ground" hidden aria-labelledby="ground-h">
       <h2 id="ground-h">5-4-3-2-1</h2>
       <p id="g-step" class="count"></p>

@@ -1,0 +1,35 @@
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+:root { --bg: #f2f4f1; --ink: #1d2433; --muted: #4a5468; --card: #fff; --edge: #d3d9d0; --accent: #2a6b45; --hint: #2e8b6f; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 20px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 20px 16px 48px; text-align: center; }
+h1 { font-size: 2rem; margin: 4px 0 12px; }
+.back { text-align: left; margin: 0; }
+a { color: var(--accent); }
+button { font: inherit; font-weight: 700; min-height: 64px; padding: 12px 22px; border-radius: 14px; border: 3px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
+button.quiet { background: transparent; color: var(--accent); }
+button.link { background: none; border: 0; color: var(--accent); text-decoration: underline; min-height: 0; padding: 0; font-weight: 400; }
+button:focus-visible, a:focus-visible { outline: 4px solid #e0a526; outline-offset: 3px; }
+.steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 12px 0; }
+button.tile { background: var(--card); color: var(--ink); border-color: var(--edge); text-align: left; padding: 18px; font-weight: 400; }
+button.tile b { display: block; color: var(--accent); }
+.check { font-size: 1.1rem; }
+.check input { width: 26px; height: 26px; vertical-align: middle; margin-right: 8px; }
+.adults { text-align: left; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; padding: 10px 16px; margin-top: 16px; font-size: 1rem; }
+.progress { display: flex; gap: 10px; justify-content: center; margin: 6px 0 12px; }
+.progress span { width: 16px; height: 16px; border-radius: 50%; border: 2px solid var(--accent); }
+.progress span.on { background: var(--accent); }
+.prompt { display: flex; justify-content: center; }
+.prompt svg { width: min(220px, 55vw); height: auto; }
+.prompt .word { font-size: 2.6rem; font-weight: 700; margin: 0; text-transform: uppercase; letter-spacing: .04em; }
+.say { font-size: 1.35rem; font-weight: 700; min-height: 2em; margin: 12px 0 8px; }
+.choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 14px; }
+.choices button { background: var(--card); color: var(--ink); font-size: 1.6rem; min-height: 88px; }
+.choices.pics button { padding: 10px; }
+.choices.pics svg { width: 100%; max-width: 160px; height: auto; display: block; margin: 0 auto; }
+.choices button.faded { opacity: .2; pointer-events: none; }
+.choices button.right { border-color: var(--hint); outline: 4px solid var(--hint); outline-offset: 3px; }
+.buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 16px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+[hidden] { display: none !important; }

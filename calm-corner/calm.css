@@ -40,3 +40,6 @@ button.alt { background: #5a6a85; border-color: #5a6a85; }
 .sorted { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; text-align: left; margin-top: 16px; font-size: 1rem; }
 .sorted h3 { font-size: 1.05rem; margin: 0 0 4px; }
 .sorted ul { margin: 0; padding-left: 20px; }
+
+.rainbow { display: block; width: min(560px, 100%); height: auto; margin: 8px auto; touch-action: none; cursor: pointer; }
+.hint-line { color: var(--muted, #4a5468); }

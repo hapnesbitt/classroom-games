@@ -14,7 +14,7 @@ const ANIMALS = {
     cycle: [["Breathe in through your nose.", 4, 1], ["Hum while you breathe out. Mmmm.", 6, SMALL]] },
 };
 const $ = (id) => document.getElementById(id);
-const sections = ["home", "pick", "howto", "breathe", "done", "ground", "feel", "control"];
+const sections = ["rainbow", "home", "pick", "howto", "breathe", "done", "ground", "feel", "control"];
 let current = null, timer = null;
 
 function show(id) { for (const s of sections) $(s).hidden = s !== id; $("tohome").hidden = id === "home"; const h = $(id).querySelector("h2, .words"); if (h) { h.tabIndex = -1; h.focus(); } }
@@ -46,7 +46,7 @@ function run() {
   requestAnimationFrame(() => requestAnimationFrame(next));   // let the reset to small apply before growing
 }
 
-function stop(to) { if (timer) clearTimeout(timer); timer = null; show(to); }
+function stop(to) { if (window.rainbowStop) window.rainbowStop(); if (timer) clearTimeout(timer); timer = null; show(to); }
 
 document.querySelectorAll(".animal").forEach((b) => b.addEventListener("click", () => choose(b.dataset.animal)));
 $("start").addEventListener("click", run);
@@ -57,7 +57,7 @@ $("other").addEventListener("click", () => stop("home"));
 $("stop").addEventListener("click", () => stop("pick"));
 
 // Home tiles
-const starters = { pick: () => show("pick"), ground: () => groundStart(), feel: () => feelStart(), control: () => controlStart() };
+const starters = { rainbow: () => { show("rainbow"); window.rainbowStart(); }, pick: () => show("pick"), ground: () => groundStart(), feel: () => feelStart(), control: () => controlStart() };
 document.querySelectorAll(".tile").forEach((b) => b.addEventListener("click", () => starters[b.dataset.go]()));
 
 // 5-4-3-2-1
@@ -127,3 +127,5 @@ function sort(inMine) {
 }
 $("c-yes").addEventListener("click", () => sort(true));
 $("c-no").addEventListener("click", () => sort(false));
+
+window.calmHome = () => stop("home");

@@ -13,6 +13,11 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
 - **Timeline line-up** (`timeline-line-up/`): put 3, 5 or 8 events in order (U.S. history, inventions, space, Colorado);
   tap the earliest and it joins the line with its year. Errorless, hint button, no timer or sound. Decks in `decks.js`.
 
+- **Sign Match** (`sign-match/`): functional reading of 16 community signs (drawn as SVG in `signs.js`); sign → word with 2
+  or 3 choices, then word → sign. Errorless, optional read-aloud (device voice), large switch-friendly buttons.
+- **Calm corner** now has five activities, including **rainbow breathing** (`calm-corner/rainbow.js`): a dot glides along the
+  rainbow (in going right, out coming back) and a finger on the rainbow takes over the pace.
+
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
