@@ -22,7 +22,7 @@ select { background: var(--panel); color: var(--ink); border-color: var(--edge);
 button:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid #ffd166; outline-offset: 3px; }
 .problem { font-size: 2.2rem; font-weight: 700; margin: 4px 0 8px; min-height: 1.3em; }
 .road-wrap { display: flex; justify-content: center; }
-canvas { width: min(92vw, 360px); height: auto; aspect-ratio: 2 / 3; border-radius: 16px; border: 2px solid var(--edge); touch-action: none; background: #2b2f3a; }
+canvas { width: min(92vw, 360px); height: auto; aspect-ratio: 2 / 3; border-radius: 16px; border: 2px solid var(--edge); touch-action: none; background: #2b2f3a; } /* old-ipad-ok: without aspect-ratio the canvas keeps 2:3 from its width/height */
 .msg { min-height: 1.5em; margin: 8px 0; font-weight: 700; color: var(--go); }
 .controls { display: grid; grid-template-columns: 1fr 1.4fr 1fr; gap: 10px; max-width: 380px; margin: 0 auto; }
 .controls button { min-height: 64px; font-size: 1.4rem; background: var(--panel); color: var(--ink); border-color: var(--edge); }

@@ -18,14 +18,14 @@ const HINT_UNITS = 'Check the units.';
 const HINT_MULT = 'Try multiplying first.';
 
 // Parts. num: typed answer (value v, shown as s). one: one right choice. multi: several right choices.
-function num(prompt, v, why, hint, unit, s) { return { k: 'num', prompt, v, s: s ?? String(v), why, hint, unit: unit || '' }; }
+function num(prompt, v, why, hint, unit, s) { return { k: 'num', prompt, v, s: s != null ? s : String(v), why, hint, unit: unit || '' }; }
 // Build a choice part. right: array of strings, wrong: array of strings. need: how many to pick (0 = select all that apply).
 function choice(prompt, right, wrong, why, hint, need) {
   const r = [...new Set(right)];
   const w = [...new Set(wrong)].filter((x) => !r.includes(x));
   const all = shuffled([...r, ...w.slice(0, Math.max(2, 5 - r.length))]);
   const ok = all.map((x, i) => (r.includes(x) ? i : -1)).filter((i) => i >= 0);
-  return { k: r.length > 1 || need === 0 ? 'multi' : 'one', prompt, choices: all, ok, need: need ?? r.length, why, hint };
+  return { k: r.length > 1 || need === 0 ? 'multi' : 'one', prompt, choices: all, ok, need: need != null ? need : r.length, why, hint };
 }
 // a few wrong numbers near n, never equal to n, never below 0
 function near(n, xs) { return [...new Set(xs.filter((x) => x !== n && x >= 0))]; }

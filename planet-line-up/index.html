@@ -73,6 +73,8 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
 @keyframes pulse{50%{border-color:var(--sun);background:#ffc85733}}
 @keyframes settle{from{transform:scale(.6);opacity:.3}to{transform:none;opacity:1}}
 .slot.new .ring svg{animation:settle .45s ease-out}
+/* Old iPads (Safari 12-14) skip clamp() and aspect-ratio: plain sizes instead */
+@supports not (aspect-ratio:1){.band{padding:24px max(4vw,16px)}h1{font-size:40px}.board{grid-template-columns:120px minmax(0,1fr)}.sun::before{height:0;padding-bottom:260%}.ring{width:70px;height:70px}}
 @media(prefers-reduced-motion:reduce){.slot.hint{animation:none;border-color:var(--sun);background:#ffc85733}.slot.new .ring svg{animation:none}}
 @media(max-width:760px){.lower{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
@@ -89,7 +91,9 @@ button:focus-visible{outline:3px solid var(--sel);outline-offset:3px}
 .fact{grid-template-columns:72px minmax(0,1fr)}
 .fact svg{width:72px;height:72px}
 }
+@supports not (aspect-ratio:1){@media(max-width:600px){.sun::before{padding-bottom:150%}.ring{height:56px}}}
 </style>
+  <script src="../compat.js"></script>
   <script src="../offline.js" defer></script>
 </head>
 <body>
@@ -177,7 +181,8 @@ function planetSVG(i){
 }
 
 let S = {level:0, placed:{5:5}, sel:6, fact:5, done:[], sound:false, read:false, msg:"Saturn is done for you. Now tap Uranus, then tap where it goes."};
-window.claude?.hot?.snapshot?.(() => S);
+const hot = window.claude && window.claude.hot;
+if (hot && hot.snapshot) hot.snapshot(() => S);
 
 let actx = null;
 function chime(){
@@ -266,7 +271,7 @@ document.addEventListener("click", e=>{
   if (t.id === "readFact" && S.fact != null){ say(`${P[S.fact].n}. ${P[S.fact].f}`); return; }
 });
 function start(saved){ if (saved && saved.placed) S = Object.assign(S, saved); render(); }
-window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+hot && hot.ready ? hot.ready(start) : start(hot && hot.data != null ? hot.data : {});
 }
 </script>
 </body>

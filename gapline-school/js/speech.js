@@ -26,7 +26,7 @@ export function voiceStatus() {
 
 export function onVoicesReady(callback) {
   if (!synth) return;
-  synth.addEventListener?.('voiceschanged', () => {
+  if (synth.addEventListener) synth.addEventListener('voiceschanged', () => {
     chosen = pickVoice();
     callback();
   });
@@ -38,7 +38,7 @@ export function speak(text, { rate = 0.9 } = {}) {
   synth.cancel();
   const u = new SpeechSynthesisUtterance(text);
   if (chosen) u.voice = chosen;
-  u.lang = chosen?.lang || 'en-US';
+  u.lang = (chosen && chosen.lang) || 'en-US';
   u.rate = rate;
   synth.speak(u);
 }

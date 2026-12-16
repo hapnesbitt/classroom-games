@@ -120,7 +120,7 @@ function hit(crate) {
 function finish() {
   show("finish");
   $("finish-text").textContent = `You blasted all ${ROUND} problems and earned ${stars} ⭐ for first-try hits.`;
-  $("finish-h").focus?.();
+  $("finish-h").focus();
 }
 
 $("again").addEventListener("click", start);

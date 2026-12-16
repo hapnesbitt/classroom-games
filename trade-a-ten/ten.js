@@ -109,7 +109,7 @@ function drawDigits() {
   $('digits').innerHTML = `<span class="h"></span><span class="h">tens</span><span class="h">ones</span>
     <span></span><button type="button" class="cell" id="tcell" aria-label="tens digit">${tensCell}</button><span class="cell">${onesCell}</span>
     <span>−</span><span>${bt || ''}</span><span>${bo}</span><span class="line"></span>
-    <span></span><span class="ans">${p.at ?? ''}</span><span class="ans">${p.ao ?? ''}</span>`;
+    <span></span><span class="ans">${p.at != null ? p.at : ''}</span><span class="ans">${p.ao != null ? p.ao : ''}</span>`;
   $('tcell').addEventListener('click', tradeDigit);
   if (p.phase === 'trade' && p.hintTens) $('tcell').classList.add('hint');
 }

@@ -40,6 +40,11 @@ Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/
 **Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
 changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
 
+**Old iPads (iOS 12 / Safari 12, e.g. a first-generation iPad Air):** every page loads `compat.js` first (it fills in
+`replaceChildren`, `Object.fromEntries`, `<dialog>`, pointer events from touch, and flexbox gap, only where the browser
+lacks them). Before committing, run `python3 tools/check_old_ipad.py`: it parses every script as ES2019 (no `?.`, `??`,
+`1_000`) and flags features Safari 12 does not have. New pages need `<script src="../compat.js"></script>` before their own scripts.
+
 No sign-in, no ads, no analytics, no third-party requests (each page has a Content Security Policy that allows only its own
 files). Fonts: Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/OFL.txt`).
 

@@ -59,7 +59,7 @@ export function matchingPreset(settings) {
 }
 
 export function newSeed() {
-  return 1 + Math.floor(Math.random() * 999_999);
+  return 1 + Math.floor(Math.random() * 999999);
 }
 
 /** Keeps only known keys with allowed values; anything else falls back to the default. */
@@ -139,11 +139,11 @@ async function pipe(bytes, stream) {
 
 export const MAX_LINK_TEXT = 8000;
 
-/** Lines of text → "z.<base64url>" (deflate) or "p.<base64url>" (plain, for browsers without CompressionStream). */
+/** Lines of text → "z.<base64url>" (deflate) or "p.<base64url>" (plain, for browsers without CompressionStream). */ // old-ipad-ok
 export async function encodeOwnText(text) {
   const bytes = new TextEncoder().encode(String(text).slice(0, MAX_LINK_TEXT));
-  if (typeof CompressionStream === 'function') {
-    return 'z.' + toBase64Url(await pipe(bytes, new CompressionStream('deflate-raw')));
+  if (typeof CompressionStream === 'function') { // old-ipad-ok
+    return 'z.' + toBase64Url(await pipe(bytes, new CompressionStream('deflate-raw'))); // old-ipad-ok
   }
   return 'p.' + toBase64Url(bytes);
 }
@@ -155,8 +155,8 @@ export async function decodeOwnText(code) {
     const [kind, body] = [code.slice(0, 2), code.slice(2)];
     let bytes = fromBase64Url(body);
     if (kind === 'z.') {
-      if (typeof DecompressionStream !== 'function') return null;
-      bytes = await pipe(bytes, new DecompressionStream('deflate-raw'));
+      if (typeof DecompressionStream !== 'function') return null; // old-ipad-ok
+      bytes = await pipe(bytes, new DecompressionStream('deflate-raw')); // old-ipad-ok
     } else if (kind !== 'p.') {
       return null;
     }

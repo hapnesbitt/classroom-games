@@ -9,7 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
         await navigator.share({ title: 'Classroom games', text: 'Free classroom games: no sign-in, no ads.', url });
         return;
       }
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(url); // old-ipad-ok: inside try, the catch shows the link
       msg.textContent = 'Link copied. Paste it into an email or Google Classroom.';
     } catch (e) {
       if (e && e.name === 'AbortError') return;

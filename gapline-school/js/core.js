@@ -43,7 +43,7 @@ export const isPlainWord = (w) => typeof w === 'string' && /^[A-Za-z]+$/.test(w)
  * Returns {before, answer, after} or {error}.
  */
 export function parseMarked(text) {
-  const s = String(text ?? '').trim();
+  const s = String(text != null ? text : '').trim();
   const open = s.split('[').length - 1;
   const close = s.split(']').length - 1;
   if (open === 0 && close === 0) return { error: 'no [bracketed] word' };
@@ -74,9 +74,11 @@ export const STOP_WORDS = new Set([
  * Returns the line with that word in brackets, or null if no word qualifies.
  */
 export function autoMark(text) {
-  const s = String(text ?? '').trim();
+  const s = String(text != null ? text : '').trim();
   let best = null;
-  for (const m of s.matchAll(/[A-Za-z]+(?:['’-][A-Za-z]+)*/g)) {
+  const words = /[A-Za-z]+(?:['’-][A-Za-z]+)*/g;
+  let m;
+  while ((m = words.exec(s))) {
     const w = m[0];
     if (!isPlainWord(w) || w.length < 4 || w.length > MAX_LETTERS || STOP_WORDS.has(w.toLowerCase())) continue;
     const score = w.length - (/^[A-Z]/.test(w) ? 8 : 0);
@@ -97,7 +99,7 @@ export function parseTeacherText(text) {
   const items = [];
   const errors = [];
   const seen = new Set();
-  const lines = String(text ?? '').split(/\r?\n/);
+  const lines = String(text != null ? text : '').split(/\r?\n/);
   lines.forEach((raw, i) => {
     const line = raw.replace(/\s+/g, ' ').trim();
     if (!line) return;
@@ -155,10 +157,10 @@ export function buildPuzzles(items, { grade = null, count = 8, seed = 1 } = {}) 
     before: p.before,
     answer: p.answer,
     after: p.after,
-    kind: it.kind ?? null,
-    level: it.level ?? null,
-    clue: it.clue ?? null,
-    why: it.why ?? null,
+    kind: it.kind != null ? it.kind : null,
+    level: it.level != null ? it.level : null,
+    clue: it.clue != null ? it.clue : null,
+    why: it.why != null ? it.why : null,
     others: allAnswers.filter((a) => a !== p.answer.toLowerCase()),
   }));
 }
@@ -202,9 +204,9 @@ export function makeChoices(answer, others, rand, size = 3) {
 export class Round {
   constructor(puzzle, { decoys = 'normal', firstLetter = false, wordChoice = false, seed = 1 } = {}) {
     this.puzzle = puzzle;
-    const rand = makeRandom(subSeed(seed, puzzle.index ?? 0));
+    const rand = makeRandom(subSeed(seed, puzzle.index != null ? puzzle.index : 0));
     this.tiles = makeTiles(puzzle.answer, decoys, rand);
-    this.choices = wordChoice ? makeChoices(puzzle.answer, puzzle.others ?? [], rand) : null;
+    this.choices = wordChoice ? makeChoices(puzzle.answer, puzzle.others != null ? puzzle.others : [], rand) : null;
     this.placed = [];
     this.locked = 0;
     this.hintsUsed = 0;

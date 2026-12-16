@@ -86,7 +86,8 @@ function applyDisplay() {
 
 function topicTitle(id) {
   if (id === 'own') return 'Your own sentences';
-  return S.topics.get(id)?.title ?? 'Unknown topic';
+  const topic = S.topics.get(id);
+  return topic && topic.title != null ? topic.title : 'Unknown topic';
 }
 
 function roundOptions() {
@@ -96,7 +97,8 @@ function roundOptions() {
 
 /** Re-renders the current view and puts keyboard focus back where it was. */
 function render() {
-  const focusKey = document.activeElement?.dataset?.focus;
+  const active = document.activeElement;
+  const focusKey = active && active.dataset ? active.dataset.focus : undefined;
   app.replaceChildren();
   if (S.error) app.append(viewError());
   else if (S.view === 'play') app.append(viewPlay());
@@ -106,7 +108,8 @@ function render() {
     const same = app.querySelector(`[data-focus="${CSS.escape(focusKey)}"]:not(:disabled)`);
     const fallback = focusKey.startsWith('tile-') ? app.querySelector('.tile:not(:disabled)')
       : focusKey.startsWith('choice-') ? app.querySelector('.choice:not(:disabled)') : null;
-    (same || fallback || app.querySelector('[data-focus="default"]'))?.focus({ preventScroll: true });
+    const target = same || fallback || app.querySelector('[data-focus="default"]');
+    if (target) target.focus({ preventScroll: true });
   }
 }
 
@@ -131,7 +134,7 @@ function change(values) {
   applyDisplay();
   if (S.view === 'play') {
     const round = S.rounds[S.current];
-    if (round?.playing && TILE_SETTINGS.some((k) => before[k] !== S.settings[k])) {
+    if (round && round.playing && TILE_SETTINGS.some((k) => before[k] !== S.settings[k])) {
       S.rounds[S.current] = round.rebuild(roundOptions());
       S.feedback = null;
     }
@@ -163,7 +166,7 @@ async function copyLink() {
   S.linkText = await studentLink();
   S.linkStatus = '';
   try {
-    await navigator.clipboard.writeText(S.linkText);
+    await navigator.clipboard.writeText(S.linkText); // old-ipad-ok: inside try, falls back below
     S.linkStatus = 'Copied. Paste it into your class page, an email or the board.';
   } catch {
     S.linkStatus = 'Select the link below and copy it.';
@@ -172,7 +175,8 @@ async function copyLink() {
     S.linkStatus += ' This link is long; some class pages shorten or cut long links, so test it once.';
   }
   render();
-  app.querySelector('.share input')?.select();
+  const shareInput = app.querySelector('.share input');
+  if (shareInput) shareInput.select();
 }
 
 // ---------- routing ----------
@@ -195,7 +199,7 @@ async function route() {
   }
   const query = hash.slice(5);
   const fromLink = decodeSettings(query);
-  S.student = session?.getItem(KEY_TAB_TEACHER) !== '1';
+  S.student = !session || session.getItem(KEY_TAB_TEACHER) !== '1';
   if (S.student) {
     const mine = store.get(KEY_STUDENT) || {};
     for (const k of STUDENT_FREE) if (k in mine) fromLink[k] = mine[k];
@@ -210,7 +214,8 @@ async function route() {
     items = parsed.items;
     S.ownItems = items;
   } else {
-    items = S.topics.get(S.settings.topic)?.items;
+    const topic = S.topics.get(S.settings.topic);
+    items = topic ? topic.items : undefined;
   }
   if (!items || !items.length) {
     S.error = 'This link does not hold a topic this game knows. Ask your teacher for a new link.';
@@ -233,19 +238,21 @@ function enterRound(i) {
     S.view = 'results';
     stopSpeaking();
     render();
-    app.querySelector('h1')?.focus();
+    const h1 = app.querySelector('h1');
+    if (h1) h1.focus();
     return;
   }
   S.rounds[i] = S.rounds[i] || new Round(S.puzzles[i], roundOptions());
   S.view = 'play';
   render();
-  app.querySelector('.tile:not(:disabled), .choice:not(:disabled)')?.focus({ preventScroll: true });
+  const first = app.querySelector('.tile:not(:disabled), .choice:not(:disabled)');
+  if (first) first.focus({ preventScroll: true });
   window.scrollTo(0, 0);
   if (S.settings.readAloud && S.settings.autoRead) speak(spokenSentence(S.puzzles[i], false));
 }
 
 async function playHere() {
-  session?.setItem(KEY_TAB_TEACHER, '1');
+  if (session) session.setItem(KEY_TAB_TEACHER, '1');
   location.hash = `#play?${await linkQuery(S.settings)}`;
 }
 
@@ -416,7 +423,7 @@ function supportsControls({ locked }) {
 let dialog = null;
 
 function refreshSupportsDialog() {
-  if (!dialog?.open) return;
+  if (!dialog || !dialog.open) return;
   dialog.querySelector('.body').replaceChildren(supportsControls({ locked: S.student }));
 }
 
@@ -427,7 +434,7 @@ function openSupports() {
         h('h2', { id: 'supports-title' }, 'Supports'),
         h('button', { class: 'btn', type: 'button', onclick: () => dialog.close() }, 'Done')),
       h('div', { class: 'body' }));
-    dialog.addEventListener('close', () => app.querySelector('[data-focus="supports"]')?.focus());
+    dialog.addEventListener('close', () => { const b = app.querySelector('[data-focus="supports"]'); if (b) b.focus(); });
     document.body.append(dialog);
   }
   dialog.querySelector('.body').replaceChildren(supportsControls({ locked: S.student }));
@@ -461,13 +468,13 @@ function viewPlay() {
       S.settings.readAloud && speechAvailable()
         ? h('div', { class: 'row' }, h('button', {
           class: 'btn', type: 'button', focus: 'read',
-          onclick: () => speak(round.playing ? spokenSentence(p, false) : `${fullSentence(p)} ${p.why ?? ''}`),
+          onclick: () => speak(round.playing ? spokenSentence(p, false) : `${fullSentence(p)} ${p.why != null ? p.why : ''}`),
         }, '🔊 Read aloud'))
         : null,
       round.clueShown ? h('p', { class: 'clue' }, h('strong', null, 'Clue: '), p.clue) : null),
 
     round.playing ? playControls(round) : solvedPanel(round),
-    S.student ? h('p', { class: 'muted small' }, h('a', { href: '#setup', onclick: () => session?.setItem(KEY_TAB_TEACHER, '1') }, 'Teacher setup')) : null);
+    S.student ? h('p', { class: 'muted small' }, h('a', { href: '#setup', onclick: () => { if (session) session.setItem(KEY_TAB_TEACHER, '1'); } }, 'Teacher setup')) : null);
 }
 
 function sentenceLine(round) {
@@ -478,7 +485,7 @@ function sentenceLine(round) {
     middle = h('span', {
       class: 'slots', role: 'group', 'aria-label': `Missing word, ${p.answer.length} letters${guess.length ? `: ${guess.join(' ')}` : ''}`,
     }, Array.from({ length: p.answer.length }, (_, i) => {
-      const letter = guess[i] ?? '';
+      const letter = guess[i] != null ? guess[i] : '';
       const locked = i < round.locked;
       return h('button', {
         class: `slot${locked ? ' locked' : ''}`, type: 'button', tabindex: letter && !locked ? '0' : '-1',
@@ -513,7 +520,7 @@ function playControls(round) {
         onclick: () => { if (round.place(i)) { S.feedback = null; render(); } },
       }, c))));
   }
-  body.push(h('p', { class: `feedback ${fb?.cls ?? ''}`, role: 'status' }, fb?.text ?? ''));
+  body.push(h('p', { class: `feedback ${fb && fb.cls != null ? fb.cls : ''}`, role: 'status' }, fb && fb.text != null ? fb.text : ''));
   if (!round.choices) {
     body.push(h('div', { class: 'row center' },
       h('button', { class: 'btn', type: 'button', focus: 'undo', disabled: round.placed.length <= round.locked, onclick: () => { round.removeLast(); render(); } }, '⌫ Undo'),
@@ -529,7 +536,7 @@ function playControls(round) {
 
 function shake() {
   const el = app.querySelector('.slots, .choices');
-  el?.classList.add('shake');
+  if (el) el.classList.add('shake');
 }
 
 function check() {
@@ -571,8 +578,10 @@ function solvedNow() {
   const round = S.rounds[S.current];
   S.feedback = null;
   render();
-  app.querySelector('[data-focus="next"]')?.focus(); // scrolls the answer and the Next button into view on phones
-  app.querySelector('.solved')?.classList.add('pop');
+  const next = app.querySelector('[data-focus="next"]');
+  if (next) next.focus(); // scrolls the answer and the Next button into view on phones
+  const solved = app.querySelector('.solved');
+  if (solved) solved.classList.add('pop');
   if (S.settings.readAloud && S.settings.autoRead) {
     speak(`${round.outcome === 'solved' ? 'Right. ' : 'The word is ' + round.puzzle.answer + '. '}${fullSentence(round.puzzle)}`);
   }
@@ -587,7 +596,7 @@ function solvedPanel(round) {
       ? (S.settings.hideStars ? 'Right!' : `Right! ${stars(round.stars)}`)
       : `The word is "${p.answer}".`),
     h('p', { class: 'why' }, h('strong', null, 'Why it fits'),
-      p.why ?? 'Which words in the sentence point to this answer? Talk it over with a partner.'),
+      p.why != null ? p.why : 'Which words in the sentence point to this answer? Talk it over with a partner.'),
     h('div', { class: 'row end' },
       h('button', { class: 'btn primary', type: 'button', focus: 'next', onclick: () => enterRound(S.current + 1) },
         last ? 'See the results' : 'Next sentence →')));
@@ -640,7 +649,7 @@ function viewError() {
 // ---------- keyboard ----------
 
 document.addEventListener('keydown', (e) => {
-  if (S.view !== 'play' || dialog?.open || e.ctrlKey || e.metaKey || e.altKey) return;
+  if (S.view !== 'play' || (dialog && dialog.open) || e.ctrlKey || e.metaKey || e.altKey) return;
   if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
   const round = S.rounds[S.current];
   if (!round) return;
