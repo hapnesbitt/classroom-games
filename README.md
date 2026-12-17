@@ -1,6 +1,6 @@
 # Classroom games
 
-Free browser games for middle-school classrooms: **https://hapnesbitt.github.io/classroom-games/**
+Free browser games for classrooms from kindergarten to grade 8: **https://hapnesbitt.github.io/classroom-games/**
 
 - **Planet line-up** (`planet-line-up/`): put the planets in order from the Sun. Calm and untimed, made for a center-based
   autism program; three levels. (A native iPhone version exists separately.)
