@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Team Forge: roll d4 to d20 dice to make friendly characters for your learning team, add up the dice, and go on gentle learning adventures. No timer, no score, no sign-in.">
+  <title>Team Forge</title>
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="forge.css">
+  <script src="../compat.js"></script>
+  <script src="tables.js" defer></script>
+  <script src="avatars.js" defer></script>
+  <script src="forge.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back noprint"><a href="../">← All games</a></p>
+    <h1 class="noprint">Team Forge</h1>
+    <h1 class="printonly">Our Team Forge team</h1>
+
+    <nav class="tabs noprint" aria-label="Parts of the game">
+      <button type="button" class="tab" data-tab="tray" aria-pressed="true">🎲 Dice tray</button>
+      <button type="button" class="tab" data-tab="make" aria-pressed="false">✨ Make a character</button>
+      <button type="button" class="tab" data-tab="team" aria-pressed="false">👥 Our team <span id="team-count"></span></button>
+      <button type="button" class="tab" data-tab="adventure" aria-pressed="false">🗺️ Adventure</button>
+    </nav>
+
+    <section id="tray" class="panel noprint" aria-labelledby="tray-h">
+      <h2 id="tray-h">Pick your dice</h2>
+      <div id="picker" class="picker"></div>
+      <p class="buttons"><button type="button" id="roll" class="big">Roll!</button> <button type="button" class="quiet" id="clear-dice">Start over</button></p>
+      <p id="tray-say" class="hint" aria-live="polite"></p>
+      <div id="tray-dice" class="dice-row"></div>
+      <div id="tray-math"></div>
+    </section>
+
+    <section id="make" class="panel noprint" hidden aria-labelledby="make-h">
+      <h2 id="make-h">Make a character</h2>
+      <p class="hint">Dice choose everything! Roll each step, or press <b>Roll it all</b>.</p>
+      <div id="make-steps"></div>
+    </section>
+
+    <section id="team" class="panel" hidden aria-labelledby="team-h">
+      <h2 id="team-h" class="noprint">Our team</h2>
+      <p id="team-empty" class="hint noprint">Nobody on the team yet. Go to <b>Make a character</b> to roll your first teammate!</p>
+      <div id="team-cards" class="cards"></div>
+      <p class="buttons noprint"><button type="button" id="print">🖨️ Print our team</button> <button type="button" class="quiet" id="clear-team">Clear team</button></p>
+      <p id="clear-confirm" class="buttons noprint" hidden><span>Say goodbye to everyone?</span> <button type="button" id="clear-yes">Yes, clear the team</button> <button type="button" class="quiet" id="clear-no">No, keep them</button></p>
+    </section>
+
+    <section id="adventure" class="panel noprint" hidden aria-labelledby="adv-h">
+      <h2 id="adv-h">Learning adventure</h2>
+      <div id="adv-body"></div>
+    </section>
+
+    <div class="settings noprint">
+      <label class="check"><input type="checkbox" id="math-on" checked> Ask “What’s the total?” after rolls</label>
+      <label class="check"><input type="checkbox" id="speak"> Read aloud</label>
+    </div>
+    <details class="adults noprint"><summary>For adults</summary>
+      <p><b>The math.</b> In Team Forge every roll is real addition: after a roll in the dice tray, children are asked for the total and can pick from three numbers or tap <b>Show me</b> to see it worked out (4 + 6 + 2 = 12). A wrong pick never counts against anyone; the game just shows the sum. Turn the question off with the checkbox above. Adventures add a die to a strength and compare with “≥” (is 9 greater than or equal to 8?).</p>
+      <p><b>Probability words.</b> A d4 has 4 faces and rolls 1 to 4; a d20 rolls 1 to 20. On one die every face is equally likely. Two dice added together are not: with 2d6, 7 is the most common total and 2 or 12 the rarest. Good questions: “Which is more likely, rolling a 1 on a d4 or on a d20?” “What is the biggest total 3d4 can make? The smallest?”</p>
+      <p><b>Characters.</b> A d8 picks the kind (Explorer, Scientist, Artist, Builder, Healer, Storyteller, Inventor, Ranger), a d12 picks the look, dice pick four strengths (Curiosity, Kindness, Courage, Focus) and two d12s and a d8 make up a name. Each roll shows which table row it picked. Adventures have no failing: if a roll is short, another teammate can try.</p>
+      <p><b>Saving.</b> The team (up to 6) is saved only in this browser on this device, so it is still there next time. Nothing is sent anywhere and there is no account; <b>Clear team</b> deletes it. No timer, no score. Read aloud is off unless you turn it on.</p>
+    </details>
+  </main>
+</body>
+</html>
