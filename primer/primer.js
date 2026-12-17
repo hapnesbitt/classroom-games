@@ -3,7 +3,14 @@
 // switch access, VoiceOver and TalkBack. Nothing is stored or sent. The voice speaks only after a tap.
 (function () {
   "use strict";
-  const T = window.PRIMER, ART = window.ART;
+  // Spanish when lang.js says so and topics.es.js loaded; otherwise everything stays English.
+  const ES = window.CG_LANG === "es" && !!window.PRIMER_ES;
+  const L = (en, es) => (ES ? es : en);
+  const T = ES ? window.PRIMER_ES : window.PRIMER, ART0 = window.ART;
+  // words drawn inside a picture
+  const ART_ES = { trex: [">about 40 feet<", ">unos 12 metros<"] };
+  const ART = Object.assign({}, ART0);
+  if (ES) Object.keys(ART_ES).forEach((k) => { if (ART[k]) ART[k] = ART[k].replace(ART_ES[k][0], ART_ES[k][1]); });
   const $ = (id) => document.getElementById(id);
   const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let voiceOn = false, topic = null, pageNo = 0;
@@ -23,10 +30,12 @@
   function pic(name) { const s = h("span", "pic"); s.innerHTML = ART[name] || ""; return s; }
 
   // ---------- voice ----------
-  // Every line Primer says was recorded ahead of time (voice/, Kokoro af_heart; tools/record_primer_voice.py).
+  // Every line Primer says was recorded ahead of time (voice/, Kokoro af_heart; voice/es/, Kokoro ef_dora;
+  // tools/record_primer_voice.py [es]).
   // A line with no clip, or a clip that won't play, is read by the device's own voice instead. Nothing leaves the device.
   const V = window.PVOICE, CLIPS = {};
-  String(window.PCLIPS || "").split(" ").forEach((k) => { if (k) CLIPS[k] = true; });
+  const DIR = ES ? "voice/es/" : "voice/";
+  String((ES ? window.PCLIPS_ES : window.PCLIPS) || "").split(" ").forEach((k) => { if (k) CLIPS[k] = true; });
   const au = new Audio();
   au.preload = "auto";
   let queue = [], token = 0;
@@ -34,7 +43,7 @@
     if (my !== token) return;
     const k = queue.shift();
     if (!k) return;
-    au.src = "voice/" + k + ".m4a";
+    au.src = DIR + k + ".m4a";
     const p = au.play();
     if (p && p.catch) p.catch(() => failOver(my));
   }
@@ -51,10 +60,10 @@
   let voice = null;
   function pickVoice() {
     if (!window.speechSynthesis) return;
-    const vs = (speechSynthesis.getVoices() || []).filter((v) => /^en/i.test(v.lang));
-    // best first: a downloaded Premium or Enhanced voice, then any US English voice on the device
+    const vs = (speechSynthesis.getVoices() || []).filter((v) => (ES ? /^es/i : /^en/i).test(v.lang));
+    // best first: a downloaded Premium or Enhanced voice, then any US English (Mexican or US Spanish) voice on the device
     const score = (v) => (/premium/i.test(v.name + v.voiceURI) ? 4 : /enhanced/i.test(v.name + v.voiceURI) ? 3 : 0) +
-      (/^en[-_]US/i.test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+      ((ES ? /^es[-_](MX|US)/i : /^en[-_]US/i).test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
     voice = vs.sort((a, b) => score(b) - score(a))[0] || null;
   }
   if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { /* old browsers */ } }
@@ -62,7 +71,7 @@
     if (my !== token || !text || !window.speechSynthesis) return;
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.9; u.pitch = 1.05;
+      u.rate = 0.9; u.pitch = 1.05; u.lang = ES ? "es-MX" : "en-US";
       if (voice) u.voice = voice;
       speechSynthesis.speak(u);
     } catch (e) { /* no voice on this device: the words are on screen */ }
@@ -84,7 +93,7 @@
   // keep every clip for use with no signal: the offline helper fetches them in the background, one at a time
   if (navigator.serviceWorker && navigator.serviceWorker.ready) {
     navigator.serviceWorker.ready.then((reg) => {
-      if (reg.active) reg.active.postMessage({ voiceClips: Object.keys(CLIPS).map((k) => "voice/" + k + ".m4a") });
+      if (reg.active) reg.active.postMessage({ voiceClips: Object.keys(CLIPS).map((k) => DIR + k + ".m4a") });
     }).catch(() => { /* offline mode is a bonus */ });
   }
   function tell(text, force) { $("say").textContent = text; speak(text, force); }
@@ -93,13 +102,15 @@
   $("voice").addEventListener("click", () => {
     voiceOn = !voiceOn;
     $("voice").setAttribute("aria-pressed", String(voiceOn));
-    $("voice").lastChild.textContent = voiceOn ? "Voice: on" : "Voice: off";
-    if (voiceOn) speak("Voice on. I will read to you.", true); else hush();
+    $("voice").lastChild.textContent = voiceOn ? L("Voice: on", "Voz: encendida") : L("Voice: off", "Voz: apagada");
+    if (voiceOn) speak(L("Voice on. I will read to you.", "Voz encendida. Yo te leo."), true); else hush();
   });
 
   // ---------- talk strip: a few words a student can tap to say something about the page ----------
-  const TALK = [["like", "I like it", "I like it!"], ["more", "More", "More, please."], ["stop", "Stop", "Stop, please."],
-    ["help", "Help", "I need help."], ["yes", "Yes", "Yes."], ["no", "No", "No."]];
+  const TALK = ES ? [["like", "Me gusta", "¡Me gusta!"], ["more", "Más", "Más, por favor."], ["stop", "Alto", "Alto, por favor."],
+    ["help", "Ayuda", "Necesito ayuda."], ["yes", "Sí", "Sí."], ["no", "No", "No."]]
+    : [["like", "I like it", "I like it!"], ["more", "More", "More, please."], ["stop", "Stop", "Stop, please."],
+      ["help", "Help", "I need help."], ["yes", "Yes", "Yes."], ["no", "No", "No."]];
   const talk = $("talk");
   TALK.forEach((t) => {
     const b = btn("word w-" + t[0]);
@@ -150,7 +161,7 @@
     topic.pages.forEach((q, k) => {
       const d = h("a", "dot" + (k === i ? " now" : ""));
       d.href = "#" + topic.id + "/" + (k + 1);
-      d.setAttribute("aria-label", "Page " + (k + 1) + ": " + q.title);
+      d.setAttribute("aria-label", L("Page ", "Página ") + (k + 1) + ": " + q.title);
       if (k === i) d.setAttribute("aria-current", "page");
       dots.appendChild(d);
     });
@@ -159,7 +170,7 @@
     p.facts.forEach((f) => {
       const b = btn("fact", null, () => speak(f, true));
       b.appendChild(pic("t_speak")); b.appendChild(h("span", null, f));
-      b.setAttribute("aria-label", f + " (tap to hear it)");
+      b.setAttribute("aria-label", f + L(" (tap to hear it)", " (toca para oírlo)"));
       facts.appendChild(b);
     });
     $("prompt").textContent = p.do.prompt;
@@ -168,7 +179,7 @@
     link.hidden = !p.link;
     if (p.link) { link.href = p.link.href; link.textContent = p.link.label + " →"; }
     $("prev").hidden = i === 0;
-    $("next").textContent = i === topic.pages.length - 1 ? "Finish" : "Next page";
+    $("next").textContent = i === topic.pages.length - 1 ? L("Finish", "Terminar") : L("Next page", "Página siguiente");
     const stage = $("stage"), ctl = $("ctl");
     stage.textContent = ""; ctl.textContent = "";
     stage.className = "stage do-" + p.do.type; stage.removeAttribute("data-step"); stage.removeAttribute("data-w");
@@ -194,14 +205,14 @@
     show("done");
     document.title = topic.name + " · Primer";
     document.body.style.setProperty("--topic", topic.color);
-    $("donetitle").textContent = "You read all about " + topic.name.replace(/^My /, "your ") + "!";
+    $("donetitle").textContent = topic.done || "You read all about " + topic.name.replace(/^My /, "your ") + "!";
     $("donepic").innerHTML = ART[topic.cover];
     $("again").href = "#" + topic.id + "/1";
     const more = $("more"); more.textContent = "";
     topic.more.forEach((m) => { const a = h("a", "golink", m.label + " →"); a.href = m.href; more.appendChild(a); });
     const nxt = T[(T.indexOf(topic) + 1) % T.length];
     $("nexttopic").href = "#" + nxt.id;
-    $("nexttopic").textContent = "Next: " + nxt.name;
+    $("nexttopic").textContent = L("Next: ", "Sigue: ") + nxt.name;
     $("donetitle").focus();
     speak($("donetitle").textContent);
   }
@@ -272,7 +283,7 @@
       else tell(String(c));
     };
     s.addEventListener("click", (e) => { const t = e.target.closest ? e.target.closest(".ct") : null; one(t); });
-    const more = btn("quiet", d.plain ? "Turn over a square" : "Count one", () => one(all.filter((x) => !x.classList.contains("on"))[0]));
+    const more = btn("quiet", d.plain ? L("Turn over a square", "Voltea un cuadro") : L("Count one", "Cuenta uno"), () => one(all.filter((x) => !x.classList.contains("on"))[0]));
     ctl.appendChild(more);
   };
 
@@ -315,7 +326,7 @@
           stage.classList.add("p" + placed);
           if (placed === d.items.length) tell(d.done); else tell(it.label);
           if (d.keep) b.parentNode.removeChild(b);
-        } else { wobble(b); tell("Not yet. Find the " + d.first + " one that is left."); }
+        } else { wobble(b); tell(d.notyet || "Not yet. Find the " + d.first + " one that is left."); }
       });
       tray.appendChild(b);
     });
@@ -332,14 +343,14 @@
       const box = h("div", "bin");
       const b = picBtn("binbtn", bn.art, bn.label);
       b.addEventListener("click", () => {
-        if (!sel) { tell("First tap a picture below."); return; }
+        if (!sel) { tell(L("First tap a picture below.", "Primero toca un dibujo de abajo.")); return; }
         const it = sel.it;
         if (it.bin === bn.id) {
           sel.b.classList.remove("sel"); sel.b.setAttribute("aria-pressed", "false"); sel.b.setAttribute("aria-disabled", "true");
           sel.b.classList.add("small"); box.querySelector(".got").appendChild(sel.b);
           sel = null; left--;
-          tell(left ? it.say : it.say + " All done!");
-        } else { wobble(sel.b); tell("Hmm, not there. Try another one."); }
+          tell(left ? it.say : it.say + L(" All done!", " ¡Listo!"));
+        } else { wobble(sel.b); tell(L("Hmm, not there. Try another one.", "Mmm, ahí no. Prueba otro.")); }
       });
       box.appendChild(b); box.appendChild(h("div", "got"));
       binEls[bn.id] = box; bins.appendChild(box);
@@ -352,7 +363,7 @@
         if (sel) { sel.b.classList.remove("sel"); sel.b.setAttribute("aria-pressed", "false"); }
         sel = { b: b, it: it };
         b.classList.add("sel"); b.setAttribute("aria-pressed", "true");
-        tell(it.label + ". Now tap where it goes.");
+        tell(it.label + L(". Now tap where it goes.", ". Ahora toca dónde va."));
       });
       tray.appendChild(b);
     });
@@ -439,7 +450,8 @@
     const g = stage.querySelector(".spin");
     g.setAttribute("transform", "rotate(" + v + ")");
     const day = Math.cos((v * Math.PI) / 180) > 0;   // the house starts on the side facing the Sun
-    return day ? "Day! Your side of Earth faces the Sun." : "Night. Your side of Earth faces away from the Sun.";
+    return day ? L("Day! Your side of Earth faces the Sun.", "¡De día! Tu lado de la Tierra mira hacia el Sol.")
+      : L("Night. Your side of Earth faces away from the Sun.", "De noche. Tu lado de la Tierra le da la espalda al Sol.");
   };
   HOOK.water = (stage, v, r) => {
     const F = Math.round(v * 2.4);                   // slider 0..100 → 0..240 °F
@@ -448,8 +460,11 @@
     m.setAttribute("y", top.toFixed(1)); m.setAttribute("height", (206 - top).toFixed(1));
     const w = F <= 32 ? "ice" : F >= 212 ? "steam" : "liquid";
     stage.setAttribute("data-w", w);
-    if (r) r.setAttribute("aria-valuetext", F + " degrees Fahrenheit: " + (w === "liquid" ? "water" : w));
-    return w === "ice" ? "Brr! Water freezes into ice." : w === "steam" ? "Hot! Water boils and turns into steam." : "Water. Not too cold, not too hot.";
+    if (r) r.setAttribute("aria-valuetext", ES ? F + " grados Fahrenheit: " + ({ ice: "hielo", steam: "vapor", liquid: "agua" })[w]
+      : F + " degrees Fahrenheit: " + (w === "liquid" ? "water" : w));
+    return w === "ice" ? L("Brr! Water freezes into ice.", "¡Brr! El agua se congela y se hace hielo.")
+      : w === "steam" ? L("Hot! Water boils and turns into steam.", "¡Qué calor! El agua hierve y se hace vapor.")
+      : L("Water. Not too cold, not too hot.", "Agua. Ni muy fría ni muy caliente.");
   };
   HOOK.snow = (stage) => {
     const box = stage.querySelector(".flakes");

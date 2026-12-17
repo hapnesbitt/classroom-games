@@ -11,27 +11,37 @@
   <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
   <link rel="stylesheet" href="primer.css">
   <script src="../compat.js"></script>
+  <script src="../lang.js"></script>
   <script src="art.js" defer></script>
   <script src="topics.js" defer></script>
+  <script src="topics.es.js" defer></script>
   <script src="voice.js" defer></script>
   <script src="voice/clips.js" defer></script>
+  <script src="voice/es/clips.js" defer></script>
   <script src="primer.js" defer></script>
   <script src="../offline.js" defer></script>
 </head>
 <body>
   <main>
     <nav class="top">
-      <a href="../">← All games</a>
+      <a href="../" data-es="← Todos los juegos">← All games</a>
       <a class="brand" href="#">Primer</a>
-      <button type="button" id="voice" class="voice" aria-pressed="false"><span>Voice: off</span></button>
+      <button type="button" class="langbtn" data-lang-switch lang="es">Español</button>
+      <button type="button" id="voice" class="voice" aria-pressed="false"><span data-es="Voz: apagada">Voice: off</span></button>
     </nav>
 
     <section id="home" aria-labelledby="home-h">
       <h1 id="home-h">Primer</h1>
-      <p class="lead">A little book of big wonders. Tap a picture to start.</p>
+      <p class="lead" data-es="Un librito de grandes maravillas. Toca un dibujo para empezar.">A little book of big wonders. Tap a picture to start.</p>
       <div class="topics" id="topics"></div>
-      <p class="practice-door"><a href="practice/">Practice ladders: heart words, coins, reading and math</a></p>
-      <details class="adults"><summary>For adults</summary>
+      <p class="practice-door"><a href="practice/" data-es="Escaleras de práctica: palabras frecuentes y monedas">Practice ladders: heart words, coins, reading and math</a></p>
+      <details class="adults" data-es-html="&lt;summary&gt;Para adultos&lt;/summary&gt;
+        &lt;p&gt;&lt;b&gt;Qué es.&lt;/b&gt; Seis temas (El espacio, Los animales, Los dinosaurios, El océano, El clima y Mi cuerpo), con cinco páginas cada uno. Cada página tiene un dibujo, de uno a tres datos cortos y una actividad: tocar el dibujo para que se mueva, contar, escoger el dibujo correcto, poner cosas en orden, clasificar, buscar cosas escondidas o mover un control deslizante. No hay relojes, puntos ni forma de perder. Si el estudiante escoge mal, el dibujo se mueve un poquito o se aclara, y vuelve a intentarlo.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Voz.&lt;/b&gt; Una voz grabada lee los datos cuando el estudiante los toca, o con el botón “Léeme”. Cada frase se grabó antes con Kokoro (voz ef_dora en español, af_heart en inglés), una voz de código abierto; los audios vienen de este sitio y se quedan en el dispositivo para usarlos sin señal. Si falta un audio, la voz del propio dispositivo lee la frase. Encienda “Voz” arriba para oír también el nombre de cada dibujo y cada respuesta. No suena nada hasta que alguien toca.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;En español.&lt;/b&gt; Las páginas en español dicen los mismos datos que las de inglés, con medidas en metros. La traducción se hizo con ayuda de inteligencia artificial y una maestra hispanohablante la está revisando: si algo suena raro, avísenos. Los juegos marcados “(en inglés)” todavía están solo en inglés.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Para estudiantes que señalan, usan interruptores o CAA.&lt;/b&gt; Cada respuesta es un dibujo grande con su palabra. El estudiante puede tocarlo, señalarlo para que un adulto lo toque, o escogerlo con un interruptor, el teclado (Tab y luego Enter o Espacio), el Control por botón de iOS, VoiceOver o TalkBack de Android. La tira para hablar debajo de cada página (Me gusta, Más, Alto, Ayuda, Sí, No) dice sus palabras en voz alta, para que el estudiante comente la página. Es un pequeño complemento del sistema de comunicación del estudiante, &lt;b&gt;no lo reemplaza&lt;/b&gt;. Prepare los tableros de vocabulario básico con su terapeuta del lenguaje. Los símbolos se dibujaron para este sitio y no copian los símbolos ni el diseño de ningún producto de CAA.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Datos.&lt;/b&gt; Cada dato se comprobó con la NASA, la NOAA, el Smithsonian, museos de historia natural y fuentes de salud infantil (vea la &lt;a href=&quot;https://github.com/hapnesbitt/classroom-games/blob/main/primer/SOURCES.md&quot;&gt;lista de fuentes&lt;/a&gt;, en inglés). Algunas ideas se simplificaron para niños pequeños. Por ejemplo, el arcoíris muestra seis colores (muchos libros agregan el añil), y “vapor” es la nube que se ve sobre el agua hirviendo.&lt;/p&gt;
+        &lt;p&gt;&lt;b&gt;Privacidad.&lt;/b&gt; Sin cuenta, sin anuncios, sin rastreo. No se guarda ni se envía nada, salvo el idioma escogido, que se queda en este dispositivo. Después de la primera visita funciona sin internet.&lt;/p&gt;"><summary>For adults</summary>
         <p><b>What it is.</b> Six topics (Space, Animals, Dinosaurs, Ocean, Weather, My body), five pages each. Every page has a picture, one to three short facts and one thing to do: tap the picture to make it move, count, pick the right picture, put things in order, sort, find hidden things, or move a slider. There are no timers, scores or losing. A wrong choice gently wobbles or fades and the student tries again.</p>
         <p><b>Voice.</b> A recorded voice reads facts when a student taps them, or the “Read to me” button. Every line was recorded ahead of time with Kokoro (af_heart), an open-source voice; the clips come from this site and stay on the device for use with no signal. If a clip is missing, the device's own voice reads the line. Turn on “Voice” at the top to also hear every picture name and answer. Nothing plays until someone taps.</p>
         <p><b>For students who point, use switches, or use AAC.</b> Every answer is a big picture with its word. A student can tap it, point to it for an adult to tap, or pick it with a switch, keyboard (Tab, then Enter or Space), iOS Switch Control, VoiceOver or Android TalkBack. The talk strip under each page (I like it, More, Stop, Help, Yes, No) says its words aloud, so a student can comment on the page. It is a small companion to the student's own communication system, <b>not a replacement</b>. Set up core-word boards with your SLP. The symbols are drawn for this site and do not copy any AAC product's symbols or layout.</p>
@@ -52,22 +62,22 @@
         </div>
         <div class="right">
           <div class="facts" id="facts"></div>
-          <p class="row"><button type="button" class="read" id="readall">Read to me</button></p>
+          <p class="row"><button type="button" class="read" id="readall" data-es="Léeme">Read to me</button></p>
           <p class="row"><a class="golink" id="golink" href="#" hidden></a></p>
         </div>
       </div>
-      <p class="nav"><button type="button" class="quiet" id="prev">← Back</button><button type="button" id="next">Next page</button></p>
+      <p class="nav"><button type="button" class="quiet" id="prev" data-es="← Atrás">← Back</button><button type="button" id="next">Next page</button></p>
     </section>
 
     <section id="done" hidden>
       <h2 id="donetitle" tabindex="-1"></h2>
       <div class="donepic" id="donepic"></div>
-      <p class="row center"><a class="button quiet" id="again" href="#">Read it again</a> <a class="button" id="nexttopic" href="#">Next topic</a> <a class="button quiet" href="#">All topics</a></p>
-      <h3>Games to try</h3>
+      <p class="row center"><a class="button quiet" id="again" href="#" data-es="Léelo otra vez">Read it again</a> <a class="button" id="nexttopic" href="#">Next topic</a> <a class="button quiet" href="#" data-es="Todos los temas">All topics</a></p>
+      <h3 data-es="Juegos para probar">Games to try</h3>
       <div id="more" class="more"></div>
     </section>
 
-    <section id="talkbar" class="talkbar" aria-label="Talk about this page" hidden>
+    <section id="talkbar" class="talkbar" aria-label="Talk about this page" data-es-label="Habla de esta página" hidden>
       <div class="talk" id="talk"></div>
       <p class="said" id="said" aria-live="polite"></p>
     </section>

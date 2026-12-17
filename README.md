@@ -49,3 +49,12 @@ No sign-in, no ads, no analytics, no third-party requests (each page has a Conte
 files). Fonts: Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/OFL.txt`).
 
 Static files only; served by GitHub Pages from the `main` branch. Code: MIT License (`LICENSE`).
+
+## Spanish
+
+Primer and Primer Practice have Spanish, chosen with the Español / English button on either page (kept on the device;
+`?lang=es` in a link sets it too). `lang.js` holds the switch: static text carries `data-es`, scripts call `L(en, es)`.
+Primer's pages in Spanish are `primer/topics.es.js` (checked against `topics.js` by `node tools/check_primer_es.js`),
+read by the Kokoro voice ef_dora (`tools/record_primer_voice.py es`, clips in `primer/voice/es/`). Practice in Spanish has
+Palabras frecuentes (`primer/practice/palabras.js`) and Coins; Reading and Math are English-only for now. The Spanish
+was written with AI help and still needs review by a Spanish-speaking teacher.

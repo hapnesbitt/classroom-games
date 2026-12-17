@@ -12,64 +12,67 @@
   <link rel="stylesheet" href="../../climb-reading/climb-reading.css">
   <link rel="stylesheet" href="practice.css">
   <script src="../../compat.js"></script>
+  <script src="../../lang.js"></script>
   <script src="../../climb/climb.js" defer></script>
   <script src="../../climb-reading/passages.js" defer></script>
   <script src="../../climb-reading/climb-reading.js" defer></script>
   <script src="../../heart-words/words.js" defer></script>
   <script src="../../coin-count/coins.js" defer></script>
+  <script src="palabras.js" defer></script>
   <script src="practice.js" defer></script>
   <script src="../../offline.js" defer></script>
 </head>
 <body>
   <main>
-    <p class="back"><a href="../">← Primer</a> · <a href="../../">All games</a></p>
-    <h1>Practice</h1>
+    <p class="back"><a href="../">← Primer</a> · <a href="../../" data-es="Todos los juegos">All games</a>
+      <button type="button" class="langbtn" data-lang-switch lang="es">Español</button></p>
+    <h1 data-es="Práctica">Practice</h1>
 
     <section id="home" aria-labelledby="home-h">
-      <h2 id="home-h">Your ladders</h2>
-      <p class="lead">Every skill has its own ladder. A right answer climbs, a miss steps down one, and the missed question comes back a little later.</p>
+      <h2 id="home-h" data-es="Tus escaleras">Your ladders</h2>
+      <p class="lead" data-es="Cada habilidad tiene su propia escalera. Una respuesta correcta sube, un error baja un escalón, y la pregunta que fallaste vuelve un poco después.">Every skill has its own ladder. A right answer climbs, a miss steps down one, and the missed question comes back a little later.</p>
       <div id="glance" class="glance"></div>
-      <div class="speeds" role="radiogroup" aria-label="Speed">
-        <button type="button" class="start" id="speed-forward" aria-pressed="true">Forward<small>One step at a time</small></button>
-        <button type="button" class="start" id="speed-faster" aria-pressed="false">Faster<small>Two steps for each right answer</small></button>
+      <div class="speeds" role="radiogroup" aria-label="Speed" data-es-label="Velocidad">
+        <button type="button" class="start" id="speed-forward" aria-pressed="true" data-es-html="Adelante<small>Un escalón a la vez</small>">Forward<small>One step at a time</small></button>
+        <button type="button" class="start" id="speed-faster" aria-pressed="false" data-es-html="Más rápido<small>Dos escalones por cada respuesta correcta</small>">Faster<small>Two steps for each right answer</small></button>
       </div>
       <p class="note" id="faster-note"></p>
-      <div class="buttons"><button type="button" id="go">Start</button></div>
+      <div class="buttons"><button type="button" id="go" data-es="Empezar">Start</button></div>
 
-      <details class="adults"><summary>For teachers</summary>
-        <p><b>What it is.</b> One place to practice four of the classroom games at once: Heart words and Coins (kindergarten to grade 2), Reading
+      <details class="adults"><summary data-es="Para maestros">For teachers</summary>
+        <p data-es-html="&lt;b&gt;Qué es.&lt;/b&gt; Un solo lugar para practicar varios juegos a la vez. En español: Palabras frecuentes y Monedas (kínder a 2.º grado); Lectura y Matemáticas por ahora solo están en inglés. Toque “Agregar” para poner una habilidad en la mezcla; la mezcla se turna. Diez preguntas por ronda, y luego las escaleras muestran cuánto subió cada una. Las palabras frecuentes son una lista inicial de palabras cortas muy comunes en la lectura temprana en español; la traducción se hizo con ayuda de inteligencia artificial y una maestra hispanohablante la está revisando."><b>What it is.</b> One place to practice four of the classroom games at once: Heart words and Coins (kindergarten to grade 2), Reading
           (Climb Reading, grades 2 to 5) and Math (Climb, grades 3 to 5). The questions are the games' own. Tap “Add” to put a skill in the mix;
           the mix takes turns. Ten questions a round, then the ladders show how far each one climbed.</p>
-        <p><b>Speeds.</b> Forward moves one step for each right answer. Faster moves two, for a student who is ready to skip what they already
+        <p data-es-html="&lt;b&gt;Velocidades.&lt;/b&gt; Adelante sube un escalón por cada respuesta correcta. Más rápido sube dos, para un estudiante que está listo para saltarse lo que ya sabe; un error baja un escalón en los dos casos, y no hay reloj. Más rápido está apagado hasta que un maestro lo enciende en este dispositivo."><b>Speeds.</b> Forward moves one step for each right answer. Faster moves two, for a student who is ready to skip what they already
           know; a miss is one step down either way, and nothing is timed. Faster stays off until a teacher turns it on for this device.</p>
-        <p><b>Faster for this device.</b> <button type="button" class="quiet" id="gate-open">Turn on Faster</button>
-          <button type="button" class="quiet" id="gate-close" hidden>Turn off Faster</button></p>
+        <p><b data-es="Más rápido en este dispositivo.">Faster for this device.</b> <button type="button" class="quiet" id="gate-open" data-es="Encender Más rápido">Turn on Faster</button>
+          <button type="button" class="quiet" id="gate-close" hidden data-es="Apagar Más rápido">Turn off Faster</button></p>
         <div id="gate" class="gate" hidden>
           <p id="gate-q"></p>
-          <input id="gate-in" class="num" inputmode="numeric" autocomplete="off" aria-label="The number in digits">
-          <button type="button" id="gate-ok">Turn on</button>
-          <p class="small">This is a grown-up check, not a lock. A teacher page that sets this for a whole class is planned.</p>
+          <input id="gate-in" class="num" inputmode="numeric" autocomplete="off" aria-label="The number in digits" data-es-label="El número con cifras">
+          <button type="button" id="gate-ok" data-es="Encender">Turn on</button>
+          <p class="small" data-es="Esto es una comprobación para adultos, no un candado. Está planeada una página para que el maestro lo active para toda la clase.">This is a grown-up check, not a lock. A teacher page that sets this for a whole class is planned.</p>
         </div>
-        <p><b>Privacy.</b> No sign-in, no ads, no tracking. The ladders are kept on this device only (browser storage) and never sent anywhere.
-          <button type="button" class="quiet" id="reset">Clear the ladders on this device</button></p>
+        <p><b data-es="Privacidad.">Privacy.</b> <span data-es="Sin cuenta, sin anuncios, sin rastreo. Las escaleras y el idioma se guardan solo en este dispositivo y nunca se envían.">No sign-in, no ads, no tracking. The ladders are kept on this device only (browser storage) and never sent anywhere.</span>
+          <button type="button" class="quiet" id="reset" data-es="Borrar las escaleras de este dispositivo">Clear the ladders on this device</button></p>
       </details>
     </section>
 
-    <section id="play" hidden aria-label="Question">
+    <section id="play" hidden aria-label="Question" data-es-label="Pregunta">
       <p class="where" id="where"></p>
       <div id="passage" class="passage" hidden></div>
       <h2 id="prompt" class="prompt" tabindex="-1"></h2>
       <p class="kind" id="kind"></p>
-      <div class="buttons"><button type="button" class="quiet" id="hear" hidden>Hear it again</button></div>
+      <div class="buttons"><button type="button" class="quiet" id="hear" hidden data-es="Oír otra vez">Hear it again</button></div>
       <div id="area"></div>
       <p class="say" id="say" role="status" aria-live="polite"></p>
-      <div class="buttons"><button type="button" id="submit">Check</button><button type="button" id="next" hidden>Next</button></div>
+      <div class="buttons"><button type="button" id="submit" data-es="Revisar">Check</button><button type="button" id="next" hidden>Next</button></div>
     </section>
 
     <section id="done" hidden aria-labelledby="done-h">
-      <h2 id="done-h" tabindex="-1">Look how you climbed</h2>
+      <h2 id="done-h" tabindex="-1" data-es="Mira cuánto subiste">Look how you climbed</h2>
       <div id="done-glance" class="glance"></div>
-      <div class="buttons"><button type="button" id="again">Another round</button><button type="button" class="quiet" id="home2">Choose skills</button></div>
+      <div class="buttons"><button type="button" id="again" data-es="Otra ronda">Another round</button><button type="button" class="quiet" id="home2" data-es="Escoger habilidades">Choose skills</button></div>
     </section>
   </main>
 </body>

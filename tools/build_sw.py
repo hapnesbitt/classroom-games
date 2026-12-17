@@ -48,7 +48,7 @@ self.addEventListener("activate", (e) => {{
     .then(() => self.clients.claim()));
 }});
 const VOICE = "voice-clips";
-const isClip = (u) => /\\/voice\\/[0-9a-f]{{8}}\\.m4a$/.test(u.pathname);
+const isClip = (u) => /\\/voice\\/(es\\/)?[0-9a-f]{{8}}\\.m4a$/.test(u.pathname);
 // Audio asks for byte ranges (Safari always does): answer them from the whole file.
 function ranged(req, res) {{
   const m = /^bytes=(\\d+)-(\\d*)$/.exec(req.headers.get("range") || "");
