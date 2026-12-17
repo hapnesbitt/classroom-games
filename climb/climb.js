@@ -189,6 +189,7 @@
   }
   function begin() { level = start; best = start; qn = 0; show("play"); render(); }
   document.addEventListener("DOMContentLoaded", function () {
+    if (!$("ladder")) return;   // loaded by Primer Practice (primer/practice/) only for its questions
     document.querySelectorAll(".start").forEach(function (b) { b.addEventListener("click", function () { start = Number(b.dataset.l); document.querySelectorAll(".start").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); }); });
     $("go").addEventListener("click", begin); $("again").addEventListener("click", begin);
     $("home2").addEventListener("click", function () { show("home"); });

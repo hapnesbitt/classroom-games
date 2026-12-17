@@ -188,6 +188,7 @@ function next() { idx += 1; if (idx >= round.length) { show('done'); $('again').
 function begin(s) { step = s; newRound(); show('play'); startItem(); }
 
 document.addEventListener('DOMContentLoaded', () => {
+  if (!$('check')) return;   // loaded by Primer Practice (primer/practice/) only for its questions
   document.querySelectorAll('[data-step]').forEach((b) => b.addEventListener('click', () => begin(Number(b.dataset.step))));
   $('next').addEventListener('click', next);
   $('check').addEventListener('click', checkPurse);

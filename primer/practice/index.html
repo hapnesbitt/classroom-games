@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Primer Practice: heart words, coins, reading and math questions from the classroom games, each on its own ladder. Forward or Faster. No sign-in, no score, works offline.">
+  <title>Primer Practice</title>
+  <link rel="manifest" href="../../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="../../climb-reading/climb-reading.css">
+  <link rel="stylesheet" href="practice.css">
+  <script src="../../compat.js"></script>
+  <script src="../../climb/climb.js" defer></script>
+  <script src="../../climb-reading/passages.js" defer></script>
+  <script src="../../climb-reading/climb-reading.js" defer></script>
+  <script src="../../heart-words/words.js" defer></script>
+  <script src="../../coin-count/coins.js" defer></script>
+  <script src="practice.js" defer></script>
+  <script src="../../offline.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="back"><a href="../">← Primer</a> · <a href="../../">All games</a></p>
+    <h1>Practice</h1>
+
+    <section id="home" aria-labelledby="home-h">
+      <h2 id="home-h">Your ladders</h2>
+      <p class="lead">Every skill has its own ladder. A right answer climbs, a miss steps down one, and the missed question comes back a little later.</p>
+      <div id="glance" class="glance"></div>
+      <div class="speeds" role="radiogroup" aria-label="Speed">
+        <button type="button" class="start" id="speed-forward" aria-pressed="true">Forward<small>One step at a time</small></button>
+        <button type="button" class="start" id="speed-faster" aria-pressed="false">Faster<small>Two steps for each right answer</small></button>
+      </div>
+      <p class="note" id="faster-note"></p>
+      <div class="buttons"><button type="button" id="go">Start</button></div>
+
+      <details class="adults"><summary>For teachers</summary>
+        <p><b>What it is.</b> One place to practice four of the classroom games at once: Heart words and Coins (kindergarten to grade 2), Reading
+          (Climb Reading, grades 2 to 5) and Math (Climb, grades 3 to 5). The questions are the games' own. Tap “Add” to put a skill in the mix;
+          the mix takes turns. Ten questions a round, then the ladders show how far each one climbed.</p>
+        <p><b>Speeds.</b> Forward moves one step for each right answer. Faster moves two, for a student who is ready to skip what they already
+          know; a miss is one step down either way, and nothing is timed. Faster stays off until a teacher turns it on for this device.</p>
+        <p><b>Faster for this device.</b> <button type="button" class="quiet" id="gate-open">Turn on Faster</button>
+          <button type="button" class="quiet" id="gate-close" hidden>Turn off Faster</button></p>
+        <div id="gate" class="gate" hidden>
+          <p id="gate-q"></p>
+          <input id="gate-in" class="num" inputmode="numeric" autocomplete="off" aria-label="The number in digits">
+          <button type="button" id="gate-ok">Turn on</button>
+          <p class="small">This is a grown-up check, not a lock. A teacher page that sets this for a whole class is planned.</p>
+        </div>
+        <p><b>Privacy.</b> No sign-in, no ads, no tracking. The ladders are kept on this device only (browser storage) and never sent anywhere.
+          <button type="button" class="quiet" id="reset">Clear the ladders on this device</button></p>
+      </details>
+    </section>
+
+    <section id="play" hidden aria-label="Question">
+      <p class="where" id="where"></p>
+      <div id="passage" class="passage" hidden></div>
+      <h2 id="prompt" class="prompt" tabindex="-1"></h2>
+      <p class="kind" id="kind"></p>
+      <div class="buttons"><button type="button" class="quiet" id="hear" hidden>Hear it again</button></div>
+      <div id="area"></div>
+      <p class="say" id="say" role="status" aria-live="polite"></p>
+      <div class="buttons"><button type="button" id="submit">Check</button><button type="button" id="next" hidden>Next</button></div>
+    </section>
+
+    <section id="done" hidden aria-labelledby="done-h">
+      <h2 id="done-h" tabindex="-1">Look how you climbed</h2>
+      <div id="done-glance" class="glance"></div>
+      <div class="buttons"><button type="button" id="again">Another round</button><button type="button" class="quiet" id="home2">Choose skills</button></div>
+    </section>
+  </main>
+</body>
+</html>
