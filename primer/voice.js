@@ -4,7 +4,8 @@
 (function (root) {
   "use strict";
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
-  // A sentence ends at . ! or ? (plus any closing quote) when the next word starts with a capital or a digit.
+  // A sentence ends at . ! or ? (plus any closing quote) when the next word starts with a capital or a digit
+  // (in Spanish also ¡, ¿ or an accented capital).
   // So "T. rex ate meat." stays one sentence, and "Plants. T. rex ate meat." is two.
   function split(text) {
     const s = norm(text), out = [];
@@ -13,7 +14,7 @@
       if (".!?".indexOf(s[i]) < 0) continue;
       let j = i + 1;
       while (j < s.length && ".!?\"'’”)".indexOf(s[j]) >= 0) j++;
-      if (j < s.length && s[j] === " " && /[A-Z0-9"“]/.test(s[j + 1] || "")) {
+      if (j < s.length && s[j] === " " && /[A-Z0-9"“¡¿ÁÉÍÓÚÑ]/.test(s[j + 1] || "")) {
         out.push(s.slice(start, j)); start = j + 1; i = j;
       }
     }

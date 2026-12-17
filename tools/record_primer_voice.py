@@ -2,7 +2,9 @@
 """Record Primer's voice: one small AAC clip per sentence, read by the Kokoro voice af_heart.
 
 Runs on a Mac (needs afconvert) with kokoro-onnx installed and its model files:
-    KOKORO_DIR=~/homelab/kokoro-worker ~/homelab/kokoro-worker/venv/bin/python tools/record_primer_voice.py
+    KOKORO_DIR=~/homelab/kokoro-worker ~/homelab/kokoro-worker/venv/bin/python tools/record_primer_voice.py [es]
+
+With "es" it records the Spanish pages (topics.es.js) with the Kokoro voice ef_dora into primer/voice/es/.
 
 It records only sentences that have no clip yet, deletes clips nothing uses any more, and rewrites
 primer/voice/clips.js (the list primer.js checks before playing). Then run python3 tools/build_sw.py.
@@ -15,18 +17,18 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "primer", "voice")
+ES = sys.argv[1:] == ["es"]
+OUT = os.path.join(ROOT, "primer", "voice", "es") if ES else os.path.join(ROOT, "primer", "voice")
 KOKORO_DIR = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/homelab/kokoro-worker"))
-VOICE, SPEED = "af_heart", 0.9
+VOICE, LANG, SPEED = ("ef_dora", "es", 0.9) if ES else ("af_heart", "en-us", 0.9)
+CLIPS_VAR = "PCLIPS_ES" if ES else "PCLIPS"
 
 # How to say a few words the model reads wrong (text on screen stays as it is).
-SAY_AS = {
-    "T. rex": "Tee rex",
-}
+SAY_AS = {"T. rex": "Te rex"} if ES else {"T. rex": "Tee rex"}
 
 
 def lines():
-    out = subprocess.run(["node", os.path.join(ROOT, "tools", "primer_voice_lines.js")],
+    out = subprocess.run(["node", os.path.join(ROOT, "tools", "primer_voice_lines.js")] + (["es"] if ES else []),
                          check=True, capture_output=True, text=True).stdout
     return [json.loads(x) for x in out.splitlines() if x.strip()]
 
@@ -52,7 +54,7 @@ def main():
                    os.path.join(KOKORO_DIR, "models", "voices-v1.0.bin"))
         with tempfile.TemporaryDirectory() as tmp:
             for n, x in enumerate(todo, 1):
-                samples, rate = k.create(spoken(x["text"]), voice=VOICE, speed=SPEED, lang="en-us")
+                samples, rate = k.create(spoken(x["text"]), voice=VOICE, speed=SPEED, lang=LANG)
                 # trim the model's leading/trailing near-silence, keep 60 ms each side
                 loud = np.nonzero(np.abs(samples) > 0.01)[0]
                 if len(loud):
@@ -69,8 +71,8 @@ def main():
             print("  removed unused", f)
     have = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith(".m4a"))
     with open(os.path.join(OUT, "clips.js"), "w") as fh:
-        fh.write("// Made by tools/record_primer_voice.py: the sentences that have a recorded clip (voice af_heart).\n")
-        fh.write('window.PCLIPS = "' + " ".join(have) + '";\n')
+        fh.write(f"// Made by tools/record_primer_voice.py: the sentences that have a recorded clip (voice {VOICE}).\n")
+        fh.write(f'window.{CLIPS_VAR} = "' + " ".join(have) + '";\n')
     print(f"clips.js: {len(have)} clips")
     return 0
 

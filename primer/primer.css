@@ -263,3 +263,4 @@ a:focus:not(:focus-visible) { outline: none; }
 /* The door to Primer Practice (primer/practice/, 2026-12-17) */
 .practice-door { text-align: center; margin: 18px 0 0; font-size: 1.1rem; font-weight: 700; }
 .practice-door a { display: inline-block; padding: 12px 18px; border: 2px solid currentColor; border-radius: 14px; text-decoration: none; }
+.langbtn { background: var(--card); color: var(--ink); border-color: var(--edge); font-size: 1rem; padding: 8px 16px; }
