@@ -7,7 +7,7 @@
 .skill-name { flex: 1; min-width: 140px; }
 .skill-name b { display: block; font-size: 1.1rem; }
 .skill-name small { color: var(--muted); font-size: .9rem; }
-.skill-step { color: var(--muted); font-weight: 700; font-size: .95rem; }
+.skill-step { flex-basis: 100%; color: var(--muted); font-weight: 700; font-size: .95rem; }
 button.mix { min-height: 48px; padding: 8px 14px; font-size: .95rem; background: var(--card); color: var(--accent); }
 button.mix[aria-pressed="true"] { background: var(--accent); color: #fff; }
 .bar { display: flex; gap: 4px; margin-top: 10px; }
@@ -22,3 +22,4 @@ button.start:disabled { opacity: .45; cursor: not-allowed; }
 .gate { background: #fbf7ea; border: 2px solid var(--edge); border-radius: 12px; padding: 10px 14px; margin: 8px 0; }
 .gate .num { width: 8em; margin-right: 10px; }
 .small { font-size: .9rem; color: var(--muted); }
+#hear { margin-bottom: 14px; }
