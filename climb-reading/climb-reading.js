@@ -300,6 +300,7 @@
   function begin() { level = start; best = start; qn = 0; used = {}; show("play"); render(); }
   function setAloud(v) { aloud = v; $("aloud").setAttribute("aria-pressed", v ? "true" : "false"); $("aloud").textContent = "Read aloud: " + (v ? "On" : "Off"); }
   document.addEventListener("DOMContentLoaded", function () {
+    if (!$("ladder")) return;   // loaded by Primer Practice (primer/practice/) only for its questions
     document.querySelectorAll(".start").forEach(function (b) { b.addEventListener("click", function () { start = Number(b.dataset.l); document.querySelectorAll(".start").forEach(function (c) { c.setAttribute("aria-pressed", c === b ? "true" : "false"); }); }); });
     if (!canSpeak) $("aloud").hidden = true;
     $("aloud").addEventListener("click", function () { setAloud(!aloud); });
