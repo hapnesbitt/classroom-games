@@ -1,3 +1,5 @@
+/* No double-tap zoom when a child taps fast (iPad Safari); pinch zoom still works. Ross 12-18 */
+* { touch-action: manipulation; }
 /* Primer Practice: on top of climb-reading.css (fonts, buttons, options, passages). */
 .lead { margin: 0 0 14px; }
 .glance { display: flex; flex-direction: column; gap: 12px; margin: 0 0 18px; }

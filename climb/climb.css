@@ -1,3 +1,5 @@
+/* No double-tap zoom when a child taps fast (iPad Safari); pinch zoom still works. Ross 12-18 */
+* { touch-action: manipulation; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 :root { --bg: #f4f6f1; --ink: #1d2433; --muted: #4a5468; --card: #fff; --edge: #d3d9cc; --accent: #2f6b4f; --rung: #a07a4a; --sun: #e0a526; }

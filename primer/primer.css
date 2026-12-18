@@ -1,3 +1,5 @@
+/* No double-tap zoom when a child taps fast (iPad Safari); pinch zoom still works. Ross 12-18 */
+* { touch-action: manipulation; }
 /* Primer. Calm, big, readable. Safari 12 safe: only features iOS 12 has (see tools/check_old_ipad.py); grid gap, not flex gap. */
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }

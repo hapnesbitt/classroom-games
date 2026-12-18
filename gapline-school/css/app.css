@@ -1,3 +1,5 @@
+/* No double-tap zoom when a child taps fast (iPad Safari); pinch zoom still works. Ross 12-18 */
+* { touch-action: manipulation; }
 /* Gapline School. System fonts only: nothing is downloaded. */
 
 :root {
