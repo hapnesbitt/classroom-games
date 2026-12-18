@@ -1,14 +1,17 @@
 // Lists every sentence Primer can say, one JSON object per line: {"key": "...", "text": "..."}.
 // Used by tools/record_primer_voice.py. When primer.js gains a new spoken line, add it here too
 // (a line with no clip is still read, by the device's own voice).
-// Run: node tools/primer_voice_lines.js        (Spanish: node tools/primer_voice_lines.js es)
+// Run: node tools/primer_voice_lines.js        (another language: node tools/primer_voice_lines.js es)
 "use strict";
-const ES = process.argv[2] === "es";
+const LANG = process.argv[2] || "en", ES = LANG === "es";
 const path = require("path");
 global.window = global;
 require(path.join(__dirname, "..", "primer", "voice.js"));
-require(path.join(__dirname, "..", "primer", ES ? "topics.es.js" : "topics.js"));
-const T = ES ? window.PRIMER_ES : window.PRIMER, V = window.PVOICE;
+if (LANG !== "en") require(path.join(__dirname, "..", "primer", "topics." + LANG + ".js"));
+else require(path.join(__dirname, "..", "primer", "topics.js"));
+const T = LANG !== "en" ? window.PRIMER_I18N[LANG] : window.PRIMER, V = window.PVOICE;
+// the fixed lines below are English and Spanish for now (I18N.md phase 1 moves them to primer/messages.<lang>.js)
+if (LANG !== "en" && !ES) { console.error("primer_voice_lines.js: fixed lines exist only in en and es so far"); process.exit(1); }
 const L = (en, es) => (ES ? es : en);
 
 const lines = [];

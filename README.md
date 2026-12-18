@@ -54,7 +54,9 @@ Static files only; served by GitHub Pages from the `main` branch. Code: MIT Lice
 
 Primer and Primer Practice have Spanish, chosen with the Español / English button on either page (kept on the device;
 `?lang=es` in a link sets it too). `lang.js` holds the switch: static text carries `data-es`, scripts call `L(en, es)`.
-Primer's pages in Spanish are `primer/topics.es.js` (checked against `topics.js` by `node tools/check_primer_es.js`),
+Primer's pages in Spanish are `primer/topics.es.js` (checked against `topics.js` by `node tools/check_primer_lang.js es`),
 read by the Kokoro voice ef_dora (`tools/record_primer_voice.py es`, clips in `primer/voice/es/`). Practice in Spanish has
 Palabras frecuentes (`primer/practice/palabras.js`) and Coins; Reading and Math are English-only for now. The Spanish
 was written with AI help and still needs review by a Spanish-speaking teacher.
+
+More languages: `languages.js` lists them, `node tools/i18n_status.js` shows what each has, and `I18N.md` is the plan.

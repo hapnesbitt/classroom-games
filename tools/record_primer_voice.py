@@ -17,11 +17,11 @@ import sys
 import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ES = sys.argv[1:] == ["es"]
+ES = sys.argv[1:] == ["es"]          # other languages: add their Kokoro voice to languages.js and a line here (I18N.md)
 OUT = os.path.join(ROOT, "primer", "voice", "es") if ES else os.path.join(ROOT, "primer", "voice")
 KOKORO_DIR = os.path.expanduser(os.environ.get("KOKORO_DIR", "~/homelab/kokoro-worker"))
 VOICE, LANG, SPEED = ("ef_dora", "es", 0.9) if ES else ("af_heart", "en-us", 0.9)
-CLIPS_VAR = "PCLIPS_ES" if ES else "PCLIPS"
+CLIPS_VAR = "PCLIPS_I18N.es" if ES else "PCLIPS"
 
 # How to say a few words the model reads wrong (text on screen stays as it is).
 SAY_AS = {"T. rex": "Te rex"} if ES else {"T. rex": "Tee rex"}
@@ -72,6 +72,8 @@ def main():
     have = sorted(f[:-4] for f in os.listdir(OUT) if f.endswith(".m4a"))
     with open(os.path.join(OUT, "clips.js"), "w") as fh:
         fh.write(f"// Made by tools/record_primer_voice.py: the sentences that have a recorded clip (voice {VOICE}).\n")
+        if "." in CLIPS_VAR:
+            fh.write("window.PCLIPS_I18N = window.PCLIPS_I18N || {};\n")
         fh.write(f'window.{CLIPS_VAR} = "' + " ".join(have) + '";\n')
     print(f"clips.js: {len(have)} clips")
     return 0
