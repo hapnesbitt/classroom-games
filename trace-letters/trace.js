@@ -44,7 +44,9 @@
       g.append(b);
     }
   }
-  function begin(list) { queue = list; qi = 0; load(queue[0]); show("play"); }
+  // show the pad first: older iPad Safari (iPadOS 16) measures hidden SVG paths as length 0 at (0,0), which put the first
+  // letter's dot and path in the corner so no drag ever lined up (Ross 12-18)
+  function begin(list) { queue = list; qi = 0; show("play"); load(queue[0]); }
 
   // ---------- building a letter ----------
   function load(c) {
