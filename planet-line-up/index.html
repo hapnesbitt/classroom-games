@@ -7,6 +7,9 @@
 <meta name="claude:search" content="A calm, tap-to-place game where you put the planets in order from the Sun. Tap a planet, then tap its spot on the line; each correct placement shows a short fact that can be read aloud. Three levels: the outer planets, the rocky planets, then all eight. A quiet night-sky look with large buttons, no timer and no penalties, like a classroom sorting activity.">
 <meta name="referrer" content="no-referrer">
 <style>
+/* No double-tap zoom when a child taps fast (iPad Safari); pinch zoom still works. Ross 12-18 */
+* { touch-action: manipulation; }
+
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
 @font-face { font-family: "Atkinson Hyperlegible"; src: url("../fonts/AtkinsonHyperlegible-Bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
 </style>
