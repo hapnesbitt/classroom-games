@@ -3,10 +3,13 @@
 // switch access, VoiceOver and TalkBack. Nothing is stored or sent. The voice speaks only after a tap.
 (function () {
   "use strict";
-  // Spanish when lang.js says so and topics.es.js loaded; otherwise everything stays English.
-  const ES = window.CG_LANG === "es" && !!window.PRIMER_ES;
-  const L = (en, es) => (ES ? es : en);
-  const T = ES ? window.PRIMER_ES : window.PRIMER, ART0 = window.ART;
+  // The page language comes from lang.js. A language shows its own pages when topics.<lang>.js loaded
+  // (window.PRIMER_I18N[lang]); otherwise everything stays English. See I18N.md.
+  const LANG = window.CG_LANG || "en";
+  const TR = LANG !== "en" && window.PRIMER_I18N ? window.PRIMER_I18N[LANG] || null : null;
+  const ES = LANG === "es" && !!TR;
+  const L = (en, es) => (ES ? es : en);   // UI words: English and Spanish for now (I18N.md, phase 1: one message table per language)
+  const T = TR || window.PRIMER, ART0 = window.ART;
   // words drawn inside a picture
   const ART_ES = { trex: [">about 40 feet<", ">unos 12 metros<"] };
   const ART = Object.assign({}, ART0);
@@ -34,8 +37,8 @@
   // tools/record_primer_voice.py [es]).
   // A line with no clip, or a clip that won't play, is read by the device's own voice instead. Nothing leaves the device.
   const V = window.PVOICE, CLIPS = {};
-  const DIR = ES ? "voice/es/" : "voice/";
-  String((ES ? window.PCLIPS_ES : window.PCLIPS) || "").split(" ").forEach((k) => { if (k) CLIPS[k] = true; });
+  const DIR = TR ? "voice/" + LANG + "/" : "voice/";
+  String((TR ? (window.PCLIPS_I18N || {})[LANG] : window.PCLIPS) || "").split(" ").forEach((k) => { if (k) CLIPS[k] = true; });
   const au = new Audio();
   au.preload = "auto";
   let queue = [], token = 0;
@@ -60,10 +63,12 @@
   let voice = null;
   function pickVoice() {
     if (!window.speechSynthesis) return;
-    const vs = (speechSynthesis.getVoices() || []).filter((v) => (ES ? /^es/i : /^en/i).test(v.lang));
-    // best first: a downloaded Premium or Enhanced voice, then any US English (Mexican or US Spanish) voice on the device
+    const lang = TR ? LANG : "en", want = TR && window.CG_LANG_INFO ? window.CG_LANG_INFO.device || LANG : "en-US";
+    const vs = (speechSynthesis.getVoices() || []).filter((v) => String(v.lang).toLowerCase().replace("_", "-").indexOf(lang) === 0);
+    // best first: a downloaded Premium or Enhanced voice, then the language's own region (languages.js "device";
+    // Spanish also takes US Spanish), then any voice for the language on the device
     const score = (v) => (/premium/i.test(v.name + v.voiceURI) ? 4 : /enhanced/i.test(v.name + v.voiceURI) ? 3 : 0) +
-      ((ES ? /^es[-_](MX|US)/i : /^en[-_]US/i).test(v.lang) ? 2 : 0) + (v.localService ? 1 : 0);
+      (String(v.lang).replace("_", "-").toLowerCase() === want.toLowerCase() || (ES && /^es[-_]US/i.test(v.lang)) ? 2 : 0) + (v.localService ? 1 : 0);
     voice = vs.sort((a, b) => score(b) - score(a))[0] || null;
   }
   if (window.speechSynthesis) { pickVoice(); try { speechSynthesis.onvoiceschanged = pickVoice; } catch (e) { /* old browsers */ } }
@@ -71,7 +76,7 @@
     if (my !== token || !text || !window.speechSynthesis) return;
     try {
       const u = new SpeechSynthesisUtterance(text);
-      u.rate = 0.9; u.pitch = 1.05; u.lang = ES ? "es-MX" : "en-US";
+      u.rate = 0.9; u.pitch = 1.05; u.lang = TR && window.CG_LANG_INFO ? window.CG_LANG_INFO.device || LANG : "en-US";
       if (voice) u.voice = voice;
       speechSynthesis.speak(u);
     } catch (e) { /* no voice on this device: the words are on screen */ }

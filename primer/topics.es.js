@@ -1,8 +1,9 @@
 // Primer en español: the same pages as topics.js, in Spanish for Mexican and US Spanish speakers (tú form).
 // Same facts and sources (SOURCES.md); lengths in meters. Pictures, ids and answers must match topics.js page for page:
-// tools/check_primer_es.js checks that. Extra fields: "done" (the topic's last page title) and, for order pages,
+// tools/check_primer_lang.js es checks that. Extra fields: "done" (the topic's last page title) and, for order pages,
 // "notyet" (said after a tap out of order). Games that are only in English say so in their link.
-window.PRIMER_ES = [
+window.PRIMER_I18N = window.PRIMER_I18N || {};
+window.PRIMER_I18N.es = [
   {
     id: "space", name: "El espacio", color: "#2f3f8f", cover: "coverSpace", done: "¡Leíste todo sobre el espacio!",
     pages: [
