@@ -101,7 +101,9 @@
 
   // Flexbox "gap": Safari 14.1+. Without it, flex rows lose their spacing, so give each child a margin instead.
   // (Grid gap already works on Safari 12; only flex containers are touched.)
-  var flexGap = (function () {
+  // Browsers with CSS aspect-ratio (Safari 15, Firefox 89, Chrome 88) all have flex gap, so skip the probe there:
+  // measuring scrollHeight this early forces a layout before the stylesheets load, which Firefox warns about.
+  var flexGap = (window.CSS && CSS.supports && CSS.supports("aspect-ratio", "1 / 1")) || (function () {
     var d = document.createElement("div");
     d.style.display = "flex"; d.style.flexDirection = "column"; d.style.rowGap = "1px"; d.style.position = "absolute";
     d.appendChild(document.createElement("div")); d.appendChild(document.createElement("div"));
