@@ -1,62 +1,72 @@
-# Classroom games
+# Classroom Games
 
-Free browser games for classrooms from kindergarten to grade 8: **https://hapnesbitt.github.io/classroom-games/**
+**22 free learning games for kindergarten to grade 8.** No sign-in, no ads, no tracking. They run in any modern browser, and keep working without a signal once opened.
 
-- **Planet line-up** (`planet-line-up/`): put the planets in order from the Sun. Calm and untimed, made for a center-based
-  autism program; three levels. (A native iPhone version exists separately.)
-- **Gapline School** (`gapline-school/`): rebuild the missing word in reasoning sentences; 120 hand-written sentences on 10
-  topics, grades 6–8, with supports. Source of truth for this game: the Gapline School project (copied here as released).
-- **Trade a ten** (`trade-a-ten/`): subtraction with regrouping, taught concrete → pictures → digits (blocks, then
-  pictures, then tens/ones columns); errorless choices, prompts that fade, no timer or sound. For learners who can do 18 − 7 but not 17 − 8.
-- **Show me where** (`show-me-where/`): CMAS-style two-part reading questions (Part A answer, Part B tap the proof sentence;
-  Step 4 is “choose two”), literal to inference, errorless, help that fades, no timer or sound. Grades 3–5 reading standard 2.
-- **Timeline line-up** (`timeline-line-up/`): put 3, 5 or 8 events in order (U.S. history, inventions, space, Colorado);
-  tap the earliest and it joins the line with its year. Errorless, hint button, no timer or sound. Decks in `decks.js`.
+### [▶ Play now](https://hapnesbitt.github.io/classroom-games/)
 
-- **Sign Match** (`sign-match/`): functional reading of 16 community signs (drawn as SVG in `signs.js`); sign → word with 2
-  or 3 choices, then word → sign. Errorless, optional read-aloud (device voice), large switch-friendly buttons.
-- **Calm corner** now has five activities, including **rainbow breathing** (`calm-corner/rainbow.js`): a dot glides along the
-  rainbow (in going right, out coming back) and a finger on the rainbow takes over the pace.
+[![Winter I Spy: a snowy scene with bells, presents, candy canes and reindeer. The child is asked to find all the reindeer, and two of the four are circled.](.github/images/winter-i-spy.jpg)](https://hapnesbitt.github.io/classroom-games/winter-i-spy/?pictures=christmas)
 
-- **Concept pairs** (`concept-pairs/`): basic concepts (amount, where, what it's like, when) as two SVG pictures that differ
-  only in the concept (`scenes.js`); errorless, optional read-aloud. Designed to sit alongside a student's own AAC device, never
-  to copy its layout.
+*Winter I Spy: find them all, then say how many.*
 
-- **Shelf Order** (`shelf-order/`): Dewey call-number order in three steps (whole numbers, decimals compared digit by
-  digit, author letters); errorless with one-line reasons and a hint.
+| [Primer](https://hapnesbitt.github.io/classroom-games/primer/) | [Planet line-up](https://hapnesbitt.github.io/classroom-games/planet-line-up/) | [Who lives here?](https://hapnesbitt.github.io/classroom-games/habitats/) |
+|:---:|:---:|:---:|
+| [![Primer: picture tiles for space, animals, dinosaurs, the ocean, weather and the body](.github/images/primer.jpg)](https://hapnesbitt.github.io/classroom-games/primer/) | [![Planet line-up: Saturn is in place, with empty spaces for the seventh and eighth planets](.github/images/planet-line-up.jpg)](https://hapnesbitt.github.io/classroom-games/planet-line-up/) | [![Who lives here: a grassland picture with six animals to choose from](.github/images/who-lives-here.jpg)](https://hapnesbitt.github.io/classroom-games/habitats/) |
 
-- **Climb** (`climb/`): original adaptive math practice in the style of NWEA MAP Growth (not affiliated): 12 steps of
-  grade 3–5 skills, right = up a step, wrong = down; multiple choice, choose-all, put-in-order, type-a-number. Generators
-  checked on 60,000 questions.
+## Who it's for
 
-- **Two-part math** (`cmas-math/`): original practice in the style of CMAS math (not affiliated with CDE), grades 3–5:
-  typed answers (equivalent forms accepted), select two / select all, two-part A→B items, equation-for-a-story; 38
-  generators checked on 76,000 questions.
+Teachers, families, and children who do better without a clock or a buzzer. Several games were made with special education in mind. In most of them a wrong answer fades or bounces off, and the child tries again.
 
-- **Trace a letter** (`trace-letters/`): finger tracing of A–Z, a–z and 0–9 on handwriting lines, kindergarten stroke
-  order with start dots and arrows; ink advances only forward along the stroke within a tolerance (Easy/Medium), "Show me"
-  models the letter. Every glyph machine-traced in tests.
+## The games
 
-**Works offline:** `offline.js` registers `sw.js`, which keeps every file on the device after the first visit. After adding or
-changing any file, run `python3 tools/build_sw.py` (new cache name, so devices update on their next visit).
+**Little ones**
+- [Primer](https://hapnesbitt.github.io/classroom-games/primer/): a picture encyclopedia for ages 4 to 9, with facts read aloud. English and Spanish
+- [Winter I Spy](https://hapnesbitt.github.io/classroom-games/winter-i-spy/): find, count, and answer “How many?” English and Spanish
+- [Trace a letter](https://hapnesbitt.github.io/classroom-games/trace-letters/): letters and numbers, drawn with a finger
+- [Concept pairs](https://hapnesbitt.github.io/classroom-games/concept-pairs/): more and less, in and out, hot and cold
+- [Number Gator](https://hapnesbitt.github.io/classroom-games/number-gator/): the hungry gator eats the bigger number
+- [Who lives here?](https://hapnesbitt.github.io/classroom-games/habitats/): match animals to their homes
 
-**Old iPads (iOS 12 / Safari 12, e.g. a first-generation iPad Air):** every page loads `compat.js` first (it fills in
-`replaceChildren`, `Object.fromEntries`, `<dialog>`, pointer events from touch, and flexbox gap, only where the browser
-lacks them). Before committing, run `python3 tools/check_old_ipad.py`: it parses every script as ES2019 (no `?.`, `??`,
-`1_000`) and flags features Safari 12 does not have. New pages need `<script src="../compat.js"></script>` before their own scripts.
+**Reading and words**
+- [Heart Words](https://hapnesbitt.github.io/classroom-games/heart-words/): tricky words such as *said* and *they*
+- [Word Blaster](https://hapnesbitt.github.io/classroom-games/word-blaster/): spelling and rhymes from a racing car
+- [Sign Match](https://hapnesbitt.github.io/classroom-games/sign-match/): STOP, EXIT and 14 more everyday signs
+- [Show me where](https://hapnesbitt.github.io/classroom-games/show-me-where/): answer, then tap the sentence that proves it
+- [Climb Reading](https://hapnesbitt.github.io/classroom-games/climb-reading/): short stories, facts and grammar, grades 2 to 5
+- [Gapline School](https://hapnesbitt.github.io/classroom-games/gapline-school/): find the missing word, grades 6 to 8
 
-No sign-in, no ads, no analytics, no third-party requests (each page has a Content Security Policy that allows only its own
-files). Fonts: Atkinson Hyperlegible, SIL Open Font License 1.1 (`fonts/OFL.txt`).
+**Math**
+- [Coin Count](https://hapnesbitt.github.io/classroom-games/coin-count/): name, count and spend US coins
+- [Trade a ten](https://hapnesbitt.github.io/classroom-games/trade-a-ten/): subtraction with blocks, then pictures, then digits
+- [Blaster racer](https://hapnesbitt.github.io/classroom-games/blaster-racer/): drive, and blast the right answer
+- [Climb](https://hapnesbitt.github.io/classroom-games/climb/): a ladder of math questions, grades 3 to 5
+- [Two-part math](https://hapnesbitt.github.io/classroom-games/cmas-math/): questions where part B builds on part A, grades 3 to 5
 
-Static files only; served by GitHub Pages from the `main` branch. Code: MIT License (`LICENSE`).
+**Everything else**
+- [Planet line-up](https://hapnesbitt.github.io/classroom-games/planet-line-up/): put the planets in order from the Sun
+- [Timeline line-up](https://hapnesbitt.github.io/classroom-games/timeline-line-up/): put events in history in order
+- [Shelf Order](https://hapnesbitt.github.io/classroom-games/shelf-order/): shelve library books by Dewey number
+- [Team Forge](https://hapnesbitt.github.io/classroom-games/team-forge/): roll dice, build a team, go on gentle adventures
+- [Calm corner](https://hapnesbitt.github.io/classroom-games/calm-corner/): five ways to settle down
 
-## Spanish
+## Speak another language? You can help
 
-Primer and Primer Practice have Spanish, chosen with the Español / English button on either page (kept on the device;
-`?lang=es` in a link sets it too). `lang.js` holds the switch: static text carries `data-es`, scripts call `L(en, es)`.
-Primer's pages in Spanish are `primer/topics.es.js` (checked against `topics.js` by `node tools/check_primer_lang.js es`),
-read by the Kokoro voice ef_dora (`tools/record_primer_voice.py es`, clips in `primer/voice/es/`). Practice in Spanish has
-Palabras frecuentes (`primer/practice/palabras.js`) and Coins; Reading and Math are English-only for now. The Spanish
-was written with AI help and still needs review by a Spanish-speaking teacher.
+We want every game to work in more than one language. Primer and Winter I Spy have Spanish now, drafted with AI help and still waiting for a Spanish-speaking teacher to check it.
 
-More languages: `languages.js` lists them, `node tools/i18n_status.js` shows what each has, and `I18N.md` is the plan.
+You don't need to write code:
+
+1. **Check a translation.** Open [Primer in Spanish](https://hapnesbitt.github.io/classroom-games/primer/?lang=es) or [Winter I Spy in Spanish](https://hapnesbitt.github.io/classroom-games/winter-i-spy/?lang=es) and [tell us](https://github.com/hapnesbitt/classroom-games/issues/new) what sounds wrong to a child.
+2. **Ask for a language** your students speak. We add languages for real classrooms.
+
+If you do write code, start with the [language plan](I18N.md) and the [guide for contributors](.github/CONTRIBUTING.md).
+
+## Found a problem, or have an idea for a game?
+
+[Open an issue](https://github.com/hapnesbitt/classroom-games/issues/new). Issues are public, so please leave out students' names and anything else about them.
+
+## How it's made
+
+Plain web pages, with nothing to install. A person decides what to build and tries it out, and Claude, an AI model made by Anthropic, writes much of the code.
+
+The code is free to use and change under the [MIT License](LICENSE). The font is Atkinson Hyperlegible, under the [SIL Open Font License](fonts/OFL.txt). The games that practice for MAP Growth and CMAS question types are original, and not affiliated with either test.
+
+**If a game helps in your classroom, a ⭐ at the top of this page helps other teachers find it.**
