@@ -29,4 +29,45 @@
         `<path d="M34 34 q16 10 32 0 M30 48 q20 12 40 0 M30 62 q20 12 40 0 M36 76 q14 8 28 0" stroke="#5a3a1a" stroke-width="4" fill="none"/>` +
         `<path d="M50 10 v-4" stroke="#5a3a1a" stroke-width="4"/>` }
   ];
+
+  // Christmas pictures (2026-12-24): a second set, chosen on the first screen or with ?pictures=christmas. Winter stays the default,
+  // because not every classroom keeps Christmas. Every name starts with a consonant sound: the game says "That is a ...".
+  // No item may show another item (so no star on the tree): "How many stars?" must have one answer.
+  const CHRISTMAS = [
+    { id: "xtree", one: "Christmas tree", many: "Christmas trees",
+      svg: `<rect x="44" y="78" width="12" height="15" fill="#7a5230"/><path d="M50 16 L74 48 H63 L86 80 H14 L37 48 H26z" fill="#2e6b3f"/>` +
+        `<path d="M36 44 q14 10 28 0 M28 70 q22 12 44 0" stroke="#f3c64b" stroke-width="4" fill="none"/>` +
+        `<circle cx="50" cy="36" r="4" fill="#ff8a8a"/><circle cx="42" cy="58" r="4" fill="#8fc7ff"/><circle cx="59" cy="60" r="4" fill="#ff8a8a"/>` +
+        `<circle cx="50" cy="13" r="6.500" fill="#d7263d"/>` },
+    { id: "present", one: "present", many: "presents",
+      svg: `<rect x="16" y="46" width="68" height="44" rx="3" fill="#2b5d9b"/><rect x="11" y="34" width="78" height="15" rx="3" fill="#3f78bd"/>` +
+        `<rect x="43" y="34" width="14" height="56" fill="#f3c64b"/><path d="M50 34 C36 8 14 18 28 30 C34 34 44 34 50 34 C56 34 66 34 72 30 C86 18 64 8 50 34z" fill="none" stroke="#e0a526" stroke-width="6" stroke-linejoin="round"/>` },
+    { id: "cane", one: "candy cane", many: "candy canes",
+      svg: `<path d="M36 88 V38 a17 17 0 0 1 34 0 v6" stroke="#8c1524" stroke-width="19" fill="none" stroke-linecap="round"/>` +
+        `<path d="M36 88 V38 a17 17 0 0 1 34 0 v6" stroke="#ffffff" stroke-width="14" fill="none" stroke-linecap="round"/>` +
+        `<path d="M36 88 V38 a17 17 0 0 1 34 0 v6" stroke="#d7263d" stroke-width="14" fill="none" stroke-dasharray="9 11"/>` },
+    { id: "stocking", one: "stocking", many: "stockings",
+      svg: `<path d="M34 26 H64 V58 C64 64 84 66 84 78 C84 90 72 92 58 90 C40 88 34 80 34 68z" fill="#d7263d"/>` +
+        `<path d="M84 78 C84 90 72 92 62 90.500 C62 80 72 72 80 70 C83 72 84 75 84 78z" fill="#ffffff" stroke="#c9d5e2" stroke-width="2"/>` +
+        `<rect x="28" y="10" width="42" height="18" rx="6" fill="#ffffff" stroke="#c9d5e2" stroke-width="3"/><path d="M40 42 h18 M40 54 h18" stroke="#f6b3bd" stroke-width="4"/>` },
+    { id: "bell", one: "bell", many: "bells",
+      svg: `<circle cx="50" cy="15" r="6" fill="none" stroke="#8a6410" stroke-width="4"/><path d="M50 20 C28 22 30 52 24 66 L14 76 H86 L76 66 C70 52 72 22 50 20z" fill="#e0a526" stroke="#8a6410" stroke-width="3" stroke-linejoin="round"/>` +
+        `<circle cx="50" cy="83" r="8" fill="#8a6410"/><path d="M40 34 q-5 10 -5 22" stroke="#fdeebb" stroke-width="5" fill="none" stroke-linecap="round"/>` },
+    { id: "star", one: "star", many: "stars",
+      svg: `<path d="M50 8 L62 37 L93 39 L69 59 L77 90 L50 73 L23 90 L31 59 L7 39 L38 37z" fill="#f7cf4d" stroke="#8a6410" stroke-width="4" stroke-linejoin="round"/>` },
+    { id: "cookie", one: "gingerbread cookie", many: "gingerbread cookies",
+      svg: `<g stroke="#9a5f2c" stroke-linecap="round" fill="none"><path d="M50 50 L20 44 M50 50 L80 44" stroke-width="17"/><path d="M50 62 L34 84 M50 62 L66 84" stroke-width="18"/></g>` +
+        `<rect x="37" y="38" width="26" height="34" rx="10" fill="#9a5f2c"/><circle cx="50" cy="25" r="18" fill="#9a5f2c"/>` +
+        `<circle cx="43" cy="22" r="2.6" fill="#ffffff"/><circle cx="57" cy="22" r="2.6" fill="#ffffff"/><path d="M42 30 q8 7 16 0" stroke="#ffffff" stroke-width="3" fill="none"/>` +
+        `<circle cx="50" cy="50" r="3.400" fill="#ff8a8a"/><circle cx="50" cy="62" r="3.400" fill="#8fd19e"/><path d="M17 38 v11 M83 38 v11 M28 82 l9 6 M72 82 l-9 6" stroke="#ffffff" stroke-width="3"/>` },
+    { id: "reindeer", one: "reindeer", many: "reindeer",
+      svg: `<path d="M36 34 C30 26 28 18 30 8 M31 21 L18 14 M64 34 C70 26 72 18 70 8 M69 21 L82 14" stroke="#5a3a1a" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+        `<path d="M32 42 L12 36 L26 52z M68 42 L88 36 L74 52z" fill="#8a5a2b"/><path d="M50 28 C70 28 74 44 70 58 C67 76 62 90 50 90 C38 90 33 76 30 58 C26 44 30 28 50 28z" fill="#a8713a"/>` +
+        `<ellipse cx="50" cy="75" rx="15" ry="13" fill="#e3c39a"/><circle cx="41" cy="50" r="3.600" fill="#1d2433"/><circle cx="59" cy="50" r="3.600" fill="#1d2433"/><circle cx="50" cy="69" r="7.500" fill="#d7263d"/>` }
+  ];
+
+  window.SPY_PICTURES = {
+    winter: { items: window.SPY_ITEMS, scene: "A winter picture." },
+    christmas: { items: CHRISTMAS, scene: "A Christmas picture." }
+  };
 })();

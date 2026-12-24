@@ -16,6 +16,9 @@ button:focus-visible, a:focus-visible { outline: 4px solid #e0a526; outline-offs
 .steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; margin: 12px 0; }
 button.tile { background: var(--card); color: var(--ink); border-color: var(--edge); text-align: left; padding: 18px; font-weight: 400; }
 button.tile b { display: block; color: var(--accent); }
+.pictures { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin: 4px 0 12px; }
+.pictures button { background: var(--card); color: var(--ink); border-color: var(--edge); }
+.pictures button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
 .check { font-size: 1.1rem; }
 .check input { width: 26px; height: 26px; vertical-align: middle; margin-right: 8px; }
 .adults { text-align: left; background: var(--card); border: 2px solid var(--edge); border-radius: 14px; padding: 10px 16px; margin-top: 16px; font-size: 1rem; }

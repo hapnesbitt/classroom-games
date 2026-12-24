@@ -3,7 +3,8 @@
 (function () {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const ITEMS = window.SPY_ITEMS || [];
+  const PICTURES = window.SPY_PICTURES;
+  let pictures = "winter", ITEMS = PICTURES.winter.items;
   const NS = "http://www.w3.org/2000/svg";
   let W = 400, H = 300;
   // cols x rows grid, item size (in scene units), how many to find, how many items in all
@@ -40,7 +41,13 @@
       return { item: kinds[i], x, y, size: s };
     });
   }
-  window.SPY_TEST = { generate, LEVELS };
+  window.SPY_TEST = { generate, LEVELS, pick };
+
+  // Winter or Christmas pictures. A link can choose: winter-i-spy/?pictures=christmas. Nothing is stored.
+  function pick(name) {
+    pictures = PICTURES[name] ? name : "winter"; ITEMS = PICTURES[pictures].items;
+    for (const b of document.querySelectorAll("[data-pictures]")) b.setAttribute("aria-pressed", String(b.dataset.pictures === pictures));
+  }
 
   function start(lv) {
     level = lv;
@@ -53,7 +60,15 @@
     return `<rect width="${W}" height="${H}" fill="#cfe6fb"/>` +
       `<path d="M0 ${a} q${q * .8} -50 ${q * 1.6} -10 t${q * 1.4} -20 t${q} 10 V${H} H0z" fill="#e9f2fb"/>` +
       `<path d="M0 ${b} q${q} -30 ${q * 2} 0 t${q * 2} -10 V${H} H0z" fill="#ffffff"/>` +
-      `<path d="M${q * .3} ${H * .8} q${q * .6} -10 ${q * 1.2} 0 M${q * 2.3} ${H * .9} q${q * .6} -10 ${q * 1.2} 0" stroke="#d6e4f2" stroke-width="5" fill="none"/>`;
+      `<path d="M${q * .3} ${H * .8} q${q * .6} -10 ${q * 1.2} 0 M${q * 2.3} ${H * .9} q${q * .6} -10 ${q * 1.2} 0" stroke="#d6e4f2" stroke-width="5" fill="none"/>` + (pictures === "christmas" ? lights() : "");
+  }
+
+  // Christmas pictures: a string of small lights along the top edge. Scenery only, too small to be mistaken for an item.
+  function lights() {
+    const colors = ["#d7263d", "#e0a526", "#2e6b3f", "#2b5d9b"], n = W / 20;
+    let out = `<path d="M0 3 ${Array.from({ length: Math.ceil(n / 2) }, () => "q20 7 40 0").join(" ")}" stroke="#4a5468" stroke-width="1.2" fill="none"/>`;
+    for (let i = 0; i < n; i++) out += `<circle cx="${10 + i * 20}" cy="7" r="2.6" fill="${colors[i % 4]}"/>`;
+    return out;
   }
 
   function ask() {
@@ -71,7 +86,7 @@
 
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("role", "group");
-    s.setAttribute("aria-label", `A winter picture. Find all the ${want.many}.`);
+    s.setAttribute("aria-label", `${PICTURES[pictures].scene} Find all the ${want.many}.`);
     s.innerHTML = background();
     for (const p of layout) {
       const g = document.createElementNS(NS, "g");
@@ -120,6 +135,8 @@
   }
 
   for (const t of document.querySelectorAll(".tile")) t.addEventListener("click", () => start(Number(t.dataset.level)));
+  for (const b of document.querySelectorAll("[data-pictures]")) b.addEventListener("click", () => pick(b.dataset.pictures));
+  pick(new URLSearchParams(location.search).get("pictures"));
   $("next").addEventListener("click", ask);
   $("again").addEventListener("click", () => start(level));
   $("home2").addEventListener("click", () => show("home"));
