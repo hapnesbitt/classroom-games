@@ -20,7 +20,7 @@ Teachers, families, and children who do better without a clock or a buzzer. Seve
 
 **Little ones**
 - [Primer](https://hapnesbitt.github.io/classroom-games/primer/): a picture encyclopedia for ages 4 to 9, with facts read aloud. English and Spanish
-- [Winter I Spy](https://hapnesbitt.github.io/classroom-games/winter-i-spy/): find, count, and answer “How many?”
+- [Winter I Spy](https://hapnesbitt.github.io/classroom-games/winter-i-spy/): find, count, and answer “How many?” English and Spanish
 - [Trace a letter](https://hapnesbitt.github.io/classroom-games/trace-letters/): letters and numbers, drawn with a finger
 - [Concept pairs](https://hapnesbitt.github.io/classroom-games/concept-pairs/): more and less, in and out, hot and cold
 - [Number Gator](https://hapnesbitt.github.io/classroom-games/number-gator/): the hungry gator eats the bigger number
@@ -50,11 +50,11 @@ Teachers, families, and children who do better without a clock or a buzzer. Seve
 
 ## Speak another language? You can help
 
-We want every game to work in more than one language. Primer has Spanish now, drafted with AI help and still waiting for a Spanish-speaking teacher to check it.
+We want every game to work in more than one language. Primer and Winter I Spy have Spanish now, drafted with AI help and still waiting for a Spanish-speaking teacher to check it.
 
 You don't need to write code:
 
-1. **Check a translation.** Open [Primer in Spanish](https://hapnesbitt.github.io/classroom-games/primer/?lang=es) and [tell us](https://github.com/hapnesbitt/classroom-games/issues/new) what sounds wrong to a child.
+1. **Check a translation.** Open [Primer in Spanish](https://hapnesbitt.github.io/classroom-games/primer/?lang=es) or [Winter I Spy in Spanish](https://hapnesbitt.github.io/classroom-games/winter-i-spy/?lang=es) and [tell us](https://github.com/hapnesbitt/classroom-games/issues/new) what sounds wrong to a child.
 2. **Ask for a language** your students speak. We add languages for real classrooms.
 
 If you do write code, start with the [language plan](I18N.md) and the [guide for contributors](.github/CONTRIBUTING.md).

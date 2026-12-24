@@ -1,4 +1,4 @@
-// The page language, for the pages that have translations (Primer and Primer Practice so far). Languages and their status
+// The page language, for the pages that have translations (Primer, Primer Practice and Winter I Spy so far). Languages and their status
 // come from languages.js (load it first). The choice stays on this device (browser storage "classroom-lang"); ?lang=xx in
 // the address also sets it, which is how a reviewer opens a "preview" language that is not on the switch yet.
 // Static text: an element with data-xx="..." shows that text in language xx, data-xx-html="..." for text with <b> or links
@@ -32,7 +32,9 @@
   function each(sel, f) { Array.prototype.forEach.call(document.querySelectorAll(sel), f); }
   function go(code) {
     try { window.localStorage.setItem(KEY, code); } catch (e) { /* not stored: the address carries it */ }
-    location.href = location.pathname + "?lang=" + code + location.hash;
+    // keep the page's other choices, such as ?pictures=christmas
+    var rest = location.search.replace(/^\?/, "").split("&").filter(function (q) { return q && !/^lang=/.test(q); });
+    location.href = location.pathname + "?" + rest.concat("lang=" + code).join("&") + location.hash;
   }
   function apply() {
     if (lang !== "en") {
@@ -40,12 +42,12 @@
       each("[data-" + lang + "-html]", function (e) { e.innerHTML = e.getAttribute("data-" + lang + "-html"); });
       each("[data-" + lang + "-label]", function (e) { e.setAttribute("aria-label", e.getAttribute("data-" + lang + "-label")); });
     }
-    var offer = REG.offered().slice();
-    var mine = REG.get(chosen);
-    if (mine && offer.every(function (l) { return l.code !== chosen; })) offer.push(mine);   // a preview language shows while chosen
+    // only the languages this page really has, so no page offers a language it would show in English
+    var offer = REG.offered().filter(function (l) { return has.indexOf(l.code) >= 0; });
+    if (offer.every(function (l) { return l.code !== lang; })) offer.push(me);   // a preview language shows while chosen
     each("[data-lang-switch]", function (b) {
       if (offer.length <= 2) {                                                       // two languages: one button, the other one
-        var other = offer.filter(function (l) { return l.code !== chosen; })[0];
+        var other = offer.filter(function (l) { return l.code !== lang; })[0];
         if (!other) { b.hidden = true; return; }
         b.textContent = other.native;
         b.setAttribute("lang", other.code);
@@ -57,7 +59,7 @@
       sel.setAttribute("aria-label", "Language / Idioma");
       offer.forEach(function (l) {
         var o = document.createElement("option");
-        o.value = l.code; o.textContent = l.native; o.lang = l.code; o.selected = l.code === chosen;
+        o.value = l.code; o.textContent = l.native; o.lang = l.code; o.selected = l.code === lang;
         sel.appendChild(o);
       });
       sel.addEventListener("change", function () { go(sel.value); });
