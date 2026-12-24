@@ -11,6 +11,8 @@ h1 { font-size: 2rem; margin: 4px 0 12px; }
 .top > * + * { margin-left: 12px; }
 .back { text-align: left; margin: 0; }
 button.lang { min-height: 48px; padding: 6px 16px; background: var(--card); color: var(--accent); }
+select.lang { font: inherit; font-weight: 700; font-size: 1.1rem; min-height: 48px; max-width: 60%; padding: 6px 12px; border-radius: 14px; border: 3px solid var(--accent); background: var(--card); color: var(--accent); }
+select.lang:focus-visible { outline: 4px solid #e0a526; outline-offset: 3px; }
 a { color: var(--accent); }
 button { font: inherit; font-weight: 700; min-height: 64px; padding: 12px 22px; border-radius: 14px; border: 3px solid var(--accent); background: var(--accent); color: #fff; cursor: pointer; }
 button.quiet { background: transparent; color: var(--accent); }

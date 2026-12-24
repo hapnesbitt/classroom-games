@@ -15,6 +15,8 @@
   var LANGUAGES = [
     { code: "en", english: "English", native: "English", status: "live", dir: "ltr", clips: "af_heart", device: "en-US" },
     { code: "es", english: "Spanish", native: "Español", status: "review", dir: "ltr", clips: "ef_dora", device: "es-MX" },
+    // Brazilian Portuguese. The code is "pt" so it can be an HTML attribute name (data-pt); the voice asks for pt-BR.
+    { code: "pt", english: "Portuguese (Brazil)", native: "Português (Brasil)", status: "preview", dir: "ltr", clips: "pf_dora", device: "pt-BR" },
     { code: "te", english: "Telugu", native: "తెలుగు", status: "planned", dir: "ltr", clips: null, device: "te-IN",
       font: "Kohinoor Telugu / Telugu Sangam MN on Apple devices" }
   ];
