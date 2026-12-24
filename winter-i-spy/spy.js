@@ -4,6 +4,7 @@
   "use strict";
   const $ = (id) => document.getElementById(id);
   const PICTURES = window.SPY_PICTURES;
+  const LANG = window.CG_LANG || "en", T = window.SPY_TEXT[LANG];   // lang.js picks the language, messages.js has the sentences
   let pictures = "winter", ITEMS = PICTURES.winter.items;
   const NS = "http://www.w3.org/2000/svg";
   let W = 400, H = 300;
@@ -19,7 +20,7 @@
   const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
   function speak(t) {
     if (!$("speak").checked || !("speechSynthesis" in window)) return;
-    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.rate = 0.85; speechSynthesis.speak(u);
+    speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t); u.lang = window.CG_LANG_INFO ? window.CG_LANG_INFO.device : "en-US"; u.rate = 0.85; speechSynthesis.speak(u);
   }
   function show(which) { for (const id of ["home", "play", "done"]) $(id).hidden = id !== which; $("tohome").hidden = which === "home"; }
 
@@ -79,19 +80,19 @@
     W = portrait ? 300 : 400; H = portrait ? 400 : 300;
     layout = generate(level, want, count, portrait);
     $("progress").innerHTML = round.map((_, i) => `<span class="${i < at ? "on" : ""}"></span>`).join("");
-    $("word").textContent = `Find all the ${want.many}.`;
-    $("say").textContent = count === 1 ? "There is 1 to find." : `Found 0 of ${count}.`;
-    speak(`Find all the ${want.many}.`);
+    $("word").textContent = T.find(want);
+    $("say").textContent = count === 1 ? T.oneToFind() : T.foundOf(0, count);
+    speak(T.find(want));
     $("choices").textContent = ""; $("next").hidden = true;
 
     const s = document.createElementNS(NS, "svg");
     s.setAttribute("viewBox", `0 0 ${W} ${H}`); s.setAttribute("role", "group");
-    s.setAttribute("aria-label", `${PICTURES[pictures].scene} Find all the ${want.many}.`);
+    s.setAttribute("aria-label", `${PICTURES[pictures].scene[LANG]} ${T.find(want)}`);
     s.innerHTML = background();
     for (const p of layout) {
       const g = document.createElementNS(NS, "g");
       g.setAttribute("class", "item"); g.setAttribute("tabindex", "0"); g.setAttribute("role", "button");
-      g.setAttribute("aria-label", p.item.one);
+      g.setAttribute("aria-label", T.name(p.item));
       g.setAttribute("transform", `translate(${p.x.toFixed(1)} ${p.y.toFixed(1)}) scale(${(p.size / 100).toFixed(3)})`);
       g.innerHTML = `<rect class="hit" x="2" y="2" width="96" height="96" rx="14" fill="#ffffff" fill-opacity="0"/>` + p.item.svg;
       g.addEventListener("click", () => tap(g, p));
@@ -103,19 +104,19 @@
 
   function tap(g, p) {
     if (g.dataset.found) return;
-    if (p.item !== want) { $("say").textContent = `That is a ${p.item.one}. Find the ${want.many}.`; speak(`That is a ${p.item.one}.`); return; }
+    if (p.item !== want) { $("say").textContent = `${T.thatIs(p.item)} ${T.goOn(want)}`; speak(T.thatIs(p.item)); return; }
     g.dataset.found = "1"; found++;
     const r = document.createElementNS(NS, "circle");
     r.setAttribute("class", "ring"); r.setAttribute("cx", "50"); r.setAttribute("cy", "50"); r.setAttribute("r", "50");
     r.setAttribute("vector-effect", "non-scaling-stroke");
-    g.append(r); g.setAttribute("aria-label", `${p.item.one}, found`);
-    $("say").textContent = `Found ${found} of ${count}.`; speak(String(found));
+    g.append(r); g.setAttribute("aria-label", T.nameFound(p.item));
+    $("say").textContent = T.foundOf(found, count); speak(String(found));
     if (found === count) setTimeout(howMany, 300);
   }
 
   function howMany() {
     for (const g of $("scene").querySelectorAll(".item")) { g.setAttribute("tabindex", "-1"); }
-    $("say").textContent = `How many ${want.many}?`; speak(`How many ${want.many}?`);
+    $("say").textContent = T.howMany(want); speak(T.howMany(want));
     const opts = new Set([count]);
     const near = shuffle([count - 2, count - 1, count + 1, count + 2].filter((v) => v >= 1));
     for (const v of near.sort((a, b) => Math.abs(a - count) - Math.abs(b - count))) { if (opts.size < 3 && Math.random() < 0.8) opts.add(v); }
@@ -126,7 +127,7 @@
       b.addEventListener("click", () => {
         if (v !== count) { b.classList.add("faded"); b.setAttribute("aria-disabled", "true"); b.tabIndex = -1; return; }
         for (const x of box.children) if (x !== b) x.classList.add("faded");
-        b.classList.add("right"); $("say").textContent = `Yes: ${count} ${count === 1 ? want.one : want.many}.`; speak($("say").textContent);
+        b.classList.add("right"); $("say").textContent = count === 1 ? T.yesOne(want) : T.yesMany(want, count); speak($("say").textContent);
         at++; $("next").hidden = false; $("next").focus();
       });
       box.append(b);

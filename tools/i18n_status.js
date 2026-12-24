@@ -4,7 +4,7 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const ROOT = path.join(__dirname, ".."), REG = require(path.join(ROOT, "languages.js"));
-const PAGES = ["primer/index.html", "primer/practice/index.html"];   // pages that load lang.js
+const PAGES = ["primer/index.html", "primer/practice/index.html", "winter-i-spy/index.html"];   // pages that load lang.js
 const LANG_ATTR = /\sdata-([a-z]{2,3})(?:-html|-label)?="/g;
 
 function attrs(file) {
