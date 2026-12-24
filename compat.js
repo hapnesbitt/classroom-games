@@ -149,4 +149,18 @@
       window.addEventListener("resize", schedule);
     });
   }
+
+  // The Next button on an iPhone or iPad. The games show it and give it the focus; a computer's browser then scrolls it into view, but
+  // Safari on iPhone and iPad does not, so the child had to swipe up to find it. Scrolls only as far as needed, and not at all when the
+  // whole button is already on the screen.
+  var focusOnly = HTMLElement.prototype.focus;
+  HTMLElement.prototype.focus = function (options) {
+    var el = this;
+    focusOnly.apply(el, arguments);
+    if (el.tagName !== "BUTTON" || (options && options.preventScroll)) return;
+    setTimeout(function () {          // after the game has finished drawing the answer above the button
+      var r = el.getBoundingClientRect(), below = r.bottom + 16 - window.innerHeight;
+      if (r.height && below > 0) window.scrollBy(0, Math.min(below, r.top));
+    }, 0);
+  };
 })();
