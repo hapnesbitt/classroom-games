@@ -1,0 +1,32 @@
+/* page.css: support.html and privacy.html, in the look of ross.arc-codex.com (Ross 2026-12-24): one column, lots of room, hardly any ornament.
+   The fonts are under the SIL Open Font License (fonts/OFL-pages.txt). Each clamp() has a plain size before it for old iPads. */
+@font-face { font-family: Literata; src: url("fonts/Literata-latin-normal.woff2") format("woff2"); font-weight: 200 900; font-display: swap; }
+@font-face { font-family: "Public Sans"; src: url("fonts/PublicSans-latin-normal.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root { --paper: #f5f8f7; --ink: #13262b; --soft: #4a5f64; --line: #c9d5d3; --go: #0a6350; --on-go: #fff; }
+@media (prefers-color-scheme: dark) { :root { --paper: #0f1c20; --ink: #e8f0ee; --soft: #a5b8b7; --line: #2c4045; --go: #6fd3b6; --on-go: #0b2019; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "Public Sans", system-ui, sans-serif; -webkit-text-size-adjust: 100%; }
+.wrap { max-width: 60rem; margin: auto; padding: 0 1.25rem; }
+.skip { position: absolute; left: -99rem; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--paper); padding: .5rem 1rem; z-index: 2; }
+h1, h2 { font-family: Literata, Georgia, serif; line-height: 1.15; margin: 0; font-weight: 640; }
+header { padding: 3.5rem 0 3rem; padding: clamp(3rem, 8vw, 5.5rem) 0 clamp(2.5rem, 6vw, 4rem); }
+.name { font-weight: 650; margin: 0 0 1.25rem; }
+.name a { display: inline-block; padding: .6rem 0; }
+h1 { font-size: 2.6rem; font-size: clamp(2.25rem, 6vw, 3.75rem); letter-spacing: -.02em; max-width: 18ch; }
+.lede { font-size: 1.2rem; color: var(--soft); max-width: 38rem; margin: 1.5rem 0 0; }
+a { color: var(--go); text-underline-offset: .2em; }
+a:focus-visible { outline: 3px solid var(--go); outline-offset: 3px; border-radius: 2px; }
+.band { border-top: 1px solid var(--line); padding: 2.75rem 0; padding: clamp(2.25rem, 5vw, 3.5rem) 0; }
+.band h2 { font-size: 1.75rem; margin-bottom: 1.25rem; }
+.band p { max-width: 40rem; margin: 0 0 1rem; }
+.band p:last-child { margin-bottom: 0; }
+.band ul { margin: 0; padding-left: 1.2rem; max-width: 40rem; }
+.band li + li { margin-top: .6rem; }
+dl { margin: 0; max-width: 40rem; }
+dt { font-weight: 680; }
+dd { margin: .15rem 0 1.25rem; }
+dd:last-child { margin-bottom: 0; }
+.go a { display: inline-block; min-height: 2.75rem; padding: .6rem 1.15rem; border-radius: .375rem; background: var(--go); color: var(--on-go); font-weight: 650; text-decoration: none; }
+.go a:hover { text-decoration: underline; }
+footer { border-top: 1px solid var(--line); padding: 2rem 0 4rem; color: var(--soft); }

@@ -5,40 +5,60 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <meta name="description" content="Help and contact for Classroom Games.">
-  <title>Support · Classroom games</title>
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Help and contact for Classroom Games, the website and the app.">
+  <title>Support · Classroom Games</title>
   <link rel="icon" href="gapline-school/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="page.css">
   <script src="compat.js"></script>
   <script src="offline.js" defer></script>
 </head>
 <body>
-  <main class="doc">
-    <p><a href="./">← All games</a></p>
-    <h1>Support</h1>
-    <p class="lead">Classroom Games is free: no accounts, no ads, nothing to buy. Here is how to get help or suggest a game.</p>
-
-    <h2>Common questions</h2>
-    <dl>
-      <dt>Do the games work without internet?</dt>
-      <dd>Yes. Open the site once with a connection; after that every game works offline. The app works offline from the start.</dd>
-      <dt>Which devices?</dt>
-      <dd>Any recent browser: iPad (including older iPads on iOS 12), iPhone, Chromebook, Windows, Mac, and classroom smartboards.</dd>
-      <dt>Is there a score or a timer?</dt>
-      <dd>No. The games are calm on purpose: a wrong choice fades away instead of being marked wrong, and nothing is timed or scored.</dd>
-      <dt>Does it work with switch access or a keyboard?</dt>
-      <dd>Yes. Every control is a real button with large targets, so iOS Switch Control, a keyboard and screen readers can reach it. Read-aloud uses the device's own voice and is off unless you turn it on.</dd>
-      <dt>Can a student answer with their own communication (AAC) device?</dt>
-      <dd>Yes: they answer the way they always do, and an adult taps the choice. The games never copy or replace a device's layout.</dd>
-      <dt>A sound, a word or a picture is wrong</dt>
-      <dd>Please tell us (below). Corrections go out quickly.</dd>
-    </dl>
-
-    <h2>Contact</h2>
-    <p>Report a problem or suggest a game by opening an issue on GitHub: <a href="https://github.com/hapnesbitt/classroom-games/issues">github.com/hapnesbitt/classroom-games/issues</a>. Please don't include students' names or any personal details.</p>
-
-    <h2>Privacy</h2>
-    <p>We collect nothing. See the <a href="privacy.html">privacy policy</a>.</p>
-  </main>
+  <a class="skip" href="#main">Skip to the page</a>
+  <div class="wrap">
+    <header>
+      <p class="name"><a href="./">← Classroom Games</a></p>
+      <h1>Stuck on a game? Start here.</h1>
+      <p class="lede">Classroom Games is free: no accounts, no ads, nothing to buy. This page covers the website and the iPhone and iPad app.</p>
+    </header>
+    <main id="main">
+      <section class="band">
+        <h2>Common questions</h2>
+        <dl>
+          <dt>How do I change the language?</dt>
+          <dd>In the app, pick English, Español or Português at the top of the first screen. Every game also has a button that switches between English and your other language, and it keeps your place. On the website, some games are in Spanish so far.</dd>
+          <dt>Does it work without internet?</dt>
+          <dd>Yes. The app works offline from the start. The website needs a connection once; after that every game works offline.</dd>
+          <dt>Which devices?</dt>
+          <dd>The app needs an iPhone or iPad with iOS 16 or later. The website runs in any recent browser: iPad (including older iPads on iOS 12), iPhone, Chromebook, Windows, Mac and classroom smartboards.</dd>
+          <dt>Is there a score or a timer?</dt>
+          <dd>Most games have neither, on purpose: a wrong choice fades away, and nobody is told they are wrong. No game in the app has a score or a timer.</dd>
+          <dt>Does it work with switch access or a screen reader?</dt>
+          <dd>Yes. Every control is a real button with a large target, so Switch Control, VoiceOver and a keyboard can reach it. Read-aloud uses the device’s own voice and is off until you turn it on.</dd>
+          <dt>Can a student answer with their own communication (AAC) device?</dt>
+          <dd>Yes. They answer the way they always do, and an adult taps the choice. The games never copy or replace a device’s layout.</dd>
+          <dt>Why does the app ask me a math question?</dt>
+          <dd>The one link that leaves the app asks a grown-up question first, so children stay in the games.</dd>
+        </dl>
+      </section>
+      <section class="band">
+        <h2>Something is wrong, or you have an idea</h2>
+        <p>A word, a sound, a translation or a picture is wrong? Please tell us. The Spanish and Portuguese were made with the help of AI, and we would love corrections from native speakers.</p>
+        <p>Please don’t include students’ names or any personal details.</p>
+        <p class="go"><a href="https://github.com/hapnesbitt/classroom-games/issues">Write to us on GitHub</a></p>
+      </section>
+      <section class="band" lang="es" id="es">
+        <h2>Ayuda en español</h2>
+        <p>Classroom Games es gratis: sin cuentas, sin anuncios y sin compras. La app funciona sin internet. Para cambiar el idioma, toque Español en la parte de arriba de la primera pantalla; dentro de cada juego, un botón cambia entre inglés y español sin perder su lugar.</p>
+        <p>¿Vio una palabra o una traducción equivocada? <a href="https://github.com/hapnesbitt/classroom-games/issues">Escríbanos en GitHub</a>. No incluya nombres de estudiantes ni datos personales.</p>
+      </section>
+      <section class="band" lang="pt-BR" id="pt">
+        <h2>Ajuda em português</h2>
+        <p>Classroom Games é grátis: sem contas, sem anúncios e sem compras. O app funciona sem internet. Para mudar o idioma, toque em Português no alto da primeira tela; dentro de cada jogo, um botão troca entre inglês e português sem perder o seu lugar.</p>
+        <p>Viu uma palavra ou uma tradução errada? <a href="https://github.com/hapnesbitt/classroom-games/issues">Escreva para nós no GitHub</a>. Não inclua nomes de alunos nem dados pessoais.</p>
+      </section>
+    </main>
+    <footer>We collect nothing. Read the <a href="privacy.html">privacy policy</a>.</footer>
+  </div>
 </body>
 </html>
