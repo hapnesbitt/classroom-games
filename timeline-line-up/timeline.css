@@ -35,3 +35,4 @@ button.card.faded { opacity: .25; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [hidden] { display: none !important; }
 #done { text-align: center; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */

@@ -80,6 +80,12 @@ test("codes: the whole link fits, and null when it cannot", () => {
   const s = "https://hapnesbitt.github.io/classroom-games/handout/#" + L.make(practice(samples[0])); const c = Q.make(s, 15); assert.ok(c && c.on.length === c.size);
   assert.strictEqual(Q.make(s + "A".repeat(4000)), null); assert.strictEqual(Q.make(s, 2), null);
 });
+test("Share to Google Classroom carries the whole link, # and all, and is a plain link", () => {
+  const src = fs.readFileSync(path.join(__dirname, "../../handout/teach.js"), "utf8"), page = fs.readFileSync(path.join(__dirname, "../../handout/index.html"), "utf8");
+  assert.ok(src.includes('"https://classroom.google.com/share?url=" + encodeURIComponent(url)'));
+  assert.ok(!/apis\.google\.com|platform\.js/.test(page) && /connect-src 'none'/.test(page));
+  for (const t of samples) { const url = "https://hapnesbitt.github.io/classroom-games/handout/#" + L.make(practice(t, 0)); assert.strictEqual(new URL("https://classroom.google.com/share?url=" + encodeURIComponent(url)).searchParams.get("url"), url); }
+});
 test("the app's picks: identical on all 22 pages", () => {
   const r = spawnSync("node", [path.join(__dirname, "compare.js")], { encoding: "utf8" }); console.log(r.stdout.trim().replace(/^/gm, "      ")); assert.strictEqual(r.status, 0);
 });

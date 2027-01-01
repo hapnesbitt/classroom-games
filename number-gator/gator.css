@@ -52,3 +52,4 @@ svg.gator { width: 120px; height: auto; flex: none; display: block; }
 @media (max-width: 480px) { svg.gator, .cmp .slot { width: 76px; } .num { font-size: 3rem; } .cmp { gap: 6px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [hidden] { display: none !important; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */

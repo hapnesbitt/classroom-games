@@ -83,7 +83,10 @@
     if (code) { $("code").append(svg(code)); $("board-code").append(svg(code)); }
     $("paper").textContent = $("board-title").textContent = page.title || "Scan to start";
     $("url").value = url || "";
-    if (url) $("try").href = url;
+    if (url) {
+      $("try").href = url;
+      $("classroom").href = "https://classroom.google.com/share?url=" + encodeURIComponent(url);   // a plain link: nothing loads from Google until it is pressed
+    }
   }
 
   $("more").addEventListener("click", function () {

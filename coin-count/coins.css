@@ -44,3 +44,4 @@ button.tile b { display: block; color: var(--accent); }
 @media (prefers-reduced-motion: no-preference) { .purse .coin { animation: drop .2s ease-out; } @keyframes drop { from { transform: translateY(-14px); opacity: .3; } } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [hidden] { display: none !important; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */

@@ -38,3 +38,4 @@ button.tile b { display: block; color: var(--accent); }
 .word { font-size: 3rem; font-weight: 700; margin: 0; letter-spacing: .03em; }
 .choices.pics { grid-template-columns: 1fr 1fr; }
 .choices.pics svg { max-width: 260px; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */
