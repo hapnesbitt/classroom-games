@@ -1,0 +1,3746 @@
+[
+{
+"blocks": [
+[
+"Science, Lesson 7"
+],
+[
+"Name:"
+],
+[
+"What Plants Need"
+],
+[
+"Directions: Read the passage. Then answer the questions."
+],
+[
+"Plants are living things that make their own food. They use sunlight, water and",
+"air to do it. This process is called photosynthesis. Leaves are green because",
+"they hold chlorophyll, which traps light from the Sun."
+],
+[
+"Roots hold a plant in the ground and take in water. The stem carries that water",
+"up to the leaves. Tiny holes in the leaves let air in and out. As plants make",
+"food, they give off oxygen, the gas we need to breathe."
+],
+[
+"Questions"
+],
+[
+"1. What three things do plants use to make food?"
+],
+[
+"2. Why are leaves green?"
+],
+[
+"3. What does the stem do?"
+]
+],
+"fair": [
+"Plants are living things that make their own food.",
+"They use sunlight, water and air to do it.",
+"This process is called photosynthesis.",
+"Leaves are green because they hold chlorophyll, which traps light from the Sun.",
+"Roots hold a plant in the ground and take in water.",
+"The stem carries that water up to the leaves.",
+"Tiny holes in the leaves let air in and out.",
+"As plants make food, they give off oxygen, the gas we need to breathe."
+],
+"fairBlocks": [
+4,
+4,
+4,
+4,
+5,
+5,
+5,
+5
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"photosynthesis",
+"roots"
+],
+"sentence": "Plants are living things that make their own food.",
+"shown": "plants",
+"word": "Plants"
+},
+{
+"before": "Plants are living things that make their own food.",
+"block": 4,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"chlorophyll",
+"oxygen"
+],
+"sentence": "They use sunlight, water and air to do it.",
+"shown": "sunlight",
+"word": "sunlight"
+},
+{
+"before": "They use sunlight, water and air to do it.",
+"block": 4,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"roots",
+"holes"
+],
+"sentence": "This process is called photosynthesis.",
+"shown": "photosynthesis",
+"word": "photosynthesis"
+},
+{
+"before": "This process is called photosynthesis.",
+"block": 4,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"oxygen",
+"sunlight"
+],
+"sentence": "Leaves are green because they hold chlorophyll, which traps light from the Sun.",
+"shown": "chlorophyll",
+"word": "chlorophyll"
+},
+{
+"block": 5,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"holes",
+"plants"
+],
+"sentence": "Roots hold a plant in the ground and take in water.",
+"shown": "roots",
+"word": "Roots"
+},
+{
+"before": "Roots hold a plant in the ground and take in water.",
+"block": 5,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"holes",
+"oxygen"
+],
+"sentence": "The stem carries that water up to the leaves.",
+"shown": "carries",
+"word": "carries"
+},
+{
+"before": "The stem carries that water up to the leaves.",
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"plants",
+"photosynthesis"
+],
+"sentence": "Tiny holes in the leaves let air in and out.",
+"shown": "holes",
+"word": "holes"
+},
+{
+"before": "Tiny holes in the leaves let air in and out.",
+"block": 5,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"sunlight",
+"chlorophyll"
+],
+"sentence": "As plants make food, they give off oxygen, the gas we need to breathe.",
+"shown": "oxygen",
+"word": "oxygen"
+}
+],
+"left": [],
+"n": 1,
+"name": "plants, plain page",
+"text": [
+"Plants are living things that make their own food. They use sunlight, water and air to do it. This process is called photosynthesis. Leaves are green because they hold chlorophyll, which traps light from the Sun.",
+"Roots hold a plant in the ground and take in water. The stem carries that water up to the leaves. Tiny holes in the leaves let air in and out. As plants make food, they give off oxygen, the gas we need to breathe."
+],
+"title": "What Plants Need"
+},
+{
+"blocks": [
+[
+"Earth Science"
+],
+[
+"Name:"
+],
+[
+"Volcanoes"
+],
+[
+"A volcano is an opening in Earth's",
+"crust. Hot melted rock, called",
+"magma, collects in a chamber deep",
+"below it. When pressure builds, the",
+"magma pushes up through a vent."
+],
+[
+"Some eruptions are quiet, and lava",
+"flows slowly down the sides. Others",
+"explode and throw ash high into the",
+"sky. Ash can bury towns and stop",
+"airplanes from flying."
+],
+[
+"Once magma reaches the surface, it",
+"is called lava. Lava cools and",
+"hardens into new rock. Layer after",
+"layer can build a tall mountain."
+],
+[
+"Scientists watch volcanoes for",
+"warning signs. Small earthquakes",
+"and swelling ground can mean an",
+"eruption is near."
+],
+[
+"Check your understanding"
+],
+[
+"1. What is the difference between magma and lava?"
+],
+[
+"2. Name two warning signs of an eruption."
+]
+],
+"fair": [
+"A volcano is an opening in Earth's crust.",
+"Hot melted rock, called magma, collects in a chamber deep below it.",
+"When pressure builds, the magma pushes up through a vent.",
+"Some eruptions are quiet, and lava flows slowly down the sides.",
+"Others explode and throw ash high into the sky.",
+"Ash can bury towns and stop airplanes from flying.",
+"Once magma reaches the surface, it is called lava.",
+"Lava cools and hardens into new rock.",
+"Layer after layer can build a tall mountain.",
+"Scientists watch volcanoes for warning signs.",
+"Small earthquakes and swelling ground can mean an eruption is near."
+],
+"fairBlocks": [
+3,
+3,
+3,
+4,
+4,
+4,
+5,
+5,
+5,
+6,
+6
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": false,
+"others": [
+"magma",
+"collects"
+],
+"sentence": "A volcano is an opening in Earth's crust.",
+"shown": "crust",
+"word": "crust"
+},
+{
+"before": "A volcano is an opening in Earth's crust.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"builds",
+"eruptions"
+],
+"sentence": "Hot melted rock, called magma, collects in a chamber deep below it.",
+"shown": "collects",
+"word": "collects"
+},
+{
+"before": "Hot melted rock, called magma, collects in a chamber deep below it.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"eruptions",
+"airplanes"
+],
+"sentence": "When pressure builds, the magma pushes up through a vent.",
+"shown": "builds",
+"word": "builds"
+},
+{
+"block": 4,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"airplanes",
+"hardens"
+],
+"sentence": "Some eruptions are quiet, and lava flows slowly down the sides.",
+"shown": "eruptions",
+"word": "eruptions"
+},
+{
+"before": "Some eruptions are quiet, and lava flows slowly down the sides.",
+"block": 4,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"build",
+"airplanes"
+],
+"sentence": "Others explode and throw ash high into the sky.",
+"shown": "explode",
+"word": "explode"
+},
+{
+"before": "Others explode and throw ash high into the sky.",
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"hardens",
+"scientists"
+],
+"sentence": "Ash can bury towns and stop airplanes from flying.",
+"shown": "airplanes",
+"word": "airplanes"
+},
+{
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"crust",
+"hardens"
+],
+"sentence": "Once magma reaches the surface, it is called lava.",
+"shown": "magma",
+"word": "magma"
+},
+{
+"before": "Once magma reaches the surface, it is called lava.",
+"block": 5,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"scientists",
+"earthquakes"
+],
+"sentence": "Lava cools and hardens into new rock.",
+"shown": "hardens",
+"word": "hardens"
+},
+{
+"before": "Lava cools and hardens into new rock.",
+"block": 5,
+"id": 8,
+"isName": false,
+"on": false,
+"others": [
+"explode",
+"scientists"
+],
+"sentence": "Layer after layer can build a tall mountain.",
+"shown": "build",
+"word": "build"
+},
+{
+"block": 6,
+"id": 9,
+"isName": false,
+"on": true,
+"others": [
+"earthquakes",
+"collects"
+],
+"sentence": "Scientists watch volcanoes for warning signs.",
+"shown": "scientists",
+"word": "Scientists"
+},
+{
+"before": "Scientists watch volcanoes for warning signs.",
+"block": 6,
+"id": 10,
+"isName": false,
+"on": false,
+"others": [
+"collects",
+"builds"
+],
+"sentence": "Small earthquakes and swelling ground can mean an eruption is near.",
+"shown": "earthquakes",
+"word": "earthquakes"
+}
+],
+"left": [],
+"n": 2,
+"name": "volcanoes, two columns",
+"text": [
+"A volcano is an opening in Earth's crust. Hot melted rock, called magma, collects in a chamber deep below it. When pressure builds, the magma pushes up through a vent.",
+"Once magma reaches the surface, it is called lava. Lava cools and hardens into new rock. Layer after layer can build a tall mountain.",
+"Some eruptions are quiet, and lava flows slowly down the sides. Others explode and throw ash high into the sky. Ash can bury towns and stop airplanes from flying.",
+"Scientists watch volcanoes for warning signs. Small earthquakes and swelling ground can mean an eruption is near."
+],
+"title": "Volcanoes"
+},
+{
+"blocks": [
+[
+"Date: _"
+],
+[
+"Unit 3: Ecosystems"
+],
+[
+"Food Chains"
+],
+[
+"Every living thing needs energy. A food chain",
+"shows how energy moves from one living thing to",
+"the next. Most food chains begin with the Sun."
+],
+[
+"Vocabulary"
+],
+[
+"producer makes its own",
+"food",
+"consumer eats other living",
+"things",
+"decomposer breaks down",
+"dead things"
+],
+[
+"Grass is a producer because it makes its own",
+"food. A grasshopper eats the grass, so it is a",
+"consumer. A frog may eat the grasshopper, and a",
+"hawk may eat the frog."
+],
+[
+"When plants and animals die, decomposers break them down. Mushrooms and",
+"bacteria return nutrients to the soil. New plants then use those nutrients to",
+"grow."
+],
+[
+"Draw your own food chain in the box below. Label each part."
+]
+],
+"fair": [
+"Every living thing needs energy.",
+"A food chain shows how energy moves from one living thing to the next.",
+"Most food chains begin with the Sun.",
+"Grass is a producer because it makes its own food.",
+"A grasshopper eats the grass, so it is a consumer.",
+"A frog may eat the grasshopper, and a hawk may eat the frog.",
+"When plants and animals die, decomposers break them down.",
+"Mushrooms and bacteria return nutrients to the soil.",
+"New plants then use those nutrients to grow."
+],
+"fairBlocks": [
+3,
+3,
+3,
+6,
+6,
+6,
+7,
+7,
+7
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": false,
+"others": [
+"producer",
+"consumer"
+],
+"sentence": "Every living thing needs energy.",
+"shown": "energy",
+"word": "energy"
+},
+{
+"before": "Every living thing needs energy.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"chains",
+"producer"
+],
+"sentence": "A food chain shows how energy moves from one living thing to the next.",
+"shown": "moves",
+"word": "moves"
+},
+{
+"before": "A food chain shows how energy moves from one living thing to the next.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"decomposers",
+"mushrooms"
+],
+"sentence": "Most food chains begin with the Sun.",
+"shown": "chains",
+"word": "chains"
+},
+{
+"block": 6,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"consumer",
+"grasshopper"
+],
+"sentence": "Grass is a producer because it makes its own food.",
+"shown": "producer",
+"word": "producer"
+},
+{
+"before": "Grass is a producer because it makes its own food.",
+"block": 6,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"energy",
+"producer"
+],
+"sentence": "A grasshopper eats the grass, so it is a consumer.",
+"shown": "consumer",
+"word": "consumer"
+},
+{
+"before": "A grasshopper eats the grass, so it is a consumer.",
+"block": 6,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"energy",
+"producer"
+],
+"sentence": "A frog may eat the grasshopper, and a hawk may eat the frog.",
+"shown": "grasshopper",
+"word": "grasshopper"
+},
+{
+"block": 7,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"mushrooms",
+"nutrients"
+],
+"sentence": "When plants and animals die, decomposers break them down.",
+"shown": "decomposers",
+"word": "decomposers"
+},
+{
+"before": "When plants and animals die, decomposers break them down.",
+"block": 7,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"chains",
+"decomposers"
+],
+"sentence": "Mushrooms and bacteria return nutrients to the soil.",
+"shown": "mushrooms",
+"word": "Mushrooms"
+},
+{
+"before": "Mushrooms and bacteria return nutrients to the soil.",
+"block": 7,
+"id": 8,
+"isName": false,
+"on": true,
+"others": [
+"chains",
+"decomposers"
+],
+"sentence": "New plants then use those nutrients to grow.",
+"shown": "nutrients",
+"word": "nutrients"
+}
+],
+"left": [],
+"n": 3,
+"name": "food chains, vocabulary box at the side",
+"text": [
+"Every living thing needs energy. A food chain shows how energy moves from one living thing to the next. Most food chains begin with the Sun.",
+"Grass is a producer because it makes its own food. A grasshopper eats the grass, so it is a consumer. A frog may eat the grasshopper, and a hawk may eat the frog.",
+"When plants and animals die, decomposers break them down. Mushrooms and bacteria return nutrients to the soil. New plants then use those nutrients to grow."
+],
+"title": "Food Chains"
+},
+{
+"blocks": [
+[
+"Space Station 2"
+],
+[
+"Name:"
+],
+[
+"Facts About the Moon"
+],
+[
+"Read each fact. Put a star next to the one that surprised you most."
+],
+[
+"• The Moon travels around Earth in about 27 days."
+],
+[
+"• The Moon does not make its own light."
+],
+[
+"• Moonlight is sunlight that bounces off the Moon's surface."
+],
+[
+"• Craters form when rocks from space hit the Moon."
+],
+[
+"• The Moon has almost no atmosphere, so there is no wind or weather."
+],
+[
+"• Gravity on the Moon is about one sixth as strong as gravity on Earth."
+],
+[
+"• Astronauts first walked on the Moon in 1969."
+],
+[
+"Write"
+],
+[
+"Which fact surprised you? Explain why in two sentences."
+]
+],
+"fair": [
+"The Moon travels around Earth in about 27 days.",
+"The Moon does not make its own light.",
+"Moonlight is sunlight that bounces off the Moon's surface.",
+"Craters form when rocks from space hit the Moon.",
+"The Moon has almost no atmosphere, so there is no wind or weather.",
+"Gravity on the Moon is about one sixth as strong as gravity on Earth.",
+"Astronauts first walked on the Moon in 1969."
+],
+"fairBlocks": [
+4,
+5,
+6,
+7,
+8,
+9,
+10
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"bounces",
+"craters"
+],
+"sentence": "The Moon travels around Earth in about 27 days.",
+"shown": "travels",
+"word": "travels"
+},
+{
+"block": 5,
+"id": 1,
+"isName": true,
+"on": true,
+"others": [
+"atmosphere",
+"bounces"
+],
+"sentence": "The Moon does not make its own light.",
+"shown": "Moon",
+"word": "Moon"
+},
+{
+"block": 6,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"craters",
+"astronauts"
+],
+"sentence": "Moonlight is sunlight that bounces off the Moon's surface.",
+"shown": "bounces",
+"word": "bounces"
+},
+{
+"block": 7,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"astronauts",
+"travels"
+],
+"sentence": "Craters form when rocks from space hit the Moon.",
+"shown": "craters",
+"word": "Craters"
+},
+{
+"block": 8,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"astronauts",
+"travels"
+],
+"sentence": "The Moon has almost no atmosphere, so there is no wind or weather.",
+"shown": "atmosphere",
+"word": "atmosphere"
+},
+{
+"block": 9,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"astronauts",
+"travels"
+],
+"sentence": "Gravity on the Moon is about one sixth as strong as gravity on Earth.",
+"shown": "sixth",
+"word": "sixth"
+},
+{
+"block": 10,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"travels",
+"bounces"
+],
+"sentence": "Astronauts first walked on the Moon in 1969.",
+"shown": "astronauts",
+"word": "Astronauts"
+}
+],
+"left": [],
+"n": 4,
+"name": "Moon facts, bullets",
+"text": [
+"The Moon travels around Earth in about 27 days.",
+"The Moon does not make its own light.",
+"Moonlight is sunlight that bounces off the Moon's surface.",
+"Craters form when rocks from space hit the Moon.",
+"The Moon has almost no atmosphere, so there is no wind or weather.",
+"Gravity on the Moon is about one sixth as strong as gravity on Earth.",
+"Astronauts first walked on the Moon in 1969."
+],
+"title": "Facts About the Moon"
+},
+{
+"blocks": [
+[
+"Name:"
+],
+[
+"Period:"
+],
+[
+"The Inner Planets"
+],
+[
+"Four small, rocky planets orbit closest to the Sun. They are called the inner",
+"planets. Beyond Mars lies the asteroid belt, a wide ring of rocks. Mercury is the",
+"smallest planet, and Venus is the hottest. Thick clouds on Venus trap heat like",
+"a blanket."
+],
+[
+"Moons"
+],
+[
+"Planet"
+],
+[
+"Length of year"
+],
+[
+"Mercury"
+],
+[
+"88 days"
+],
+[
+"Venus"
+],
+[
+"225 days"
+],
+[
+"Earth"
+],
+[
+"365 days"
+],
+[
+"1"
+],
+[
+"2"
+],
+[
+"687 days"
+],
+[
+"Mars"
+],
+[
+"1. Which planet has the shortest year?"
+],
+[
+"2. How many moons does Mars have?"
+]
+],
+"fair": [
+"Four small, rocky planets orbit closest to the Sun.",
+"They are called the inner planets.",
+"Beyond Mars lies the asteroid belt, a wide ring of rocks.",
+"Mercury is the smallest planet, and Venus is the hottest.",
+"Thick clouds on Venus trap heat like a blanket."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+3
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"Venus",
+"asteroid"
+],
+"sentence": "Four small, rocky planets orbit closest to the Sun.",
+"shown": "planets",
+"word": "planets"
+},
+{
+"before": "Four small, rocky planets orbit closest to the Sun.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"asteroid",
+"hottest"
+],
+"sentence": "They are called the inner planets.",
+"shown": "inner",
+"word": "inner"
+},
+{
+"before": "They are called the inner planets.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"hottest",
+"Venus"
+],
+"sentence": "Beyond Mars lies the asteroid belt, a wide ring of rocks.",
+"shown": "asteroid",
+"word": "asteroid"
+},
+{
+"before": "Beyond Mars lies the asteroid belt, a wide ring of rocks.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"asteroid",
+"planets"
+],
+"sentence": "Mercury is the smallest planet, and Venus is the hottest.",
+"shown": "hottest",
+"word": "hottest"
+},
+{
+"before": "Mercury is the smallest planet, and Venus is the hottest.",
+"block": 3,
+"id": 4,
+"isName": true,
+"on": true,
+"others": [
+"planets",
+"asteroid"
+],
+"sentence": "Thick clouds on Venus trap heat like a blanket.",
+"shown": "Venus",
+"word": "Venus"
+}
+],
+"left": [],
+"n": 5,
+"name": "planets, table and short text",
+"text": [
+"Four small, rocky planets orbit closest to the Sun. They are called the inner planets. Beyond Mars lies the asteroid belt, a wide ring of rocks. Mercury is the smallest planet, and Venus is the hottest. Thick clouds on Venus trap heat like a blanket."
+],
+"title": "The Inner Planets"
+},
+{
+"blocks": [
+[
+"Name:"
+],
+[
+"Science Review"
+],
+[
+"States of Matter"
+],
+[
+"Use the words in the box to complete each sentence."
+],
+[
+"solid liquid gas melts freezes particles"
+],
+[
+"keeps its own shape.",
+"takes the shape of its container.",
+"_spreads out to fill any space.",
+"when it gets warm."
+],
+[
+"1. A"
+],
+[
+"2. A"
+],
+[
+"3. A"
+],
+[
+"4. Ice _"
+],
+[
+"5. Water _"
+],
+[
+"when it gets very cold."
+],
+[
+"6. All matter is made of tiny"
+]
+],
+"fair": [],
+"fairBlocks": [],
+"items": [],
+"left": [],
+"n": 6,
+"name": "states of matter, blanks and a word bank",
+"text": [],
+"title": "States of Matter"
+},
+{
+"blocks": [
+[
+"Social Studies"
+],
+[
+"Word List 5"
+],
+[
+"Landforms"
+],
+[
+"Study these words for Friday's quiz.",
+"Canyon: a deep, narrow valley with steep sides.",
+"Delta: land that forms where a river drops soil at its mouth.",
+"Island: land with water on every side.",
+"Mesa: a high, flat hill with steep sides.",
+"Peninsula: land with water on three sides.",
+"Plateau: a large, flat area that is higher than the land around it."
+],
+[
+"Strait: a narrow strip of water that joins two larger bodies of water."
+]
+],
+"fair": [
+"Canyon: a deep, narrow valley with steep sides.",
+"Delta: land that forms where a river drops soil at its mouth.",
+"Island: land with water on every side.",
+"Mesa: a high, flat hill with steep sides.",
+"Peninsula: land with water on three sides.",
+"Plateau: a large, flat area that is higher than the land around it.",
+"Strait: a narrow strip of water that joins two larger bodies of water."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+3,
+3,
+4
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"delta",
+"island"
+],
+"sentence": "Canyon: a deep, narrow valley with steep sides.",
+"shown": "canyon",
+"word": "Canyon"
+},
+{
+"before": "Canyon: a deep, narrow valley with steep sides.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"island",
+"mesa"
+],
+"sentence": "Delta: land that forms where a river drops soil at its mouth.",
+"shown": "delta",
+"word": "Delta"
+},
+{
+"before": "Delta: land that forms where a river drops soil at its mouth.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"mesa",
+"peninsula"
+],
+"sentence": "Island: land with water on every side.",
+"shown": "island",
+"word": "Island"
+},
+{
+"before": "Island: land with water on every side.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"peninsula",
+"plateau"
+],
+"sentence": "Mesa: a high, flat hill with steep sides.",
+"shown": "mesa",
+"word": "Mesa"
+},
+{
+"before": "Mesa: a high, flat hill with steep sides.",
+"block": 3,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"plateau",
+"strait"
+],
+"sentence": "Peninsula: land with water on three sides.",
+"shown": "peninsula",
+"word": "Peninsula"
+},
+{
+"before": "Peninsula: land with water on three sides.",
+"block": 3,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"strait",
+"canyon"
+],
+"sentence": "Plateau: a large, flat area that is higher than the land around it.",
+"shown": "plateau",
+"word": "Plateau"
+},
+{
+"block": 4,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"canyon",
+"delta"
+],
+"sentence": "Strait: a narrow strip of water that joins two larger bodies of water.",
+"shown": "strait",
+"word": "Strait"
+}
+],
+"left": [],
+"n": 7,
+"name": "landforms glossary",
+"text": [
+"Canyon: a deep, narrow valley with steep sides.",
+"Delta: land that forms where a river drops soil at its mouth.",
+"Island: land with water on every side.",
+"Mesa: a high, flat hill with steep sides.",
+"Peninsula: land with water on three sides.",
+"Plateau: a large, flat area that is higher than the land around it.",
+"Strait: a narrow strip of water that joins two larger bodies of water."
+],
+"title": "Landforms"
+},
+{
+"blocks": [
+[
+"Reading Group B"
+],
+[
+"Name:"
+],
+[
+"The Lost Mitten"
+],
+[
+"Read the story with a partner."
+],
+[
+"Mira ran outside to play in the snow. She built a small fort by the fence. When",
+"she went in for lunch, one red mitten was gone."
+],
+[
+"Mira looked under the bench and behind the shed. Then she saw tiny tracks in",
+"the snow. The tracks led to an old hollow log. Inside, a mouse was asleep in the",
+"warm mitten."
+],
+[
+"Mira smiled and tiptoed away. That night she asked her grandfather to teach",
+"her to knit. By Sunday she had made a new mitten, and it was purple."
+],
+[
+"1. Where did Mira find her mitten?"
+],
+[
+"2. Why did Mira leave the mitten there?"
+]
+],
+"fair": [
+"Mira ran outside to play in the snow.",
+"She built a small fort by the fence.",
+"When she went in for lunch, one red mitten was gone.",
+"Mira looked under the bench and behind the shed.",
+"Then she saw tiny tracks in the snow.",
+"The tracks led to an old hollow log.",
+"Inside, a mouse was asleep in the warm mitten.",
+"Mira smiled and tiptoed away.",
+"That night she asked her grandfather to teach her to knit.",
+"By Sunday she had made a new mitten, and it was purple."
+],
+"fairBlocks": [
+4,
+4,
+4,
+5,
+5,
+5,
+5,
+6,
+6,
+6
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"fort",
+"mitten"
+],
+"sentence": "Mira ran outside to play in the snow.",
+"shown": "mira",
+"word": "Mira"
+},
+{
+"before": "Mira ran outside to play in the snow.",
+"block": 4,
+"id": 1,
+"isName": false,
+"on": false,
+"others": [
+"mitten",
+"bench"
+],
+"sentence": "She built a small fort by the fence.",
+"shown": "fort",
+"word": "fort"
+},
+{
+"before": "She built a small fort by the fence.",
+"block": 4,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"bench",
+"log"
+],
+"sentence": "When she went in for lunch, one red mitten was gone.",
+"shown": "mitten",
+"word": "mitten"
+},
+{
+"block": 5,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"log",
+"mouse"
+],
+"sentence": "Mira looked under the bench and behind the shed.",
+"shown": "bench",
+"word": "bench"
+},
+{
+"before": "Mira looked under the bench and behind the shed.",
+"block": 5,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"log",
+"mouse"
+],
+"sentence": "Then she saw tiny tracks in the snow.",
+"shown": "tracks",
+"word": "tracks"
+},
+{
+"before": "Then she saw tiny tracks in the snow.",
+"block": 5,
+"id": 5,
+"isName": false,
+"on": false,
+"others": [
+"mouse",
+"mira"
+],
+"sentence": "The tracks led to an old hollow log.",
+"shown": "log",
+"word": "log"
+},
+{
+"before": "The tracks led to an old hollow log.",
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"mira",
+"fort"
+],
+"sentence": "Inside, a mouse was asleep in the warm mitten.",
+"shown": "mouse",
+"word": "mouse"
+},
+{
+"block": 6,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"knit",
+"purple"
+],
+"sentence": "Mira smiled and tiptoed away.",
+"shown": "tiptoed",
+"word": "tiptoed"
+},
+{
+"before": "Mira smiled and tiptoed away.",
+"block": 6,
+"id": 8,
+"isName": false,
+"on": true,
+"others": [
+"tiptoed",
+"purple"
+],
+"sentence": "That night she asked her grandfather to teach her to knit.",
+"shown": "knit",
+"word": "knit"
+},
+{
+"before": "That night she asked her grandfather to teach her to knit.",
+"block": 6,
+"id": 9,
+"isName": false,
+"on": true,
+"others": [
+"mira",
+"fort"
+],
+"sentence": "By Sunday she had made a new mitten, and it was purple.",
+"shown": "purple",
+"word": "purple"
+}
+],
+"left": [],
+"n": 8,
+"name": "short story",
+"text": [
+"Mira ran outside to play in the snow. She built a small fort by the fence. When she went in for lunch, one red mitten was gone.",
+"Mira looked under the bench and behind the shed. Then she saw tiny tracks in the snow. The tracks led to an old hollow log. Inside, a mouse was asleep in the warm mitten.",
+"Mira smiled and tiptoed away. That night she asked her grandfather to teach her to knit. By Sunday she had made a new mitten, and it was purple."
+],
+"title": "The Lost Mitten"
+},
+{
+"blocks": [
+[
+"Name: _"
+],
+[
+"My Bee Book"
+],
+[
+"Busy Bees"
+],
+[
+"Bees live in a hive. One queen lays all the eggs.",
+"Worker bees find food. They drink sweet nectar from",
+"flowers. They carry it home and make honey. Yellow",
+"pollen sticks to their legs. Bees help new seeds grow."
+],
+[
+"Color the bee."
+]
+],
+"fair": [
+"Bees live in a hive.",
+"One queen lays all the eggs.",
+"Worker bees find food.",
+"They drink sweet nectar from flowers.",
+"They carry it home and make honey.",
+"Yellow pollen sticks to their legs.",
+"Bees help new seeds grow."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+3,
+3,
+3
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"worker",
+"nectar"
+],
+"sentence": "Bees live in a hive.",
+"shown": "hive",
+"word": "hive"
+},
+{
+"before": "Bees live in a hive.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"worker",
+"nectar"
+],
+"sentence": "One queen lays all the eggs.",
+"shown": "lays",
+"word": "lays"
+},
+{
+"before": "One queen lays all the eggs.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"nectar",
+"honey"
+],
+"sentence": "Worker bees find food.",
+"shown": "worker",
+"word": "Worker"
+},
+{
+"before": "Worker bees find food.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"honey",
+"pollen"
+],
+"sentence": "They drink sweet nectar from flowers.",
+"shown": "nectar",
+"word": "nectar"
+},
+{
+"before": "They drink sweet nectar from flowers.",
+"block": 3,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"pollen",
+"hive"
+],
+"sentence": "They carry it home and make honey.",
+"shown": "honey",
+"word": "honey"
+},
+{
+"before": "They carry it home and make honey.",
+"block": 3,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"hive",
+"worker"
+],
+"sentence": "Yellow pollen sticks to their legs.",
+"shown": "pollen",
+"word": "pollen"
+},
+{
+"before": "Yellow pollen sticks to their legs.",
+"block": 3,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"hive",
+"worker"
+],
+"sentence": "Bees help new seeds grow.",
+"shown": "seeds",
+"word": "seeds"
+}
+],
+"left": [],
+"n": 9,
+"name": "bees, large type",
+"text": [
+"Bees live in a hive. One queen lays all the eggs. Worker bees find food. They drink sweet nectar from flowers. They carry it home and make honey. Yellow pollen sticks to their legs. Bees help new seeds grow."
+],
+"title": "Busy Bees"
+},
+{
+"blocks": [
+[
+"Name:"
+],
+[
+"U.S. History, Chapter 14"
+],
+[
+"The Dust Bowl"
+],
+[
+"During the 1930s, a severe drought struck the southern Great Plains. For years, farmers had plowed up the",
+"native grasses whose deep roots held the soil in place. When the rain stopped, crops failed and the bare",
+"topsoil turned to powder. Strong winds lifted it into enormous clouds that people called black blizzards."
+],
+[
+"The storms could darken the sky for hours. Dust drifted against houses like snow, killed livestock and made",
+"it dangerous to breathe. On April 14, 1935, a day remembered as Black Sunday, one of the worst storms",
+"swept across Oklahoma and Texas. A reporter's account of that storm helped give the region its name."
+],
+[
+"Hundreds of thousands of people left their farms, and many traveled west to California in search of work.",
+"The government responded with programs that paid farmers to conserve the land. The Soil Conservation",
+"Service taught methods such as contour plowing, crop rotation and planting rows of trees as windbreaks."
+],
+[
+"Think and Discuss"
+],
+[
+"1. How did farming methods make the drought worse?"
+],
+[
+"2. Which conservation method do you think helped most? Support your",
+"answer."
+]
+],
+"fair": [
+"During the 1930s, a severe drought struck the southern Great Plains.",
+"For years, farmers had plowed up the native grasses whose deep roots held the soil in place.",
+"When the rain stopped, crops failed and the bare topsoil turned to powder.",
+"Strong winds lifted it into enormous clouds that people called black blizzards.",
+"The storms could darken the sky for hours.",
+"Dust drifted against houses like snow, killed livestock and made it dangerous to breathe.",
+"On April 14, 1935, a day remembered as Black Sunday, one of the worst storms swept across Oklahoma and Texas.",
+"A reporter's account of that storm helped give the region its name.",
+"Hundreds of thousands of people left their farms, and many traveled west to California in search of work.",
+"The government responded with programs that paid farmers to conserve the land.",
+"The Soil Conservation Service taught methods such as contour plowing, crop rotation and planting rows of trees as windbreaks."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+4,
+4,
+4,
+4,
+5,
+5,
+5
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"topsoil",
+"darken"
+],
+"sentence": "During the 1930s, a severe drought struck the southern Great Plains.",
+"shown": "drought",
+"word": "drought"
+},
+{
+"before": "During the 1930s, a severe drought struck the southern Great Plains.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": false,
+"others": [
+"topsoil",
+"blizzards"
+],
+"sentence": "For years, farmers had plowed up the native grasses whose deep roots held the soil in place.",
+"shown": "plowed",
+"word": "plowed"
+},
+{
+"before": "For years, farmers had plowed up the native grasses whose deep roots held the soil in place.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"darken",
+"livestock"
+],
+"sentence": "When the rain stopped, crops failed and the bare topsoil turned to powder.",
+"shown": "topsoil",
+"word": "topsoil"
+},
+{
+"before": "When the rain stopped, crops failed and the bare topsoil turned to powder.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"farms",
+"programs"
+],
+"sentence": "Strong winds lifted it into enormous clouds that people called black blizzards.",
+"shown": "blizzards",
+"word": "blizzards"
+},
+{
+"block": 4,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"livestock",
+"Oklahoma"
+],
+"sentence": "The storms could darken the sky for hours.",
+"shown": "darken",
+"word": "darken"
+},
+{
+"before": "The storms could darken the sky for hours.",
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"Oklahoma",
+"reporter"
+],
+"sentence": "Dust drifted against houses like snow, killed livestock and made it dangerous to breathe.",
+"shown": "livestock",
+"word": "livestock"
+},
+{
+"before": "Dust drifted against houses like snow, killed livestock and made it dangerous to breathe.",
+"block": 4,
+"id": 6,
+"isName": true,
+"on": true,
+"others": [
+"reporter",
+"Conservation"
+],
+"sentence": "On April 14, 1935, a day remembered as Black Sunday, one of the worst storms swept across Oklahoma and Texas.",
+"shown": "Oklahoma",
+"word": "Oklahoma"
+},
+{
+"before": "On April 14, 1935, a day remembered as Black Sunday, one of the worst storms swept across Oklahoma and Texas.",
+"block": 4,
+"id": 7,
+"isName": false,
+"on": false,
+"others": [
+"Conservation",
+"drought"
+],
+"sentence": "A reporter's account of that storm helped give the region its name.",
+"shown": "reporter",
+"word": "reporter"
+},
+{
+"block": 5,
+"id": 8,
+"isName": false,
+"on": false,
+"others": [
+"programs",
+"blizzards"
+],
+"sentence": "Hundreds of thousands of people left their farms, and many traveled west to California in search of work.",
+"shown": "farms",
+"word": "farms"
+},
+{
+"before": "Hundreds of thousands of people left their farms, and many traveled west to California in search of work.",
+"block": 5,
+"id": 9,
+"isName": false,
+"on": true,
+"others": [
+"blizzards",
+"farms"
+],
+"sentence": "The government responded with programs that paid farmers to conserve the land.",
+"shown": "programs",
+"word": "programs"
+},
+{
+"before": "The government responded with programs that paid farmers to conserve the land.",
+"block": 5,
+"id": 10,
+"isName": true,
+"on": true,
+"others": [
+"drought",
+"topsoil"
+],
+"sentence": "The Soil Conservation Service taught methods such as contour plowing, crop rotation and planting rows of trees as windbreaks.",
+"shown": "Conservation",
+"word": "Conservation"
+}
+],
+"left": [],
+"n": 10,
+"name": "Dust Bowl, dense small type",
+"text": [
+"During the 1930s, a severe drought struck the southern Great Plains. For years, farmers had plowed up the native grasses whose deep roots held the soil in place. When the rain stopped, crops failed and the bare topsoil turned to powder. Strong winds lifted it into enormous clouds that people called black blizzards.",
+"The storms could darken the sky for hours. Dust drifted against houses like snow, killed livestock and made it dangerous to breathe. On April 14, 1935, a day remembered as Black Sunday, one of the worst storms swept across Oklahoma and Texas. A reporter's account of that storm helped give the region its name.",
+"Hundreds of thousands of people left their farms, and many traveled west to California in search of work. The government responded with programs that paid farmers to conserve the land. The Soil Conservation Service taught methods such as contour plowing, crop rotation and planting rows of trees as windbreaks."
+],
+"title": "The Dust Bowl"
+},
+{
+"blocks": [
+[
+"Botany 1"
+],
+[
+"Name:"
+],
+[
+"Parts of a Flower"
+],
+[
+"pistil"
+],
+[
+"petal"
+],
+[
+"leaf"
+],
+[
+"stem"
+],
+[
+"Bright petals attract insects and birds. The stamens make a yellow powder",
+"called pollen. The pistil is in the center of the flower. When pollen reaches the",
+"pistil, the flower can make seeds. The ovary swells and becomes a fruit that",
+"protects the seeds."
+],
+[
+"1. What do the petals do?"
+],
+[
+"2. Which part makes pollen?"
+]
+],
+"fair": [
+"Bright petals attract insects and birds.",
+"The stamens make a yellow powder called pollen.",
+"The pistil is in the center of the flower.",
+"When pollen reaches the pistil, the flower can make seeds.",
+"The ovary swells and becomes a fruit that protects the seeds."
+],
+"fairBlocks": [
+7,
+7,
+7,
+7,
+7
+],
+"items": [
+{
+"block": 7,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"stamens",
+"protects"
+],
+"sentence": "Bright petals attract insects and birds.",
+"shown": "petals",
+"word": "petals"
+},
+{
+"before": "Bright petals attract insects and birds.",
+"block": 7,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"protects",
+"petals"
+],
+"sentence": "The stamens make a yellow powder called pollen.",
+"shown": "stamens",
+"word": "stamens"
+},
+{
+"before": "The stamens make a yellow powder called pollen.",
+"block": 7,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"pollen",
+"protects"
+],
+"sentence": "The pistil is in the center of the flower.",
+"shown": "pistil",
+"word": "pistil"
+},
+{
+"before": "The pistil is in the center of the flower.",
+"block": 7,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"protects",
+"petals"
+],
+"sentence": "When pollen reaches the pistil, the flower can make seeds.",
+"shown": "pollen",
+"word": "pollen"
+},
+{
+"before": "When pollen reaches the pistil, the flower can make seeds.",
+"block": 7,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"petals",
+"stamens"
+],
+"sentence": "The ovary swells and becomes a fruit that protects the seeds.",
+"shown": "protects",
+"word": "protects"
+}
+],
+"left": [],
+"n": 11,
+"name": "flower, labelled drawing",
+"text": [
+"Bright petals attract insects and birds. The stamens make a yellow powder called pollen. The pistil is in the center of the flower. When pollen reaches the pistil, the flower can make seeds. The ovary swells and becomes a fruit that protects the seeds."
+],
+"title": "Parts of a Flower"
+},
+{
+"blocks": [
+[
+"Physical Science"
+],
+[
+"Name:"
+],
+[
+"Magnets"
+],
+[
+"A magnet pulls on objects made of iron, nickel or cobalt. The space around a",
+"magnet where its force can be felt is called a magnetic field. Every magnet has",
+"two poles, north and south. Opposite poles attract, and like poles repel.",
+"Earth itself acts like a giant magnet. A compass needle is a small magnet that",
+"can turn freely. It lines up with Earth's magnetic field and points north. Sailors",
+"have used the compass for hundreds of years."
+],
+[
+"1. What happens when two north poles meet?"
+],
+[
+"2. Why does a compass point north?"
+]
+],
+"fair": [
+"A magnet pulls on objects made of iron, nickel or cobalt.",
+"The space around a magnet where its force can be felt is called a magnetic field.",
+"Every magnet has two poles, north and south.",
+"Opposite poles attract, and like poles repel.",
+"Earth itself acts like a giant magnet.",
+"A compass needle is a small magnet that can turn freely.",
+"It lines up with Earth's magnetic field and points north.",
+"Sailors have used the compass for hundreds of years."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+3,
+3,
+3,
+3
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"repel",
+"compass"
+],
+"sentence": "A magnet pulls on objects made of iron, nickel or cobalt.",
+"shown": "cobalt",
+"word": "cobalt"
+},
+{
+"before": "A magnet pulls on objects made of iron, nickel or cobalt.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"repel",
+"acts"
+],
+"sentence": "The space around a magnet where its force can be felt is called a magnetic field.",
+"shown": "magnetic",
+"word": "magnetic"
+},
+{
+"before": "The space around a magnet where its force can be felt is called a magnetic field.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"repel",
+"compass"
+],
+"sentence": "Every magnet has two poles, north and south.",
+"shown": "magnet",
+"word": "magnet"
+},
+{
+"before": "Every magnet has two poles, north and south.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"compass",
+"cobalt"
+],
+"sentence": "Opposite poles attract, and like poles repel.",
+"shown": "repel",
+"word": "repel"
+},
+{
+"before": "Opposite poles attract, and like poles repel.",
+"block": 3,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"points",
+"hundreds"
+],
+"sentence": "Earth itself acts like a giant magnet.",
+"shown": "acts",
+"word": "acts"
+},
+{
+"before": "Earth itself acts like a giant magnet.",
+"block": 3,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"cobalt",
+"repel"
+],
+"sentence": "A compass needle is a small magnet that can turn freely.",
+"shown": "compass",
+"word": "compass"
+},
+{
+"before": "A compass needle is a small magnet that can turn freely.",
+"block": 3,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"hundreds",
+"acts"
+],
+"sentence": "It lines up with Earth's magnetic field and points north.",
+"shown": "points",
+"word": "points"
+},
+{
+"before": "It lines up with Earth's magnetic field and points north.",
+"block": 3,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"acts",
+"points"
+],
+"sentence": "Sailors have used the compass for hundreds of years.",
+"shown": "hundreds",
+"word": "hundreds"
+}
+],
+"left": [],
+"n": 12,
+"name": "magnets, tilted with a hard shadow",
+"text": [
+"A magnet pulls on objects made of iron, nickel or cobalt. The space around a magnet where its force can be felt is called a magnetic field. Every magnet has two poles, north and south. Opposite poles attract, and like poles repel.",
+"Earth itself acts like a giant magnet. A compass needle is a small magnet that can turn freely. It lines up with Earth's magnetic field and points north. Sailors have used the compass for hundreds of years."
+],
+"title": "Magnets"
+},
+{
+"blocks": [
+[
+"World History"
+],
+[
+"Name:"
+],
+[
+"The Rosetta Stone"
+],
+[
+"In 1799, French soldiers in Egypt found a broken slab of dark stone. The same",
+"message was carved on it in three scripts. One was Greek, which scholars",
+"could already read. Another was hieroglyphs, the picture writing of ancient",
+"Egypt."
+],
+[
+"By comparing the scripts, scholars slowly worked out the hieroglyphs. In 1822,",
+"a French scholar explained how the system worked. Today the stone is in the",
+"British Museum in London."
+],
+[
+"Answer in complete sentences"
+],
+[
+"1. What scripts are on the stone?",
+"It has Greek and pictures on it."
+],
+[
+"2. Why was the stone important?",
+"The stone helped them read old words."
+],
+[
+"Good work! 8/10"
+]
+],
+"fair": [
+"In 1799, French soldiers in Egypt found a broken slab of dark stone.",
+"The same message was carved on it in three scripts.",
+"One was Greek, which scholars could already read.",
+"Another was hieroglyphs, the picture writing of ancient Egypt.",
+"By comparing the scripts, scholars slowly worked out the hieroglyphs.",
+"In 1822, a French scholar explained how the system worked.",
+"Today the stone is in the British Museum in London."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+4,
+4,
+4
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"scholar",
+"Museum"
+],
+"sentence": "In 1799, French soldiers in Egypt found a broken slab of dark stone.",
+"shown": "slab",
+"word": "slab"
+},
+{
+"before": "In 1799, French soldiers in Egypt found a broken slab of dark stone.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"scholars",
+"hieroglyphs"
+],
+"sentence": "The same message was carved on it in three scripts.",
+"shown": "scripts",
+"word": "scripts"
+},
+{
+"before": "The same message was carved on it in three scripts.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"hieroglyphs",
+"scripts"
+],
+"sentence": "One was Greek, which scholars could already read.",
+"shown": "scholars",
+"word": "scholars"
+},
+{
+"before": "One was Greek, which scholars could already read.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"scripts",
+"scholars"
+],
+"sentence": "Another was hieroglyphs, the picture writing of ancient Egypt.",
+"shown": "hieroglyphs",
+"word": "hieroglyphs"
+},
+{
+"block": 4,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"scholar",
+"Museum"
+],
+"sentence": "By comparing the scripts, scholars slowly worked out the hieroglyphs.",
+"shown": "comparing",
+"word": "comparing"
+},
+{
+"before": "By comparing the scripts, scholars slowly worked out the hieroglyphs.",
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"Museum",
+"slab"
+],
+"sentence": "In 1822, a French scholar explained how the system worked.",
+"shown": "scholar",
+"word": "scholar"
+},
+{
+"before": "In 1822, a French scholar explained how the system worked.",
+"block": 4,
+"id": 6,
+"isName": true,
+"on": true,
+"others": [
+"slab",
+"scholar"
+],
+"sentence": "Today the stone is in the British Museum in London.",
+"shown": "Museum",
+"word": "Museum"
+}
+],
+"left": [],
+"n": 13,
+"name": "Rosetta Stone, filled in by a student",
+"text": [
+"In 1799, French soldiers in Egypt found a broken slab of dark stone. The same message was carved on it in three scripts. One was Greek, which scholars could already read. Another was hieroglyphs, the picture writing of ancient Egypt.",
+"By comparing the scripts, scholars slowly worked out the hieroglyphs. In 1822, a French scholar explained how the system worked. Today the stone is in the British Museum in London."
+],
+"title": "The Rosetta Stone"
+},
+{
+"blocks": [
+[
+"Name:"
+],
+[
+"Earth Science, Lab 2"
+],
+[
+"Earthquakes"
+],
+[
+"Earth's crust is broken into giant pieces called plates. The plates move very",
+"slowly, only a few centimeters each year. A crack where two plates meet is",
+"called a fault. Sometimes the plates get stuck, and pressure builds up along the",
+"fault."
+],
+[
+"When the rock finally slips, energy races outward in seismic waves. The point",
+"underground where the slip begins is the focus. The epicenter is the spot on the",
+"surface directly above it. Scientists record the shaking with a seismograph."
+],
+[
+"1. What is a fault?"
+],
+[
+"2. Where is the epicenter?"
+]
+],
+"fair": [
+"Earth's crust is broken into giant pieces called plates.",
+"The plates move very slowly, only a few centimeters each year.",
+"A crack where two plates meet is called a fault.",
+"Sometimes the plates get stuck, and pressure builds up along the fault.",
+"When the rock finally slips, energy races outward in seismic waves.",
+"The point underground where the slip begins is the focus.",
+"The epicenter is the spot on the surface directly above it.",
+"Scientists record the shaking with a seismograph."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+4,
+4,
+4,
+4
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"epicenter",
+"seismograph"
+],
+"sentence": "Earth's crust is broken into giant pieces called plates.",
+"shown": "crust",
+"word": "crust"
+},
+{
+"before": "Earth's crust is broken into giant pieces called plates.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"builds",
+"focus"
+],
+"sentence": "The plates move very slowly, only a few centimeters each year.",
+"shown": "centimeters",
+"word": "centimeters"
+},
+{
+"before": "The plates move very slowly, only a few centimeters each year.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"builds",
+"focus"
+],
+"sentence": "A crack where two plates meet is called a fault.",
+"shown": "plates",
+"word": "plates"
+},
+{
+"before": "A crack where two plates meet is called a fault.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"focus",
+"centimeters"
+],
+"sentence": "Sometimes the plates get stuck, and pressure builds up along the fault.",
+"shown": "builds",
+"word": "builds"
+},
+{
+"block": 4,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"focus",
+"epicenter"
+],
+"sentence": "When the rock finally slips, energy races outward in seismic waves.",
+"shown": "seismic",
+"word": "seismic"
+},
+{
+"before": "When the rock finally slips, energy races outward in seismic waves.",
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"centimeters",
+"plates"
+],
+"sentence": "The point underground where the slip begins is the focus.",
+"shown": "focus",
+"word": "focus"
+},
+{
+"before": "The point underground where the slip begins is the focus.",
+"block": 4,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"seismograph",
+"crust"
+],
+"sentence": "The epicenter is the spot on the surface directly above it.",
+"shown": "epicenter",
+"word": "epicenter"
+},
+{
+"before": "The epicenter is the spot on the surface directly above it.",
+"block": 4,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"crust",
+"epicenter"
+],
+"sentence": "Scientists record the shaking with a seismograph.",
+"shown": "seismograph",
+"word": "seismograph"
+}
+],
+"left": [],
+"n": 14,
+"name": "earthquakes, dim and blurry",
+"text": [
+"Earth's crust is broken into giant pieces called plates. The plates move very slowly, only a few centimeters each year. A crack where two plates meet is called a fault. Sometimes the plates get stuck, and pressure builds up along the fault.",
+"When the rock finally slips, energy races outward in seismic waves. The point underground where the slip begins is the focus. The epicenter is the spot on the surface directly above it. Scientists record the shaking with a seismograph."
+],
+"title": "Earthquakes"
+},
+{
+"blocks": [
+[
+"Name: _"
+],
+[
+"Dual Language Science"
+],
+[
+"The Butterfly / La mariposa"
+],
+[
+"A butterfly begins life as a tiny egg. A",
+"caterpillar hatches and eats leaves all",
+"day. Later it forms a hard case called",
+"a chrysalis. Inside, its body changes",
+"completely. A butterfly with wet wings",
+"comes out."
+],
+[
+"La mariposa comienza su vida como",
+"un huevo diminuto. Una oruga nace y",
+"come hojas todo el día. Luego forma",
+"una cubierta dura llamada crisálida.",
+"Adentro, su cuerpo cambia por",
+"completo. Sale una mariposa con las",
+"alas mojadas."
+],
+[
+"1. What does the caterpillar eat?"
+],
+[
+"2. ¿Qué forma la oruga?"
+]
+],
+"fair": [
+"A butterfly begins life as a tiny egg.",
+"A caterpillar hatches and eats leaves all day.",
+"Later it forms a hard case called a chrysalis.",
+"Inside, its body changes completely.",
+"A butterfly with wet wings comes out.",
+"La mariposa comienza su vida como un huevo diminuto.",
+"Una oruga nace y come hojas todo el día.",
+"Luego forma una cubierta dura llamada crisálida.",
+"Adentro, su cuerpo cambia por completo.",
+"Sale una mariposa con las alas mojadas."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+3,
+4,
+4,
+4,
+4,
+4
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"mariposa",
+"oruga"
+],
+"sentence": "A butterfly begins life as a tiny egg.",
+"shown": "butterfly",
+"word": "butterfly"
+},
+{
+"before": "A butterfly begins life as a tiny egg.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"chrysalis",
+"changes"
+],
+"sentence": "A caterpillar hatches and eats leaves all day.",
+"shown": "hatches",
+"word": "hatches"
+},
+{
+"before": "A caterpillar hatches and eats leaves all day.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"changes",
+"wings"
+],
+"sentence": "Later it forms a hard case called a chrysalis.",
+"shown": "chrysalis",
+"word": "chrysalis"
+},
+{
+"before": "Later it forms a hard case called a chrysalis.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": false,
+"others": [
+"wings",
+"mojadas"
+],
+"sentence": "Inside, its body changes completely.",
+"shown": "changes",
+"word": "changes"
+},
+{
+"before": "Inside, its body changes completely.",
+"block": 3,
+"id": 4,
+"isName": false,
+"on": false,
+"others": [
+"mojadas",
+"hatches"
+],
+"sentence": "A butterfly with wet wings comes out.",
+"shown": "wings",
+"word": "wings"
+},
+{
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"oruga",
+"crisálida"
+],
+"sentence": "La mariposa comienza su vida como un huevo diminuto.",
+"shown": "mariposa",
+"word": "mariposa"
+},
+{
+"before": "La mariposa comienza su vida como un huevo diminuto.",
+"block": 4,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"crisálida",
+"completo"
+],
+"sentence": "Una oruga nace y come hojas todo el día.",
+"shown": "oruga",
+"word": "oruga"
+},
+{
+"before": "Una oruga nace y come hojas todo el día.",
+"block": 4,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"completo",
+"butterfly"
+],
+"sentence": "Luego forma una cubierta dura llamada crisálida.",
+"shown": "crisálida",
+"word": "crisálida"
+},
+{
+"before": "Luego forma una cubierta dura llamada crisálida.",
+"block": 4,
+"id": 8,
+"isName": false,
+"on": true,
+"others": [
+"butterfly",
+"mariposa"
+],
+"sentence": "Adentro, su cuerpo cambia por completo.",
+"shown": "completo",
+"word": "completo"
+},
+{
+"before": "Adentro, su cuerpo cambia por completo.",
+"block": 4,
+"id": 9,
+"isName": false,
+"on": true,
+"others": [
+"hatches",
+"chrysalis"
+],
+"sentence": "Sale una mariposa con las alas mojadas.",
+"shown": "mojadas",
+"word": "mojadas"
+}
+],
+"left": [],
+"n": 15,
+"name": "butterfly, English and Spanish",
+"text": [
+"A butterfly begins life as a tiny egg. A caterpillar hatches and eats leaves all day. Later it forms a hard case called a chrysalis. Inside, its body changes completely. A butterfly with wet wings comes out.",
+"La mariposa comienza su vida como un huevo diminuto. Una oruga nace y come hojas todo el día. Luego forma una cubierta dura llamada crisálida. Adentro, su cuerpo cambia por completo. Sale una mariposa con las alas mojadas."
+],
+"title": "The Butterfly / La mariposa"
+},
+{
+"blocks": [
+[
+"New York History"
+],
+[
+"Name:"
+],
+[
+"Building the Erie Canal"
+],
+[
+"1817"
+],
+[
+"Workers begin digging the canal near Rome, New York."
+],
+[
+"The first section opens to boats."
+],
+[
+"1819"
+],
+[
+"The canal is finished and links the Hudson River to Lake Erie."
+],
+[
+"1825"
+],
+[
+"Before the canal, wagons carried goods over rough roads. Moving freight was",
+"slow and costly. The canal used locks to lift boats up and down hills. Mules",
+"walked along a towpath and pulled the boats. Shipping became much cheaper,",
+"and New York City grew into a busy port."
+],
+[
+"1. How long did the canal take to build?"
+],
+[
+"2. What did the locks do?"
+]
+],
+"fair": [
+"Workers begin digging the canal near Rome, New York.",
+"The first section opens to boats.",
+"The canal is finished and links the Hudson River to Lake Erie.",
+"Before the canal, wagons carried goods over rough roads.",
+"Moving freight was slow and costly.",
+"The canal used locks to lift boats up and down hills.",
+"Mules walked along a towpath and pulled the boats.",
+"Shipping became much cheaper, and New York City grew into a busy port."
+],
+"fairBlocks": [
+4,
+5,
+7,
+9,
+9,
+9,
+9,
+9
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"links",
+"wagons"
+],
+"sentence": "Workers begin digging the canal near Rome, New York.",
+"shown": "workers",
+"word": "Workers"
+},
+{
+"block": 5,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"links",
+"wagons"
+],
+"sentence": "The first section opens to boats.",
+"shown": "opens",
+"word": "opens"
+},
+{
+"block": 7,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"wagons",
+"locks"
+],
+"sentence": "The canal is finished and links the Hudson River to Lake Erie.",
+"shown": "links",
+"word": "links"
+},
+{
+"block": 9,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"locks",
+"workers"
+],
+"sentence": "Before the canal, wagons carried goods over rough roads.",
+"shown": "wagons",
+"word": "wagons"
+},
+{
+"before": "Before the canal, wagons carried goods over rough roads.",
+"block": 9,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"locks",
+"towpath"
+],
+"sentence": "Moving freight was slow and costly.",
+"shown": "costly",
+"word": "costly"
+},
+{
+"before": "Moving freight was slow and costly.",
+"block": 9,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"workers",
+"links"
+],
+"sentence": "The canal used locks to lift boats up and down hills.",
+"shown": "locks",
+"word": "locks"
+},
+{
+"before": "The canal used locks to lift boats up and down hills.",
+"block": 9,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"cheaper",
+"workers"
+],
+"sentence": "Mules walked along a towpath and pulled the boats.",
+"shown": "towpath",
+"word": "towpath"
+},
+{
+"before": "Mules walked along a towpath and pulled the boats.",
+"block": 9,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"towpath",
+"workers"
+],
+"sentence": "Shipping became much cheaper, and New York City grew into a busy port.",
+"shown": "cheaper",
+"word": "cheaper"
+}
+],
+"left": [],
+"n": 16,
+"name": "Erie Canal timeline",
+"text": [
+"Workers begin digging the canal near Rome, New York.",
+"The first section opens to boats.",
+"The canal is finished and links the Hudson River to Lake Erie.",
+"Before the canal, wagons carried goods over rough roads. Moving freight was slow and costly. The canal used locks to lift boats up and down hills. Mules walked along a towpath and pulled the boats. Shipping became much cheaper, and New York City grew into a busy port."
+],
+"title": "Building the Erie Canal"
+},
+{
+"blocks": [
+[
+"Weather Lab"
+],
+[
+"Name:"
+],
+[
+"Make a Rain Gauge"
+],
+[
+"You need: a clear jar, a ruler, tape, a notebook"
+],
+[
+"1. Tape the ruler to the outside of the jar."
+],
+[
+"2. Place the jar outside in an open space, away from trees."
+],
+[
+"3. Wait for rain."
+],
+[
+"4. Read the height of the water on the ruler."
+],
+[
+"5. Write the number and the date in your notebook."
+],
+[
+"6. Empty the jar after each reading."
+],
+[
+"Why it works"
+],
+[
+"A rain gauge collects water as it falls. The height of the water shows how much",
+"rain reached the ground. Meteorologists use gauges like this one to compare",
+"storms. They share the measurements to help predict floods."
+]
+],
+"fair": [
+"Tape the ruler to the outside of the jar.",
+"Place the jar outside in an open space, away from trees.",
+"Empty the jar after each reading.",
+"A rain gauge collects water as it falls.",
+"The height of the water shows how much rain reached the ground.",
+"Meteorologists use gauges like this one to compare storms.",
+"They share the measurements to help predict floods."
+],
+"fairBlocks": [
+4,
+5,
+9,
+11,
+11,
+11,
+11
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"collects",
+"meteorologists"
+],
+"sentence": "Tape the ruler to the outside of the jar.",
+"shown": "tape",
+"word": "Tape"
+},
+{
+"block": 5,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"tape",
+"collects"
+],
+"sentence": "Place the jar outside in an open space, away from trees.",
+"shown": "jar",
+"word": "jar"
+},
+{
+"block": 9,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"collects",
+"shows"
+],
+"sentence": "Empty the jar after each reading.",
+"shown": "empty",
+"word": "Empty"
+},
+{
+"block": 11,
+"id": 3,
+"isName": false,
+"on": true,
+"others": [
+"meteorologists",
+"measurements"
+],
+"sentence": "A rain gauge collects water as it falls.",
+"shown": "collects",
+"word": "collects"
+},
+{
+"before": "A rain gauge collects water as it falls.",
+"block": 11,
+"id": 4,
+"isName": false,
+"on": true,
+"others": [
+"meteorologists",
+"measurements"
+],
+"sentence": "The height of the water shows how much rain reached the ground.",
+"shown": "shows",
+"word": "shows"
+},
+{
+"before": "The height of the water shows how much rain reached the ground.",
+"block": 11,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"measurements",
+"collects"
+],
+"sentence": "Meteorologists use gauges like this one to compare storms.",
+"shown": "meteorologists",
+"word": "Meteorologists"
+},
+{
+"before": "Meteorologists use gauges like this one to compare storms.",
+"block": 11,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"collects",
+"meteorologists"
+],
+"sentence": "They share the measurements to help predict floods.",
+"shown": "measurements",
+"word": "measurements"
+}
+],
+"left": [],
+"n": 17,
+"name": "rain gauge, steps",
+"text": [
+"Tape the ruler to the outside of the jar.",
+"Place the jar outside in an open space, away from trees.",
+"Wait for rain.",
+"Read the height of the water on the ruler.",
+"Write the number and the date in your notebook.",
+"Empty the jar after each reading.",
+"A rain gauge collects water as it falls. The height of the water shows how much rain reached the ground. Meteorologists use gauges like this one to compare storms. They share the measurements to help predict floods."
+],
+"title": "Make a Rain Gauge"
+},
+{
+"blocks": [
+[
+"Civics"
+],
+[
+"Name:"
+],
+[
+"The Gettysburg Address"
+],
+[
+"President Abraham Lincoln gave this speech on November 19, 1863. He spoke",
+"at the opening of a cemetery for soldiers who died in the Battle of Gettysburg."
+],
+[
+"Four score and seven years ago our fathers brought forth on this",
+"continent, a new nation, conceived in Liberty, and dedicated to the",
+"proposition that all men are created equal."
+],
+[
+"A score is twenty years, so Lincoln was looking back 87 years to 1776. That",
+"was the year of the Declaration of Independence. The whole speech lasted only",
+"a few minutes. Lincoln wanted people to finish the work the soldiers had begun."
+],
+[
+"1. What year was Lincoln talking about?"
+],
+[
+"2. In your own words, what does \"created equal\" mean?"
+]
+],
+"fair": [
+"President Abraham Lincoln gave this speech on November 19, 1863.",
+"He spoke at the opening of a cemetery for soldiers who died in the Battle of Gettysburg.",
+"Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+"A score is twenty years, so Lincoln was looking back 87 years to 1776.",
+"That was the year of the Declaration of Independence.",
+"The whole speech lasted only a few minutes.",
+"Lincoln wanted people to finish the work the soldiers had begun."
+],
+"fairBlocks": [
+3,
+3,
+4,
+5,
+5,
+5,
+5
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": true,
+"on": true,
+"others": [
+"cemetery",
+"Declaration"
+],
+"sentence": "President Abraham Lincoln gave this speech on November 19, 1863.",
+"shown": "Abraham",
+"word": "Abraham"
+},
+{
+"before": "President Abraham Lincoln gave this speech on November 19, 1863.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"Lincoln",
+"Declaration"
+],
+"sentence": "He spoke at the opening of a cemetery for soldiers who died in the Battle of Gettysburg.",
+"shown": "cemetery",
+"word": "cemetery"
+},
+{
+"block": 4,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"lasted",
+"finish"
+],
+"sentence": "Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+"shown": "dedicated",
+"word": "dedicated"
+},
+{
+"block": 5,
+"id": 3,
+"isName": true,
+"on": true,
+"others": [
+"Declaration",
+"Abraham"
+],
+"sentence": "A score is twenty years, so Lincoln was looking back 87 years to 1776.",
+"shown": "Lincoln",
+"word": "Lincoln"
+},
+{
+"before": "A score is twenty years, so Lincoln was looking back 87 years to 1776.",
+"block": 5,
+"id": 4,
+"isName": true,
+"on": true,
+"others": [
+"Abraham",
+"cemetery"
+],
+"sentence": "That was the year of the Declaration of Independence.",
+"shown": "Declaration",
+"word": "Declaration"
+},
+{
+"before": "That was the year of the Declaration of Independence.",
+"block": 5,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"dedicated",
+"finish"
+],
+"sentence": "The whole speech lasted only a few minutes.",
+"shown": "lasted",
+"word": "lasted"
+},
+{
+"before": "The whole speech lasted only a few minutes.",
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"dedicated",
+"lasted"
+],
+"sentence": "Lincoln wanted people to finish the work the soldiers had begun.",
+"shown": "finish",
+"word": "finish"
+}
+],
+"left": [],
+"n": 18,
+"name": "Gettysburg Address, quotation",
+"text": [
+"President Abraham Lincoln gave this speech on November 19, 1863. He spoke at the opening of a cemetery for soldiers who died in the Battle of Gettysburg.",
+"Four score and seven years ago our fathers brought forth on this continent, a new nation, conceived in Liberty, and dedicated to the proposition that all men are created equal.",
+"A score is twenty years, so Lincoln was looking back 87 years to 1776. That was the year of the Declaration of Independence. The whole speech lasted only a few minutes. Lincoln wanted people to finish the work the soldiers had begun."
+],
+"title": "The Gettysburg Address"
+},
+{
+"blocks": [
+[
+"Math, Set 12"
+],
+[
+"Name: _"
+],
+[
+"Word Problems"
+],
+[
+"Show your work."
+],
+[
+"1. Lena has 24 stickers. She gives 7 to her brother. How many stickers does",
+"she have left?"
+],
+[
+"2. A baker fills 6 trays. Each tray holds 12 rolls. How many rolls are there in",
+"all?"
+],
+[
+"3. A train travels 180 miles in 3 hours. How far does it go in one hour?"
+],
+[
+"4. Omar reads 15 pages each night. How many pages does he read in one"
+],
+[
+"week?"
+]
+],
+"fair": [],
+"fairBlocks": [],
+"items": [],
+"left": [],
+"n": 19,
+"name": "math word problems",
+"text": [],
+"title": "Word Problems"
+},
+{
+"blocks": [
+[
+"Exit Ticket"
+],
+[
+"Name: _"
+],
+[
+"Chapter 5 Review"
+],
+[
+"Answer from memory. Do not use your book."
+],
+[
+"1. What is a colony?"
+],
+[
+"2. Why did people leave their homes to start colonies?"
+],
+[
+"3. List two crops that farmers grew."
+],
+[
+"4. How did the weather change daily life?"
+],
+[
+"5. Compare two colonies you read about."
+]
+],
+"fair": [
+"Do not use your book."
+],
+"fairBlocks": [
+3
+],
+"items": [],
+"left": [],
+"n": 20,
+"name": "questions only",
+"text": [],
+"title": "Chapter 5 Review"
+},
+{
+"blocks": [
+[
+"Science • Grade 5"
+],
+[
+"Name:"
+],
+[
+"Look Up in January"
+],
+[
+"Directions: Read the passage. Then answer the questions."
+],
+[
+"Before sunrise on January 3, look southeast for the crescent Moon. The",
+"brilliant light near it is Venus. Venus orbits closer to the Sun than Earth does.",
+"That is why we see it for only a few hours before sunrise or after sunset."
+],
+[
+"The Quadrantid meteor shower peaks on the night of January 3. Each",
+"January, Earth crosses a trail of dust left by an asteroid. When a grain of dust",
+"speeds into our atmosphere, it makes a quick streak of light. The best time to",
+"watch is before dawn on January 4. Give your eyes half an hour to adjust to",
+"the dark."
+],
+[
+"On January 22, look east as the evening sky gets dark. The full Moon that",
+"rises is a supermoon, the closest full Moon of 2027. With a telescope, you",
+"can find craters near its southern edge. They look like ovals because we see",
+"them at an angle."
+],
+[
+"Late in January, a comet named Encke sits low in the west after sunset. It",
+"looks like a faint, fuzzy patch, and you need a telescope to spot it. Encke",
+"takes just over three years to travel around the Sun."
+],
+[
+"Questions"
+],
+[
+"1. Why do we see Venus only near sunrise or sunset?"
+],
+[
+"2. What makes the streaks of light in a meteor shower?"
+],
+[
+"3. Why do some craters on the Moon look like ovals?"
+],
+[
+"From NASA, \"What's Up: January 2027 Skywatching Tips from NASA,\" December 31, 2026 (science.nasa.gov).",
+"Rewritten for grade 5 by Al, for Arc Codex. Dates and directions are for the United States."
+]
+],
+"fair": [
+"Before sunrise on January 3, look southeast for the crescent Moon.",
+"The brilliant light near it is Venus.",
+"Venus orbits closer to the Sun than Earth does.",
+"That is why we see it for only a few hours before sunrise or after sunset.",
+"The Quadrantid meteor shower peaks on the night of January 3.",
+"Each January, Earth crosses a trail of dust left by an asteroid.",
+"When a grain of dust speeds into our atmosphere, it makes a quick streak of light.",
+"The best time to watch is before dawn on January 4.",
+"Give your eyes half an hour to adjust to the dark.",
+"On January 22, look east as the evening sky gets dark.",
+"The full Moon that rises is a supermoon, the closest full Moon of 2027.",
+"With a telescope, you can find craters near its southern edge.",
+"They look like ovals because we see them at an angle.",
+"Late in January, a comet named Encke sits low in the west after sunset.",
+"It looks like a faint, fuzzy patch, and you need a telescope to spot it.",
+"Encke takes just over three years to travel around the Sun."
+],
+"fairBlocks": [
+4,
+4,
+4,
+4,
+5,
+5,
+5,
+5,
+5,
+6,
+6,
+6,
+6,
+7,
+7,
+7
+],
+"items": [
+{
+"block": 4,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"Quadrantid",
+"asteroid"
+],
+"sentence": "Before sunrise on January 3, look southeast for the crescent Moon.",
+"shown": "southeast",
+"word": "southeast"
+},
+{
+"before": "Before sunrise on January 3, look southeast for the crescent Moon.",
+"block": 4,
+"id": 1,
+"isName": true,
+"on": false,
+"others": [
+"orbits",
+"speeds"
+],
+"sentence": "The brilliant light near it is Venus.",
+"shown": "Venus",
+"word": "Venus"
+},
+{
+"before": "The brilliant light near it is Venus.",
+"block": 4,
+"id": 2,
+"isName": false,
+"on": true,
+"others": [
+"speeds",
+"craters"
+],
+"sentence": "Venus orbits closer to the Sun than Earth does.",
+"shown": "orbits",
+"word": "orbits"
+},
+{
+"before": "Venus orbits closer to the Sun than Earth does.",
+"block": 4,
+"id": 3,
+"isName": false,
+"on": false,
+"others": [
+"Quadrantid",
+"asteroid"
+],
+"sentence": "That is why we see it for only a few hours before sunrise or after sunset.",
+"shown": "sunrise",
+"word": "sunrise"
+},
+{
+"block": 5,
+"id": 4,
+"isName": true,
+"on": true,
+"others": [
+"asteroid",
+"adjust"
+],
+"sentence": "The Quadrantid meteor shower peaks on the night of January 3.",
+"shown": "Quadrantid",
+"word": "Quadrantid"
+},
+{
+"before": "The Quadrantid meteor shower peaks on the night of January 3.",
+"block": 5,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"adjust",
+"east"
+],
+"sentence": "Each January, Earth crosses a trail of dust left by an asteroid.",
+"shown": "asteroid",
+"word": "asteroid"
+},
+{
+"before": "Each January, Earth crosses a trail of dust left by an asteroid.",
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"craters",
+"ovals"
+],
+"sentence": "When a grain of dust speeds into our atmosphere, it makes a quick streak of light.",
+"shown": "speeds",
+"word": "speeds"
+},
+{
+"before": "When a grain of dust speeds into our atmosphere, it makes a quick streak of light.",
+"block": 5,
+"id": 7,
+"isName": true,
+"on": false,
+"others": [
+"adjust",
+"east"
+],
+"sentence": "The best time to watch is before dawn on January 4.",
+"shown": "January",
+"word": "January"
+},
+{
+"before": "The best time to watch is before dawn on January 4.",
+"block": 5,
+"id": 8,
+"isName": false,
+"on": true,
+"others": [
+"east",
+"supermoon"
+],
+"sentence": "Give your eyes half an hour to adjust to the dark.",
+"shown": "adjust",
+"word": "adjust"
+},
+{
+"block": 6,
+"id": 9,
+"isName": false,
+"on": false,
+"others": [
+"supermoon",
+"Encke"
+],
+"sentence": "On January 22, look east as the evening sky gets dark.",
+"shown": "east",
+"word": "east"
+},
+{
+"before": "On January 22, look east as the evening sky gets dark.",
+"block": 6,
+"id": 10,
+"isName": false,
+"on": true,
+"others": [
+"Encke",
+"southeast"
+],
+"sentence": "The full Moon that rises is a supermoon, the closest full Moon of 2027.",
+"shown": "supermoon",
+"word": "supermoon"
+},
+{
+"before": "The full Moon that rises is a supermoon, the closest full Moon of 2027.",
+"block": 6,
+"id": 11,
+"isName": false,
+"on": true,
+"others": [
+"ovals",
+"Venus"
+],
+"sentence": "With a telescope, you can find craters near its southern edge.",
+"shown": "craters",
+"word": "craters"
+},
+{
+"before": "With a telescope, you can find craters near its southern edge.",
+"block": 6,
+"id": 12,
+"isName": false,
+"on": false,
+"others": [
+"Venus",
+"orbits"
+],
+"sentence": "They look like ovals because we see them at an angle.",
+"shown": "ovals",
+"word": "ovals"
+},
+{
+"block": 7,
+"id": 13,
+"isName": true,
+"on": false,
+"others": [
+"southeast",
+"sunrise"
+],
+"sentence": "Late in January, a comet named Encke sits low in the west after sunset.",
+"shown": "Encke",
+"word": "Encke"
+},
+{
+"before": "Late in January, a comet named Encke sits low in the west after sunset.",
+"block": 7,
+"id": 14,
+"isName": false,
+"on": false,
+"others": [
+"travel",
+"southeast"
+],
+"sentence": "It looks like a faint, fuzzy patch, and you need a telescope to spot it.",
+"shown": "fuzzy",
+"word": "fuzzy"
+},
+{
+"before": "It looks like a faint, fuzzy patch, and you need a telescope to spot it.",
+"block": 7,
+"id": 15,
+"isName": false,
+"on": false,
+"others": [
+"southeast",
+"Venus"
+],
+"sentence": "Encke takes just over three years to travel around the Sun.",
+"shown": "travel",
+"word": "travel"
+}
+],
+"left": [
+12
+],
+"n": 21,
+"name": "January sky, small source line",
+"text": [
+"Before sunrise on January 3, look southeast for the crescent Moon. The brilliant light near it is Venus. Venus orbits closer to the Sun than Earth does. That is why we see it for only a few hours before sunrise or after sunset.",
+"The Quadrantid meteor shower peaks on the night of January 3. Each January, Earth crosses a trail of dust left by an asteroid. When a grain of dust speeds into our atmosphere, it makes a quick streak of light. The best time to watch is before dawn on January 4. Give your eyes half an hour to adjust to the dark.",
+"On January 22, look east as the evening sky gets dark. The full Moon that rises is a supermoon, the closest full Moon of 2027. With a telescope, you can find craters near its southern edge. They look like ovals because we see them at an angle.",
+"Late in January, a comet named Encke sits low in the west after sunset. It looks like a faint, fuzzy patch, and you need a telescope to spot it. Encke takes just over three years to travel around the Sun."
+],
+"title": "Look Up in January"
+},
+{
+"blocks": [
+[
+"Name:"
+],
+[
+"Earth Science"
+],
+[
+"How Volcanoes Grow"
+],
+[
+"Deep under the ground, some rock is so hot that it melts. Melted rock under the ground is",
+"called magma. Magma is lighter than the solid rock around it, so it slowly rises. When it",
+"reaches the surface, people call it lava."
+],
+[
+"Steam rises from a crater in the early morning. Scientists visit it every summer."
+],
+[
+"Lava cools and hardens into new rock. Each eruption adds another layer to the mountain.",
+"After thousands of years, the layers form a tall cone."
+],
+[
+"Did you know?",
+"Pumice is a rock full of tiny bubbles. Some pumice is light",
+"enough to float on water."
+],
+[
+"Ash can travel a long way on the wind. Farmers near old volcanoes often grow good crops,",
+"because ash makes the soil rich."
+],
+[
+"1. What is magma?"
+],
+[
+"2. Why does a volcano get taller?"
+],
+[
+"© 2026 Example Learning Company. All rights reserved. Teachers may copy this page for their own classroom. Printed on recycled",
+"paper in Ohio."
+]
+],
+"fair": [
+"Deep under the ground, some rock is so hot that it melts.",
+"Melted rock under the ground is called magma.",
+"Magma is lighter than the solid rock around it, so it slowly rises.",
+"When it reaches the surface, people call it lava.",
+"Steam rises from a crater in the early morning.",
+"Scientists visit it every summer.",
+"Lava cools and hardens into new rock.",
+"Each eruption adds another layer to the mountain.",
+"After thousands of years, the layers form a tall cone.",
+"Pumice is a rock full of tiny bubbles.",
+"Some pumice is light enough to float on water.",
+"Ash can travel a long way on the wind.",
+"Farmers near old volcanoes often grow good crops, because ash makes the soil rich."
+],
+"fairBlocks": [
+3,
+3,
+3,
+3,
+4,
+4,
+5,
+5,
+5,
+6,
+6,
+7,
+7
+],
+"items": [
+{
+"block": 3,
+"id": 0,
+"isName": false,
+"on": true,
+"others": [
+"scientists",
+"hardens"
+],
+"sentence": "Deep under the ground, some rock is so hot that it melts.",
+"shown": "melts",
+"word": "melts"
+},
+{
+"before": "Deep under the ground, some rock is so hot that it melts.",
+"block": 3,
+"id": 1,
+"isName": false,
+"on": true,
+"others": [
+"crater",
+"pumice"
+],
+"sentence": "Melted rock under the ground is called magma.",
+"shown": "magma",
+"word": "magma"
+},
+{
+"before": "Melted rock under the ground is called magma.",
+"block": 3,
+"id": 2,
+"isName": false,
+"on": false,
+"others": [
+"reaches",
+"float"
+],
+"sentence": "Magma is lighter than the solid rock around it, so it slowly rises.",
+"shown": "rises",
+"word": "rises"
+},
+{
+"before": "Magma is lighter than the solid rock around it, so it slowly rises.",
+"block": 3,
+"id": 3,
+"isName": false,
+"on": false,
+"others": [
+"rises",
+"float"
+],
+"sentence": "When it reaches the surface, people call it lava.",
+"shown": "reaches",
+"word": "reaches"
+},
+{
+"block": 4,
+"id": 4,
+"isName": false,
+"on": false,
+"others": [
+"pumice",
+"ash"
+],
+"sentence": "Steam rises from a crater in the early morning.",
+"shown": "crater",
+"word": "crater"
+},
+{
+"before": "Steam rises from a crater in the early morning.",
+"block": 4,
+"id": 5,
+"isName": false,
+"on": true,
+"others": [
+"hardens",
+"adds"
+],
+"sentence": "Scientists visit it every summer.",
+"shown": "scientists",
+"word": "Scientists"
+},
+{
+"block": 5,
+"id": 6,
+"isName": false,
+"on": true,
+"others": [
+"adds",
+"layers"
+],
+"sentence": "Lava cools and hardens into new rock.",
+"shown": "hardens",
+"word": "hardens"
+},
+{
+"before": "Lava cools and hardens into new rock.",
+"block": 5,
+"id": 7,
+"isName": false,
+"on": true,
+"others": [
+"layers",
+"volcanoes"
+],
+"sentence": "Each eruption adds another layer to the mountain.",
+"shown": "adds",
+"word": "adds"
+},
+{
+"before": "Each eruption adds another layer to the mountain.",
+"block": 5,
+"id": 8,
+"isName": false,
+"on": true,
+"others": [
+"volcanoes",
+"melts"
+],
+"sentence": "After thousands of years, the layers form a tall cone.",
+"shown": "layers",
+"word": "layers"
+},
+{
+"block": 6,
+"id": 9,
+"isName": false,
+"on": true,
+"others": [
+"ash",
+"magma"
+],
+"sentence": "Pumice is a rock full of tiny bubbles.",
+"shown": "pumice",
+"word": "Pumice"
+},
+{
+"before": "Pumice is a rock full of tiny bubbles.",
+"block": 6,
+"id": 10,
+"isName": false,
+"on": false,
+"others": [
+"rises",
+"reaches"
+],
+"sentence": "Some pumice is light enough to float on water.",
+"shown": "float",
+"word": "float"
+},
+{
+"block": 7,
+"id": 11,
+"isName": false,
+"on": true,
+"others": [
+"magma",
+"crater"
+],
+"sentence": "Ash can travel a long way on the wind.",
+"shown": "ash",
+"word": "Ash"
+},
+{
+"before": "Ash can travel a long way on the wind.",
+"block": 7,
+"id": 12,
+"isName": false,
+"on": false,
+"others": [
+"melts",
+"scientists"
+],
+"sentence": "Farmers near old volcanoes often grow good crops, because ash makes the soil rich.",
+"shown": "volcanoes",
+"word": "volcanoes"
+}
+],
+"left": [
+10
+],
+"n": 22,
+"name": "magma, caption, side box and copyright line",
+"text": [
+"Deep under the ground, some rock is so hot that it melts. Melted rock under the ground is called magma. Magma is lighter than the solid rock around it, so it slowly rises. When it reaches the surface, people call it lava.",
+"Steam rises from a crater in the early morning. Scientists visit it every summer.",
+"Lava cools and hardens into new rock. Each eruption adds another layer to the mountain. After thousands of years, the layers form a tall cone.",
+"Pumice is a rock full of tiny bubbles. Some pumice is light enough to float on water.",
+"Ash can travel a long way on the wind. Farmers near old volcanoes often grow good crops, because ash makes the soil rich."
+],
+"title": "How Volcanoes Grow"
+}
+]

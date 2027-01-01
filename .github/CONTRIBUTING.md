@@ -56,6 +56,11 @@ lacks them). Before committing, run `python3 tools/check_old_ipad.py`: it parses
   order with start dots and arrows; ink advances only forward along the stroke within a tolerance (Easy/Medium), "Show me"
   models the letter. Every glyph machine-traced in tests.
 
+- **Handout** (`handout/`): a teacher pastes a passage and shares a link or QR code that holds the whole practice. `rules.js` picks
+  the sentences and words (the same rules as the Handout iPad app), `link.js` packs them, `qr.js` draws the code. Link content is
+  untrusted: text only, with size limits. **`words.js` and the link format are frozen**, because shared links depend on them; a change
+  needs a new link version. After any change run `node tools/handout-test/test.js` and `node tools/handout-test/compare.js`.
+
 ## Spanish
 
 Primer and Primer Practice have Spanish, chosen with the Español / English button on either page (kept on the device;
