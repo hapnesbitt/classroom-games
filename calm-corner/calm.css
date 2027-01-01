@@ -45,3 +45,5 @@ button.alt { background: #5a6a85; border-color: #5a6a85; }
 
 .rainbow { display: block; width: min(560px, 100%); height: auto; margin: 8px auto; touch-action: none; cursor: pointer; }
 .hint-line { color: var(--muted, #4a5468); }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */
+.oneline { white-space: nowrap; }

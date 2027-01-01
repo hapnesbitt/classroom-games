@@ -44,3 +44,4 @@ button.letter { background: var(--card); color: var(--ink); border-color: var(--
 .buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 14px; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [hidden] { display: none !important; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */

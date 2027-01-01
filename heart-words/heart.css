@@ -55,3 +55,4 @@ button.tile b { display: block; color: var(--accent); }
 @media (max-width: 480px) { .slot { width: 48px; height: 72px; font-size: 2rem; } .big button { min-width: 52px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
 [hidden] { display: none !important; }
+#tohome::before { content: "·"; display: inline-block; margin-right: 8px; }   /* hides with the button */
