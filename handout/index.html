@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- This page may use its own files only, and may not send anything anywhere. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Handout: paste a worksheet or an article and get calm practice your students open with a link or a code. No sign-in, no score, no timer. Nothing is stored.">
+  <title>Handout</title>
+  <link rel="icon" href="../icons/icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="handout.css">
+  <script src="../compat.js"></script>
+  <script src="words.js" defer></script>
+  <script src="rules.js" defer></script>
+  <script src="link.js" defer></script>
+  <script src="qr.js" defer></script>
+  <script src="play.js" defer></script>
+  <script src="teach.js" defer></script>
+  <script src="../offline.js" defer></script>
+</head>
+<body>
+  <!-- Teacher -->
+  <main id="teach" hidden>
+    <p class="back noprint"><a href="../">← All games</a></p>
+    <h1 class="noprint">Handout</h1>
+    <section class="noprint" aria-labelledby="paste-h">
+      <h2 id="paste-h"><label for="passage">Paste a worksheet or an article</label></h2>
+      <p class="soft" id="names">Leave out student names. Anyone with the link can read the passage.</p>
+      <textarea id="passage" rows="9" autocomplete="off" spellcheck="false" aria-describedby="names"></textarea>
+      <p class="row"><button type="button" id="make">Make practice</button><button type="button" class="link" id="sample">Use a sample</button></p>
+      <p class="say" id="tell" role="status"></p>
+    </section>
+
+    <div class="two" id="made" hidden>
+      <section class="noprint" aria-labelledby="words-h">
+        <h2 id="words-h" tabindex="-1">Untick anything you don’t want practiced</h2>
+        <ul class="words" id="words"></ul>
+        <p><button type="button" class="link" id="more" hidden></button></p>
+      </section>
+      <section class="share" aria-labelledby="share-h">
+        <h2 id="share-h" class="noprint">Share it</h2>
+        <p class="onlyprint" id="paper"></p>
+        <div id="code"></div>
+        <p class="note noprint" id="note" role="status"></p>
+        <p class="row noprint" id="choose"></p>
+        <div class="noprint" id="links">
+          <p class="row"><button type="button" id="big">Show the code big</button><button type="button" class="quiet" id="copy">Copy the link</button><button type="button" class="quiet" id="send" hidden>Send the link</button></p>
+          <p class="soft" id="copied" role="status"></p>
+          <label class="soft" for="url">The link</label>
+          <input id="url" type="text" readonly>
+          <p><a id="try" target="_blank" rel="noopener">Try it as a student</a></p>
+        </div>
+      </section>
+    </div>
+
+    <details class="noprint"><summary>How it works</summary>
+      <p>Handout takes full sentences from your passage and leaves one word out of each. The other two choices are words from the same passage, so the answer always comes from your page. Questions, directions, blanks and credit lines are left out. There is no AI.</p>
+      <p>The whole practice is inside the link. Nothing is stored on a server, so there is nothing to delete, and we can’t see who uses it. Anyone with the link can read the passage, and it stays in the browser’s history.</p>
+      <p>Students get no score and no timer. Sometimes two words fit, so a student is told “your page uses another word” and never “wrong”.</p>
+      <p>It works best with facts and stories in English. It can’t read a photo or make math practice.</p>
+    </details>
+  </main>
+
+  <dialog id="board" aria-label="Code for the board"><p id="board-title"></p><div id="board-code"></div><button type="button" id="board-close">Close</button></dialog>
+
+  <!-- Student -->
+  <main id="play" hidden>
+    <p class="top"><span id="title"></span><span id="where"></span></p>
+    <div class="two">
+      <section class="card" id="card" aria-labelledby="sentence">
+        <p class="before" id="before"></p>
+        <h1 class="sentence" id="sentence" tabindex="-1"></h1>
+        <div class="choices" id="choices" role="group" aria-label="Choices"></div>
+        <p class="say" id="say" role="status"></p>
+        <p class="row"><button type="button" id="next" hidden>Next</button><button type="button" class="quiet" id="show">Show me</button><button type="button" class="link" id="voice" hidden>Read it to me</button></p>
+      </section>
+      <section class="page" id="page" aria-labelledby="page-h"><h2 id="page-h">Your page</h2><div id="text"></div></section>
+    </div>
+  </main>
+
+  <main id="done" class="narrow" hidden>
+    <h1 id="done-h" tabindex="-1">All done</h1>
+    <p id="done-words"></p>
+    <p class="row"><button type="button" id="again">Practice again</button></p>
+  </main>
+
+  <main id="bad" class="narrow" hidden>
+    <h1>This practice didn’t open</h1>
+    <p>Part of the link is missing or changed. It isn’t your fault.</p>
+    <p>Scan the code again, or ask your teacher for the link.</p>
+  </main>
+
+  <noscript><p class="narrow">Handout needs JavaScript turned on. It sends nothing anywhere: everything happens in this browser.</p></noscript>
+</body>
+</html>

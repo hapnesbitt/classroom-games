@@ -16,6 +16,10 @@
 
 Teachers, families, and children who do better without a clock or a buzzer. Several games were made with special education in mind. In most of them a wrong answer fades or bounces off, and the child tries again.
 
+## For teachers: use your own page
+
+[**Handout**](https://hapnesbitt.github.io/classroom-games/handout/) turns a passage you paste into calm practice. It leaves one word out of some sentences, and students choose from three words on the same page. Share it with one link or a QR code. Nothing is stored: the whole practice is inside the link, so leave out student names. English only for now, and no photos.
+
 ## The games
 
 **Little ones**
